@@ -44,7 +44,7 @@
       ratingAll: "Umumiy", ratingTopics: "Mavzular", lbHint: "Eng ko'p ball to'plagan foydalanuvchilar.", lbEmpty: "Reyting hozircha bo'sh.", lbErr: "Reytingni yuklab bo'lmadi.",
       you: "siz", testsN: function (n) { return n + " ta test"; },
       syncOn: "Natijalar qurilmalar o'rtasida sinxronlanadi.", syncOff: "Sinxronlash va reyting uchun botga /start yuboring va chatdagi menyu tugmasi orqali oching.",
-      previewBtn: "Bepul sinov savollari", previewName: "sinov", buyFull: "To'liq blokni ochish", pickTest: "Testni tanlang", bestLbl: "eng yaxshi", exitTest: "Testdan chiqish", exitBtn: "Chiqish", exitAsk: "Testdan chiqasizmi? Natija saqlanmaydi."
+      previewBtn: "Bepul sinov savollari", previewName: "sinov", buyFull: "To'liq blokni ochish", pickTest: "Testni tanlang", bestLbl: "eng yaxshi", exitTest: "Testdan chiqish", exitBtn: "Chiqish", rights: "Barcha huquqlar himoyalangan. Test va savollarni ruxsatsiz nusxalash, tarqatish va sotish taqiqlanadi.", exitAsk: "Testdan chiqasizmi? Natija saqlanmaydi."
     },
     kk: {
       appName: "Huqıq Test",
@@ -84,7 +84,7 @@
       ratingAll: "Ulıwma", ratingTopics: "Temalar", lbHint: "Eń kóp bal toplaǵan paydalanıwshılar.", lbEmpty: "Reyting házirshe bos.", lbErr: "Reytingti júklep bolmadı.",
       you: "siz", testsN: function (n) { return n + " test"; },
       syncOn: "Nátiyjeler qurılmalar arasında sinxronlanadı.", syncOff: "Sinxronlaw hám reyting ushın botqa /start jiberip, chattaǵı menyu túymesi arqalı ashıń.",
-      previewBtn: "Biypul sınaq sorawları", previewName: "sınaq", buyFull: "Tolıq blokti ashıw", pickTest: "Testti saylań", bestLbl: "eń jaqsı", exitTest: "Testten shıǵıw", exitBtn: "Shıǵıw", exitAsk: "Testten shıǵasızba? Nátiyje saqlanbaydı."
+      previewBtn: "Biypul sınaq sorawları", previewName: "sınaq", buyFull: "Tolıq blokti ashıw", pickTest: "Testti saylań", bestLbl: "eń jaqsı", exitTest: "Testten shıǵıw", exitBtn: "Shıǵıw", rights: "Barlıq huqıqlar qorǵalǵan. Test hám sorawlardı ruxsatsız kóshiriw, tarqatıw hám satıw qadaǵan etiledi.", exitAsk: "Testten shıǵasızba? Nátiyje saqlanbaydı."
     }
   };
 
@@ -146,6 +146,10 @@
   function sectionById(id) { return (window.SECTIONS || []).filter(function (x) { return x.id === id; })[0]; }
   function qCount(id) { return (window.QUESTIONS[id] || []).length; }
   function hasQ(tp) { return qCount(tp.id) > 0; }
+  function copyright() {
+    var a = (window.CONFIG && window.CONFIG.author) || "Huquq Test";
+    return '<p class="copyr">© ' + new Date().getFullYear() + " " + esc(a) + ". " + t().rights + "</p>";
+  }
   function baseId(id) { return String(id).split("#")[0]; }
   function topicTitle(id) {
     if (id.indexOf("mixed") === 0) { return t().mixedName; }
@@ -563,7 +567,7 @@
       '</span></div><div class="stat"><b>' + avg + "%</b><span>" + t().avg + "</span></div></div>" +
       '<div class="list" style="gap:10px"><div class="label">' + t().language + '</div><div class="seg"><button data-act="lang" data-lang="uz" class="' + (state.lang === "uz" ? "on" : "") +
       '">O\'zbekcha</button><button data-act="lang" data-lang="kk" class="' + (state.lang === "kk" ? "on" : "") + '">Qaraqalpaqsha</button></div><p class="sub" style="font-size:13px">' + t().languageHint + "</p></div>" +
-      '<p class="sub" style="font-size:13px">' + (state.ukey ? t().syncOn : t().syncOff) + "</p></div>";
+      '<p class="sub" style="font-size:13px">' + (state.ukey ? t().syncOn : t().syncOff) + "</p>" + copyright() + "</div>";
   }
 
   function viewTests() {
@@ -580,7 +584,7 @@
     return '<div class="screen"><div class="row" style="gap:8px"><button class="xbtn" data-act="testsBack" aria-label="' + t().back + '">' + svg(ICON.left, 20) +
       '</button><div class="meta" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + t().tabs.topics + "</div></div>" +
       '<div class="list" style="gap:8px"><h1 style="font-size:28px">' + esc(tp ? L(tp.title) : base) + '</h1><p class="sub">' + t().pickTest + "</p></div>" +
-      '<div class="list">' + rows + "</div></div>";
+      '<div class="list">' + rows + "</div>" + copyright() + "</div>";
   }
 
   function viewMine() {
@@ -619,7 +623,7 @@
       '" aria-label="' + t().copy + '">' + svg(ICON.copy, 20) + "</button></div>" +
       '<div class="note"><span>1. ' + t().payStep1 + "</span><span>2. " + t().payStep2 + "</span><span>3. " + t().payStep3 + "</span></div>" +
       (window.PREVIEW && window.PREVIEW[tp.id] && window.PREVIEW[tp.id].length ? '<button class="btn ghost spacer" data-act="preview" data-id="' + tp.id + '">' + t().previewBtn + " (" + window.PREVIEW[tp.id].length + ")</button>" : "") +
-      '<button class="btn gold' + (window.PREVIEW && window.PREVIEW[tp.id] ? "" : " spacer") + '" data-act="iPaid" data-id="' + tp.id + '">' + t().iPaid + "</button></div>";
+      '<button class="btn gold' + (window.PREVIEW && window.PREVIEW[tp.id] ? "" : " spacer") + '" data-act="iPaid" data-id="' + tp.id + '">' + t().iPaid + "</button>" + copyright() + "</div>";
   }
 
   function viewNav() {
