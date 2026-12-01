@@ -44,7 +44,7 @@
       ratingAll: "Umumiy", ratingTopics: "Mavzular", lbHint: "Eng ko'p ball to'plagan foydalanuvchilar.", lbEmpty: "Reyting hozircha bo'sh.", lbErr: "Reytingni yuklab bo'lmadi.",
       you: "siz", testsN: function (n) { return n + " ta test"; },
       syncOn: "Natijalar qurilmalar o'rtasida sinxronlanadi.", syncOff: "Sinxronlash va reyting uchun botga /start yuboring va chatdagi menyu tugmasi orqali oching.",
-      previewBtn: "Bepul sinov savoli", previewName: "sinov"
+      previewBtn: "Bepul sinov savollari", previewName: "sinov", buyFull: "To'liq blokni ochish", pickTest: "Testni tanlang", bestLbl: "eng yaxshi"
     },
     kk: {
       appName: "Huqıq Test",
@@ -84,7 +84,7 @@
       ratingAll: "Ulıwma", ratingTopics: "Temalar", lbHint: "Eń kóp bal toplaǵan paydalanıwshılar.", lbEmpty: "Reyting házirshe bos.", lbErr: "Reytingti júklep bolmadı.",
       you: "siz", testsN: function (n) { return n + " test"; },
       syncOn: "Nátiyjeler qurılmalar arasında sinxronlanadı.", syncOff: "Sinxronlaw hám reyting ushın botqa /start jiberip, chattaǵı menyu túymesi arqalı ashıń.",
-      previewBtn: "Biypul sınaq soraw", previewName: "sınaq"
+      previewBtn: "Biypul sınaq sorawları", previewName: "sınaq", buyFull: "Tolıq blokti ashıw", pickTest: "Testti saylań", bestLbl: "eń jaqsı"
     }
   };
 
@@ -146,9 +146,14 @@
   function sectionById(id) { return (window.SECTIONS || []).filter(function (x) { return x.id === id; })[0]; }
   function qCount(id) { return (window.QUESTIONS[id] || []).length; }
   function hasQ(tp) { return qCount(tp.id) > 0; }
+  function baseId(id) { return String(id).split("#")[0]; }
   function topicTitle(id) {
     if (id.indexOf("mixed") === 0) { return t().mixedName; }
     if (id.indexOf("preview:") === 0) { var pt = topicById(id.slice(8)); return (pt ? L(pt.title) : id) + " (" + t().previewName + ")"; }
+    if (id.indexOf("#") > 0) {
+      var parts = id.split("#"), bt = topicById(parts[0]), tl = (state.tests[parts[0]] || []).filter(function (x) { return x.id === parts[1]; })[0];
+      return (bt ? L(bt.title) : parts[0]) + " · " + (tl && tl.title ? L(tl.title) : parts[1]);
+    }
     var tp = topicById(id);
     return tp ? L(tp.title) : id;
   }
@@ -226,7 +231,7 @@
     var s = safeGet(UKEY_KEY);
     return s && /^[A-Za-z0-9_-]{16,64}$/.test(s) ? s : null;
   }
-  state.ukey = initUkey(); state.ratingTab = "all"; state.lb = null; state.myLb = null;
+  state.tests = {}; state.testsFor = null; state.ukey = initUkey(); state.ratingTab = "all"; state.lb = null; state.myLb = null;
 
   function hashKey(key, cb) {
     try {
@@ -296,21 +301,38 @@
     return { topicId: topicId, items: items, i: 0, startedAt: Date.now(), deadline: Date.now() + items.length * 60000 };
   }
 
+  function normalizeTests(data) {
+    if (data.tests && data.tests.length) return data.tests.filter(function (x) { return x && x.questions && x.questions.length; });
+    if (data.questions && data.questions.length) return [{ id: "t1", title: { uz: "Test-1", kk: "Test-1" }, questions: data.questions }];
+    return [];
+  }
+  function ensureTests(base, cb) {
+    if (state.tests[base]) { cb(null, state.tests[base]); return; }
+    var key = state.grants[base]; if (!key) { cb("missing"); return; }
+    fetchGrant(key, function (err, data) {
+      if (err) { cb(err); return; }
+      var tests = normalizeTests(data);
+      if (!tests.length) { cb("empty"); return; }
+      state.tests[base] = tests; cb(null, tests);
+    });
+  }
+
   function startQuiz(topicId) {
-    var tp = topicById(topicId);
+    var base = baseId(topicId), tp = topicById(base);
     if (tp && tp.paid) {
-      var key = state.grants[topicId];
-      if (!key) { state.pay = topicId; state.view = "pay"; render(); return; }
+      if (!state.grants[base]) { state.pay = base; state.view = "pay"; render(); return; }
       state.view = "loading"; render();
-      fetchGrant(key, function (err, data) {
-        if (!err && data && data.questions && data.questions.length) {
-          window.QUESTIONS[topicId] = data.questions;
-          beginQuiz(topicId);
-          return;
+      ensureTests(base, function (err, tests) {
+        if (err) {
+          if (err === "missing") { delete state.grants[base]; saveGrants(); state.pay = base; state.view = "pay"; }
+          else { state.view = "tabs"; notify(t().loadErr); }
+          render(); return;
         }
-        if (err === "missing") { delete state.grants[topicId]; saveGrants(); state.pay = topicId; state.view = "pay"; }
-        else { state.view = "tabs"; notify(t().loadErr); }
-        render();
+        var tid = topicId.indexOf("#") > 0 ? topicId.split("#")[1] : null;
+        var test = tid ? tests.filter(function (x) { return x.id === tid; })[0] : null;
+        if (!test) { state.testsFor = base; state.view = "tests"; render(); return; }
+        window.QUESTIONS[topicId] = test.questions;
+        beginQuiz(topicId);
       });
       return;
     }
@@ -468,6 +490,7 @@
 
   function viewResult() {
     var r = state.result.res, pct = pctOf(r), wrong = state.result.wrong;
+    var isPrev = r.topicId.indexOf("preview:") === 0;
     var keys = ["A", "B", "C", "D", "E", "F"];
     var mistakes = wrong.length ? wrong.map(function (w) {
       var it = w.it;
@@ -480,7 +503,8 @@
       '<div class="list center" style="gap:8px"><h1 style="font-size:28px">' + t().verdict(pct) + '</h1><p class="sub">' + t().verdictSub(pct) + "</p></div>" +
       '<div class="stats"><div class="stat"><b>' + fmt(r.secs) + "</b><span>" + t().spent + '</span></div><div class="stat"><b>+' + r.points + "</b><span>" + t().points + "</span></div></div>" +
       (wrong.length ? '<div class="name">' + t().mistakesTitle + "</div>" : "") + '<div class="list">' + mistakes + "</div>" +
-      '<div class="list spacer"><button class="btn gold" data-act="retry" data-id="' + r.topicId + '">' + t().retry + '</button><button class="btn ghost" data-act="goTopics">' + t().toTopics + "</button></div></div>";
+      '<div class="list spacer">' + (isPrev && topicById(r.topicId.slice(8)) && !state.grants[r.topicId.slice(8)] ? '<button class="btn gold" data-act="buyFromPreview" data-id="' + esc(r.topicId.slice(8)) + '">' + t().buyFull + "</button>" : "") +
+      '<button class="btn ' + (isPrev ? "ghost" : "gold") + '" data-act="retry" data-id="' + r.topicId + '">' + t().retry + '</button><button class="btn ghost" data-act="goTopics">' + t().toTopics + "</button></div></div>";
   }
 
   function viewRating() {
@@ -503,10 +527,10 @@
 
   function viewTopicRating(seg) {
     var rows = window.TOPICS.filter(function (tp) {
-      return hasQ(tp) || state.history.some(function (r) { return r.topicId === tp.id; });
+      return hasQ(tp) || state.history.some(function (r) { return baseId(r.topicId) === tp.id; });
     }).map(function (tp) {
       var best = null;
-      state.history.forEach(function (r) { if (r.topicId === tp.id) { var p = pctOf(r); if (best === null || p > best) best = p; } });
+      state.history.forEach(function (r) { if (baseId(r.topicId) === tp.id) { var p = pctOf(r); if (best === null || p > best) best = p; } });
       return '<div class="card"><div class="ico">' + svg(ICON[tp.icon] || ICON.doc, 22, "#C9A24B") + '</div><div class="grow"><div class="name">' + esc(L(tp.title)) +
         '</div></div><div class="pct">' + (best === null ? '<span class="meta">' + t().ratingNone + "</span>" : best + "%") + "</div></div>";
     }).join("");
@@ -528,6 +552,23 @@
       '<div class="list" style="gap:10px"><div class="label">' + t().language + '</div><div class="seg"><button data-act="lang" data-lang="uz" class="' + (state.lang === "uz" ? "on" : "") +
       '">O\'zbekcha</button><button data-act="lang" data-lang="kk" class="' + (state.lang === "kk" ? "on" : "") + '">Qaraqalpaqsha</button></div><p class="sub" style="font-size:13px">' + t().languageHint + "</p></div>" +
       '<p class="sub" style="font-size:13px">' + (state.ukey ? t().syncOn : t().syncOff) + "</p></div>";
+  }
+
+  function viewTests() {
+    var base = state.testsFor, tp = topicById(base), tests = state.tests[base] || [];
+    var rows = tests.map(function (x, i) {
+      var id = base + "#" + x.id, best = null;
+      state.history.forEach(function (r) { if (r.topicId === id) { var p = pctOf(r); if (best === null || p > best) best = p; } });
+      var meta = t().questionsN(x.questions.length) + (best !== null ? " · " + t().bestLbl + " " + best + "%" : "");
+      var title = x.title ? L(x.title) : "Test-" + (i + 1);
+      return '<button class="card" data-act="start" data-id="' + esc(id) + '"><div class="ico">' + svg(ICON.clipcheck, 22, "#C9A24B") +
+        '</div><div class="grow"><div class="name">' + esc(title) + '</div><div class="meta">' + meta + "</div></div>" +
+        (best !== null ? svg(ICON.check, 20, "#5FD39A") : svg(ICON.right, 20, "#AAB3CC")) + "</button>";
+    }).join("");
+    return '<div class="screen"><div class="row" style="gap:8px"><button class="xbtn" data-act="testsBack" aria-label="' + t().back + '">' + svg(ICON.left, 20) +
+      '</button><div class="meta" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + t().tabs.topics + "</div></div>" +
+      '<div class="list" style="gap:8px"><h1 style="font-size:28px">' + esc(tp ? L(tp.title) : base) + '</h1><p class="sub">' + t().pickTest + "</p></div>" +
+      '<div class="list">' + rows + "</div></div>";
   }
 
   function viewMine() {
@@ -565,7 +606,7 @@
       esc(card.number || "") + '</div><div class="meta">' + esc(card.owner || "") + '</div></div><button class="xbtn" data-act="copy" data-text="' + esc(card.number || "") +
       '" aria-label="' + t().copy + '">' + svg(ICON.copy, 20) + "</button></div>" +
       '<div class="note"><span>1. ' + t().payStep1 + "</span><span>2. " + t().payStep2 + "</span><span>3. " + t().payStep3 + "</span></div>" +
-      (window.PREVIEW && window.PREVIEW[tp.id] && window.PREVIEW[tp.id].length ? '<button class="btn ghost spacer" data-act="preview" data-id="' + tp.id + '">' + t().previewBtn + "</button>" : "") +
+      (window.PREVIEW && window.PREVIEW[tp.id] && window.PREVIEW[tp.id].length ? '<button class="btn ghost spacer" data-act="preview" data-id="' + tp.id + '">' + t().previewBtn + " (" + window.PREVIEW[tp.id].length + ")</button>" : "") +
       '<button class="btn gold' + (window.PREVIEW && window.PREVIEW[tp.id] ? "" : " spacer") + '" data-act="iPaid" data-id="' + tp.id + '">' + t().iPaid + "</button></div>";
   }
 
@@ -584,12 +625,26 @@
     if (state.view === "quiz" && state.quiz) html = viewQuiz();
     else if (state.view === "result" && state.result) html = viewResult() + viewNav();
     else if (state.view === "pay" && state.pay) html = viewPay() + viewNav();
+    else if (state.view === "tests" && state.testsFor) html = viewTests() + viewNav();
     else if (state.view === "loading") html = '<div class="screen"><div class="empty" style="margin:auto 0">' + t().loading + "</div></div>" + viewNav();
     else {
       state.view = "tabs";
       html = { home: viewHome, topics: viewTopics, rating: viewRating, profile: viewProfile }[state.tab]() + viewNav();
     }
-    app.innerHTML = html;
+    var pid = state.view === "quiz" && state.quiz ? state.quiz.topicId : state.view === "result" && state.result ? state.result.res.topicId : "";
+    var ptp = pid ? topicById(baseId(pid)) : null;
+    var protectedView = !!(ptp && ptp.paid);
+    document.body.classList.toggle("prot", protectedView);
+    app.innerHTML = html + (protectedView ? watermark() : "");
+  }
+
+  // Pullik savollar ustida foydalanuvchi belgisi (suv belgisi): rasm tarqalsa, kim tarqatgani bilinadi
+  function watermark() {
+    var u = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null;
+    var label = u ? (u.id + " " + (u.username ? "@" + u.username : (u.first_name || ""))) : (state.ukey ? "ID " + state.ukey.slice(0, 6) : "huquq-test");
+    var txt = esc(label).replace(/&#39;/g, "'");
+    var svgTxt = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="140"><text x="10" y="80" fill="#ffffff" fill-opacity="0.09" font-size="15" font-family="sans-serif" transform="rotate(-25 110 70)">' + txt + "</text></svg>";
+    return '<div class="wm" style="background:url(\'data:image/svg+xml;utf8,' + encodeURIComponent(svgTxt) + "')\"></div>";
   }
 
   function renderKeepScroll() { var y = window.scrollY; render(); window.scrollTo(0, y); }
@@ -602,7 +657,9 @@
     // Oyna fonini bosganda yopiladi, lekin ichidagi tugmalar yopmasin
     if (act === "closeSheet" && el.classList.contains("sheet-back") && e.target !== el) return;
     if (act === "tab") { state.tab = el.getAttribute("data-tab"); state.view = "tabs"; state.section = null; if (state.tab === "rating") state.lb = null; render(); window.scrollTo(0, 0); }
+    else if (act === "testsBack") { state.view = "tabs"; state.tab = "topics"; render(); window.scrollTo(0, 0); }
     else if (act === "ratingTab") { state.ratingTab = el.getAttribute("data-tab"); render(); }
+    else if (act === "buyFromPreview") { state.pay = el.getAttribute("data-id"); state.view = "pay"; render(); window.scrollTo(0, 0); }
     else if (act === "preview") { var pid = el.getAttribute("data-id"); window.QUESTIONS["preview:" + pid] = window.PREVIEW[pid]; beginQuiz("preview:" + pid); window.scrollTo(0, 0); }
     else if (act === "section") { state.section = el.getAttribute("data-id"); render(); window.scrollTo(0, 0); }
     else if (act === "sectionBack") { state.section = null; render(); window.scrollTo(0, 0); }
@@ -622,6 +679,7 @@
     else if (act === "lang") { state.lang = el.getAttribute("data-lang"); safeSet(LANG_KEY, state.lang); render(); }
   });
 
+  document.addEventListener("contextmenu", function (e) { if (document.body.classList.contains("prot")) e.preventDefault(); });
   render();
   initGrants();
   pullHistory();

@@ -2,13 +2,13 @@
 // (Bot tokeni va Firebase xizmat kaliti (serviceAccountKey.json) bu yerga YOZILMAYDI.)
 window.CONFIG = {
   // Botingiz username'i, @ belgisisiz. Masalan: "huquq_test_bot"
-  botUsername: "@huqiqtest_bot",
+  botUsername: "huqiqtest_bot",
 
   // To'lov qabul qilinadigan karta (foydalanuvchiga ko'rsatiladi)
   card: { number: "5614 6865 0884 9695", owner: "Saypnazarov Temur" },
 
   // Har bir pullik blok narxi (matn ko'rinishida, ilovada shunday chiqadi)
-  prices: { sinf8: "NARX", sinf9: "NARX", sinf10: "NARX", sinf11: "NARX" },
+  prices: { sinf8: "10 000 som", sinf9: "10 000 som", sinf10: "10 000 som", sinf11: "10 000 som" },
 
   // Firebase konsolida: Project settings > General > Your apps > Web app > SDK setup and configuration.
   // Bu qiymatlar ochiq bo'lishi mumkin (xavfsizlikni Firestore qoidalari ta'minlaydi).

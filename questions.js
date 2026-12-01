@@ -265,9 +265,68 @@ window.QUESTIONS = {
   ]
 };
 
-// Pullik bloklar uchun BEPUL SINOV savollari (to'lashdan oldin ko'rsatiladi, ochiq turadi).
-// Har bir blokka 1-2 ta savol qo'ying. Hozir sinf8 ga NAMUNA sifatida "nazariya"dagi birinchi savol qo'yilgan:
-// uni 8-sinf darsligidan olingan haqiqiy savol bilan almashtiring.
+// ====== Pullik bloklar uchun BEPUL SINOV savollari (3-5 ta) ======
+// To'lashdan oldin ochiq ko'rsatiladi. DIQQAT: bular umumiy konstitutsiyaviy bilimga asoslangan NAMUNA savollar.
+// Har bir blok uchun ularni shu darslikdan olingan savollar bilan almashtirish tavsiya etiladi.
+// Qoraqalpoqcha matnlarni ham tekshirib chiqing.
+function P(qu, qk, opts, a, eu, ek) {
+  return { q: { uz: qu, kk: qk }, o: opts.map(function (x) { return { uz: x[0], kk: x[1] }; }), a: a, e: { uz: eu, kk: ek } };
+}
 window.PREVIEW = {
-  sinf8: [window.QUESTIONS.nazariya[0]]
+  sinf8: [
+    P("O'zbekiston Respublikasi Konstitutsiyasi qachon qabul qilingan?", "Ózbekstan Respublikası Konstitutsiyası qashan qabıllanǵan?",
+      [["1992-yil 8-dekabr", "1992-jıl 8-dekabr"], ["1991-yil 1-sentabr", "1991-jıl 1-sentyabr"], ["1995-yil 8-dekabr", "1995-jıl 8-dekabr"], ["1990-yil 20-iyun", "1990-jıl 20-iyun"]], 0,
+      "Konstitutsiya 1992-yil 8-dekabrda qabul qilingan va shu kun Konstitutsiya kuni sifatida nishonlanadi.", "Konstitutsiya 1992-jıl 8-dekabrde qabıllanǵan hám sol kún Konstitutsiya kúni retinde belgilenedi."),
+    P("Davlat ramzlari qaysilar?", "Mámleketlik simvollar qaysılar?",
+      [["Bayroq, gerb va madhiya", "Bayraq, gerb hám gimn"], ["Bayroq, gerb va pul birligi", "Bayraq, gerb hám pul birligi"], ["Bayroq, madhiya va poytaxt", "Bayraq, gimn hám paytaxt"], ["Gerb, madhiya va davlat tili", "Gerb, gimn hám mámleketlik til"]], 0,
+      "Davlat ramzlari: davlat bayrog'i, davlat gerbi va davlat madhiyasi.", "Mámleketlik simvollar: mámleketlik bayraq, gerb hám gimn."),
+    P("Davlat hokimiyati qaysi uch tarmoqqa bo'linadi?", "Mámleketlik hákimiyat qaysı úsh tarawǵa bólinedi?",
+      [["Qonun chiqaruvchi, ijro etuvchi va sud", "Nızam shıǵarıwshı, atqarıwshı hám sud"], ["Qonun chiqaruvchi, harbiy va sud", "Nızam shıǵarıwshı, áskeriy hám sud"], ["Ijro etuvchi, moliyaviy va sud", "Atqarıwshı, finanslıq hám sud"], ["Siyosiy, iqtisodiy va ijtimoiy", "Siyasiy, ekonomikalıq hám sociallıq"]], 0,
+      "Hokimiyat bo'linishi tamoyiliga ko'ra davlat hokimiyati qonun chiqaruvchi, ijro etuvchi va sud tarmoqlariga bo'linadi.", "Hákimiyat bólinisi principine kóre mámleketlik hákimiyat nızam shıǵarıwshı, atqarıwshı hám sud tarawlarına bólinedi."),
+    P("Saylov huquqiga ega bo'lish uchun fuqaro necha yoshga to'lgan bo'lishi kerak?", "Saylaw huqıqına iye bolıw ushın puqara neshe jasqa tolǵan bolıwı kerek?",
+      [["18 yosh", "18 jas"], ["16 yosh", "16 jas"], ["21 yosh", "21 jas"], ["25 yosh", "25 jas"]], 0,
+      "Saylash huquqi 18 yoshga to'lgan fuqarolarga beriladi.", "Saylaw huqıqı 18 jasqa tolǵan puqaralarǵa beriledi.")
+  ],
+  sinf9: [
+    P("Oliy Majlis qaysi palatalardan iborat?", "Oliy Majlis qaysı palatalardan ibarat?",
+      [["Senat va Qonunchilik palatasi", "Senat hám Nızamshılıq palatası"], ["Senat va Davlat Kengashi", "Senat hám Mámleketlik Keńes"], ["Qonunchilik palatasi va Vazirlar Mahkamasi", "Nızamshılıq palatası hám Ministrler Kabineti"], ["Xalq majlisi va Senat", "Xalıq májilisi hám Senat"]], 0,
+      "Oliy Majlis ikki palatadan iborat: Senat va Qonunchilik palatasi.", "Oliy Majlis eki palatadan ibarat: Senat hám Nızamshılıq palatası."),
+    P("O'zbekistonda davlat tili qaysi?", "Ózbekstanda mámleketlik til qaysı?",
+      [["O'zbek tili", "Ózbek tili"], ["Rus tili", "Rus tili"], ["Ingliz tili", "Ingliz tili"], ["Fors tili", "Parsı tili"]], 0,
+      "Davlat tili o'zbek tilidir. Qoraqalpog'iston Respublikasida qoraqalpoq tili ham davlat tili hisoblanadi.", "Mámleketlik til ózbek tili. Qaraqalpaqstan Respublikasında qaraqalpaq tili de mámleketlik til esaplanadı."),
+    P("Qoraqalpog'iston Respublikasi O'zbekiston tarkibida qanday maqomga ega?", "Qaraqalpaqstan Respublikası Ózbekstan quramında qanday statusqa iye?",
+      [["Suveren respublika", "Suveren respublika"], ["Oddiy viloyat", "Ápiwayı wálayat"], ["Mustaqil davlat", "Ǵárezsiz mámleket"], ["Avtonom shahar", "Avtonom qala"]], 0,
+      "Konstitutsiyaga ko'ra Qoraqalpog'iston Respublikasi O'zbekiston tarkibidagi suveren respublikadir.", "Konstitutsiyaǵa kóre Qaraqalpaqstan Respublikası Ózbekstan quramındaǵı suveren respublika."),
+    P("Aybsizlik prezumpsiyasi nimani anglatadi?", "Ayıpsızlıq prezumpciyası ne ańlatadı?",
+      [["Sud hukmisiz hech kim aybdor deb topilmaydi", "Sud húkimisiz hesh kim ayıplı dep tabılmaydı"], ["Har bir gumon qilingan shaxs aybdor hisoblanadi", "Hár bir gúman etilgen shaxs ayıplı esaplanadı"], ["Aybsizligini gumon qilingan shaxs isbotlaydi", "Ayıpsızlıǵın gúman etilgen shaxs dálilleydi"], ["Faqat politsiya aybdorlikni belgilaydi", "Tek polkiciya ayıplılıqtı belgileydi"]], 0,
+      "Shaxs sud hukmi qonuniy kuchga kirmaguncha aybdor hisoblanmaydi.", "Shaxs sud húkimi nızamlı kúshke kirmegenshe ayıplı esaplanbaydı.")
+  ],
+  sinf10: [
+    P("Umumiy qoidaga ko'ra jinoiy javobgarlik necha yoshdan boshlanadi?", "Ulıwma qaǵıydaǵa kóre jınayat juwapkershiligi neshe jastan baslanadı?",
+      [["16 yoshdan", "16 jastan"], ["14 yoshdan", "14 jastan"], ["18 yoshdan", "18 jastan"], ["12 yoshdan", "12 jastan"]], 0,
+      "Umumiy qoidaga ko'ra jinoiy javobgarlik 16 yoshdan boshlanadi (ayrim og'ir jinoyatlar uchun 14 yoshdan).", "Ulıwma qaǵıydaǵa kóre jınayat juwapkershiligi 16 jastan baslanadı (ayırım awır jınayatlar ushın 14 jastan)."),
+    P("Mehnat shartnomasi tuzish uchun umumiy yosh qancha?", "Miynet shártnaması dúziw ushın ulıwma jas qansha?",
+      [["16 yosh", "16 jas"], ["14 yosh", "14 jas"], ["18 yosh", "18 jas"], ["20 yosh", "20 jas"]], 0,
+      "Mehnat shartnomasi umumiy qoidaga ko'ra 16 yoshdan tuziladi.", "Miynet shártnaması ulıwma qaǵıydaǵa kóre 16 jastan dúziledi."),
+    P("O'zbekiston Prezidenti necha yil muddatga saylanadi?", "Ózbekstan Prezidenti neshe jıl múddetke saylanadı?",
+      [["7 yil", "7 jıl"], ["5 yil", "5 jıl"], ["4 yil", "4 jıl"], ["10 yil", "10 jıl"]], 0,
+      "Prezident 7 yil muddatga saylanadi.", "Prezident 7 jıl múddetke saylanadı."),
+    P("Sud hokimiyati qanday tamoyil asosida ishlaydi?", "Sud hákimiyatı qanday principke tiykarlanıp isleydi?",
+      [["Qonun chiqaruvchi va ijro etuvchi hokimiyatdan mustaqil", "Nızam shıǵarıwshı hám atqarıwshı hákimiyattan ǵárezsiz"], ["Ijro etuvchi hokimiyatga bo'ysunadi", "Atqarıwshı hákimiyatqa baǵınadı"], ["Faqat hokim ko'rsatmasiga ko'ra", "Tek hákim kórsetpesine kóre"], ["Siyosiy partiyalar nazorati ostida", "Siyasiy partiyalar baqlawı astında"]], 0,
+      "Sud hokimiyati qonun chiqaruvchi va ijro etuvchi hokimiyatdan mustaqil ravishda ish yuritadi.", "Sud hákimiyatı nızam shıǵarıwshı hám atqarıwshı hákimiyattan ǵárezsiz túrde is júrgizedi.")
+  ],
+  sinf11: [
+    P("Mustaqillik kuni qaysi sanada nishonlanadi?", "Ǵárezsizlik kúni qaysı sánede belgilenedi?",
+      [["1-sentabr", "1-sentyabr"], ["8-dekabr", "8-dekabr"], ["21-mart", "21-mart"], ["9-may", "9-may"]], 0,
+      "Mustaqillik kuni har yili 1-sentabrda nishonlanadi.", "Ǵárezsizlik kúni hár jılı 1-sentyabrde belgilenedi."),
+    P("Quyidagilardan qaysi biri fuqaroning konstitutsiyaviy burchi?", "Tómendegilerden qaysı biri puqaranıń konstitutsiyalıq minneti?",
+      [["Qonunlarga rioya qilish va soliq to'lash", "Nızamlarǵa ámel etiw hám salıq tólew"], ["Dam olish huquqi", "Dem alıw huqıqı"], ["Ta'lim olish huquqi", "Bilim alıw huqıqı"], ["Mehnat qilish huquqi", "Miynet etiw huqıqı"]], 0,
+      "Qonunlarga rioya qilish va qonuniy belgilangan soliqlarni to'lash har bir fuqaroning burchi. Qolganlari esa huquqlardir.", "Nızamlarǵa ámel etiw hám nızamlı belgilengen salıqlardı tólew hár bir puqaranıń minneti. Qalǵanları huqıqlar."),
+    P("Oila kodeksiga ko'ra nikoh yoshi necha?", "Shańaraq kodeksine kóre nikah jası neshe?",
+      [["18 yosh", "18 jas"], ["16 yosh", "16 jas"], ["20 yosh", "20 jas"], ["21 yosh", "21 jas"]], 0,
+      "Nikoh yoshi erkaklar va ayollar uchun 18 yosh.", "Nikah jası erkekler hám hayallar ushın 18 jas."),
+    P("Davlat umumiy o'rta ta'limni qanday kafolatlaydi?", "Mámleket ulıwma orta bilimdi qanday kepilleydi?",
+      [["Bepul", "Biypul"], ["Faqat pullik asosda", "Tek pullı tiykarda"], ["Faqat shahar aholisi uchun", "Tek qala xalqı ushın"], ["Faqat tanlov asosida", "Tek saylaw tiykarında"]], 0,
+      "Konstitutsiyaga ko'ra davlat umumiy ta'limning bepul bo'lishini kafolatlaydi.", "Konstitutsiyaǵa kóre mámleket ulıwma bilimniń biypul bolıwın kepilleydi.")
+  ]
 };
