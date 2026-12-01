@@ -44,7 +44,7 @@
       ratingAll: "Umumiy", ratingTopics: "Mavzular", lbHint: "Eng ko'p ball to'plagan foydalanuvchilar.", lbEmpty: "Reyting hozircha bo'sh.", lbErr: "Reytingni yuklab bo'lmadi.",
       you: "siz", testsN: function (n) { return n + " ta test"; },
       syncOn: "Natijalar qurilmalar o'rtasida sinxronlanadi.", syncOff: "Sinxronlash va reyting uchun botga /start yuboring va chatdagi menyu tugmasi orqali oching.",
-      previewBtn: "Bepul sinov savollari", previewName: "sinov", buyFull: "To'liq blokni ochish", pickTest: "Testni tanlang", bestLbl: "eng yaxshi"
+      previewBtn: "Bepul sinov savollari", previewName: "sinov", buyFull: "To'liq blokni ochish", pickTest: "Testni tanlang", bestLbl: "eng yaxshi", exitTest: "Testdan chiqish", exitBtn: "Chiqish", exitAsk: "Testdan chiqasizmi? Natija saqlanmaydi."
     },
     kk: {
       appName: "Huqıq Test",
@@ -84,7 +84,7 @@
       ratingAll: "Ulıwma", ratingTopics: "Temalar", lbHint: "Eń kóp bal toplaǵan paydalanıwshılar.", lbEmpty: "Reyting házirshe bos.", lbErr: "Reytingti júklep bolmadı.",
       you: "siz", testsN: function (n) { return n + " test"; },
       syncOn: "Nátiyjeler qurılmalar arasında sinxronlanadı.", syncOff: "Sinxronlaw hám reyting ushın botqa /start jiberip, chattaǵı menyu túymesi arqalı ashıń.",
-      previewBtn: "Biypul sınaq sorawları", previewName: "sınaq", buyFull: "Tolıq blokti ashıw", pickTest: "Testti saylań", bestLbl: "eń jaqsı"
+      previewBtn: "Biypul sınaq sorawları", previewName: "sınaq", buyFull: "Tolıq blokti ashıw", pickTest: "Testti saylań", bestLbl: "eń jaqsı", exitTest: "Testten shıǵıw", exitBtn: "Shıǵıw", exitAsk: "Testten shıǵasızba? Nátiyje saqlanbaydı."
     }
   };
 
@@ -374,6 +374,18 @@
     render();
   }
 
+  // Testdan natijasiz chiqish
+  function exitQuiz() {
+    var qz = state.quiz; if (!qz) return;
+    if (!window.confirm(t().exitAsk)) return;
+    stopTimer();
+    var base = baseId(qz.topicId), tp = topicById(base);
+    state.quiz = null; state.sheet = false;
+    if (qz.topicId.indexOf("#") > 0 && tp && tp.paid && state.tests[base]) { state.testsFor = base; state.view = "tests"; }
+    else { state.view = "tabs"; }
+    render(); window.scrollTo(0, 0);
+  }
+
   function requestFinish() {
     var qz = state.quiz; if (!qz) return;
     var left = qz.items.length - answeredCount(qz);
@@ -462,7 +474,7 @@
         "</span><span>" + esc(L(it.q.o[orig])) + "</span></button>";
     }).join("");
     var first = qz.i === 0, last = qz.i === n - 1;
-    var html = '<div class="screen" style="padding-bottom:12px"><div class="row topbar"><div class="chip timer">' + svg(ICON.clock, 18, "#C9CFDD") + '<span id="timer">' + fmt(left) + "</span></div>" +
+    var html = '<div class="screen" style="padding-bottom:12px"><div class="row topbar"><div class="row" style="gap:10px"><button class="exitb" data-act="exitQuiz" aria-label="' + t().exitTest + '">' + t().exitBtn + '</button><div class="chip timer">' + svg(ICON.clock, 18, "#C9CFDD") + '<span id="timer">' + fmt(left) + "</span></div></div>" +
       '<button class="finish" data-act="finish">' + svg(ICON.check, 18, "#fff") + t().finish + "</button></div>" +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="row topbar"><div class="meta" style="font-size:14px"><b style="color:var(--ink)">' + t().questionOf(qz.i + 1, n).replace(/(\d+)/, "$1") + '</b></div><div class="meta">' + t().marked(ans, n) + "</div></div>" +
@@ -676,6 +688,7 @@
     else if (act === "closeSheet") { state.sheet = false; render(); }
     else if (act === "jump") { state.quiz.i = +el.getAttribute("data-i"); state.sheet = false; render(); window.scrollTo(0, 0); }
     else if (act === "finish") { requestFinish(); }
+    else if (act === "exitQuiz") { exitQuiz(); }
     else if (act === "lang") { state.lang = el.getAttribute("data-lang"); safeSet(LANG_KEY, state.lang); render(); }
   });
 
