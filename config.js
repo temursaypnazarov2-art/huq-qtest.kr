@@ -10,6 +10,9 @@ window.CONFIG = {
   // To'lov qabul qilinadigan karta (foydalanuvchiga ko'rsatiladi)
   card: { number: "5614 6865 0884 9695", owner: "Temur Saypnazarov" },
 
+  // Yangi foydalanuvchiga bosh sahifada taklif qilinadigan birinchi bepul test (questions.js dagi mavzu id'si)
+  firstTopic: "konst",
+
   // Har bir pullik blok narxi (matn ko'rinishida, ilovada shunday chiqadi)
   prices: { sinf8: "10 000 so'm", sinf9: "10 000 so'm", sinf10: "10 000 so'm", sinf11: "10 000 so'm" },
 

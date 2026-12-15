@@ -52,6 +52,8 @@
       onlyWrong: function (n) { return "Faqat xatolarni ishlash (" + n + ")"; }, wrongName: "xatolar ustida", share: "Do'stga ulashish",
       shareText: function (name, a, b) { return "«" + name + "» testida " + b + " tadan " + a + " ta to'g'ri javob berdim. Siz ham sinab ko'ring!"; },
       myPlace: "Sizning natijangiz", toTop: function (n) { return "Kuchli 20 talikka " + n + " ball qoldi"; }, notInLb: "Test ishlang, bir necha daqiqada reytingda paydo bo'lasiz.",
+      firstTitle: "Birinchi testni ishlang", firstSub: "Bir necha daqiqada darajangizni bilib oling.", firstGo: "Boshlash", about: function (n) { return "taxminan " + n + " daqiqa"; }, firstNote: "Natijalaringiz shu yerda chiqadi.", otherTest: "Boshqa test tanlash",
+      size: "Savol matni o'lchami", sizeSample: "Savollar va javoblar shunday o'lchamda chiqadi.",
       guardTitle: "Bu savollar faqat sizga ochilgan", guardList: ["Har savol ustida sizning ID raqamingiz yozilgan.", "Skrinshot tarqalsa, kimdan chiqqani ko'rinadi.", "Savollar tarqatilsa, blok yopiladi."], guardOk: "Tushundim, boshlash",
       payRule: "Blok faqat sizga ochiladi. Savollarni tarqatsangiz, blok yopiladi.", closedMsg: "Bu blok sizda endi ochiq emas. Savolingiz bo'lsa, Yordam bo'limidan adminga yozing.",
       byTopic: "Mavzular bo'yicha", weak: "Zaif", middle: "O'rtacha", strong: "Kuchli", otherTopic: "Boshqa savollar", fewQ: "Savoli 3 tadan kam mavzuga baho berilmaydi.", drillWeak: function (x, n) { return "Zaif mavzuni ishlash: " + x + " (" + n + ")"; },
@@ -116,6 +118,8 @@
       onlyWrong: function (n) { return "Tek qátelerdi islew (" + n + ")"; }, wrongName: "qáteler ústinde", share: "Dosqa jiberiw",
       shareText: function (name, a, b) { return "«" + name + "» testinde " + b + " sorawdan " + a + " ine durıs juwap berdim. Siz de sınap kóriń!"; },
       myPlace: "Sizdiń nátiyjeńiz", toTop: function (n) { return "Eń kúshli 20 lıqqa " + n + " bal qaldı"; }, notInLb: "Test isleń, birneshe minutta reytingde payda bolasız.",
+      firstTitle: "Birinshi testti isleń", firstSub: "Birneshe minutta dárejeńizdi bilip alıń.", firstGo: "Baslaw", about: function (n) { return "shama menen " + n + " minut"; }, firstNote: "Nátiyjelerińiz usı jerde shıǵadı.", otherTest: "Basqa test saylaw",
+      size: "Soraw teksti ólshemi", sizeSample: "Sorawlar hám juwaplar usınday ólshemde shıǵadı.",
       guardTitle: "Bul sorawlar tek sizge ashılǵan", guardList: ["Hár soraw ústinde sizdiń ID nomerińiz jazılǵan.", "Skrinshot tarqalsa, kimnen shıqqanı kórinedi.", "Sorawlar tarqatılsa, blok jabıladı."], guardOk: "Túsindim, baslaw",
       payRule: "Blok tek sizge ashıladı. Sorawlardı tarqatsańız, blok jabıladı.", closedMsg: "Bul blok sizde endi ashıq emes. Sorawıńız bolsa, Járdem bóliminen adminge jazıń.",
       byTopic: "Temalar boyınsha", weak: "Hálsiz", middle: "Ortasha", strong: "Kúshli", otherTopic: "Basqa sorawlar", fewQ: "Sorawı 3 ten az temaǵa baha berilmeydi.", drillWeak: function (x, n) { return "Hálsiz temanı islew: " + x + " (" + n + ")"; },
@@ -564,9 +568,14 @@
   function requestFinish() {
     var qz = state.quiz; if (!qz) return;
     var left = qz.items.length - answeredCount(qz);
+    if (!left && qz.mode === "practice") { finishQuiz(); return; }  // mashqda hammasi ishlangan: qayta so'ramaymiz
     var msg = left > 0 ? t().finishAsk(left) : t().finishAskAll;
     if (window.confirm(msg)) finishQuiz();
   }
+
+  // ---------- Savol matni o'lchami: A, A+, A++ ----------
+  var SIZE_KEY = "textSize", SIZES = [1, 1.15, 1.3];
+  function applySize(i) { state.size = SIZES[i] ? +i : 0; document.documentElement.style.setProperty("--z", SIZES[state.size]); }
 
   // ---------- Attestatsiya sanasi ----------
   // "2027-03-15" ko'rinishida saqlanadi: Telegram hisobida (CloudStorage) va shu qurilmada.
@@ -610,10 +619,6 @@
   // ---------- Ko'rinishlar ----------
   function fmtDate(ts) { var d = new Date(ts); var p = function (x) { return (x < 10 ? "0" : "") + x; }; return p(d.getDate()) + "." + p(d.getMonth() + 1) + "." + d.getFullYear(); }
 
-  function statCard(icon, color, value, label) {
-    return '<div class="stat big"><div class="sico" style="color:' + color + '">' + svg(ICON[icon], 22, color) + "</div><b>" + value + "</b><span>" + label + "</span></div>";
-  }
-
   // Savol matni: "1) ... 2) ..." va "a) ... b) ..." bandlari alohida qatorlarga ajratiladi
   function questionHtml(text) {
     var re = /(^|[\s;:,.])(\d{1,2}|[a-h])\)\s*/g, m, found = [], next = { n: 1, l: 97 };
@@ -643,9 +648,9 @@
   function viewResume() {
     var s = savedQuiz(); if (!s) return "";
     var done = s.items.filter(function (x) { return x.p !== null; }).length;
-    return '<div class="resume"><button class="resume-go" data-act="resume"><div class="sico gold">' + svg(ICON.play, 22, "#0F1E3D") + '</div><div class="grow"><div class="name">' + t().resume +
-      '</div><div class="meta">' + esc(s.title || topicTitle(s.topicId)) + " · " + (s.mode === "exam" ? t().exam : t().practice) + " · " + done + "/" + s.items.length + "</div>" + progress(Math.round(done / s.items.length * 100)) +
-      '</div></button><button class="resume-x" data-act="resumeDrop" aria-label="' + t().resumeDrop + '">' + svg(ICON.x, 18) + "</button></div>";
+    return '<div class="lead resume"><button class="resume-x" data-act="resumeDrop" aria-label="' + t().resumeDrop + '">' + svg(ICON.x, 18) + '</button><div class="grow"><div class="name">' + esc(s.title || topicTitle(s.topicId)) +
+      '</div><div class="meta">' + (s.mode === "exam" ? t().exam : t().practice) + " · " + done + "/" + s.items.length + "</div>" + progress(Math.round(done / s.items.length * 100)) +
+      '</div><button class="btn gold" data-act="resume">' + t().resume + "</button></div>";
   }
 
   function viewCountdown() {
@@ -683,26 +688,31 @@
       '<div class="list" style="gap:14px">' + card("practice", "book", t().practice, t().practiceDesc) + card("exam", "clock", t().exam, t().examDesc(n)) + "</div></div>";
   }
 
+  function firstTopic() {
+    var free = window.TOPICS.filter(function (tp) { return !tp.paid && hasQ(tp); }), pick = window.CONFIG && window.CONFIG.firstTopic;
+    return free.filter(function (tp) { return tp.id === pick; })[0] || free[0];
+  }
+  // Har holatda bitta tilla tugma: tugallanmagan test -> Davom ettirish, yangi odam -> Boshlash, qolganlar -> Test boshlash
   function viewHome() {
-    var h = state.history, n = h.length;
-    var best = n ? Math.max.apply(null, h.map(pctOf)) : null;
-    var avg = n ? Math.round(h.reduce(function (s, r) { return s + r.correct / r.total; }, 0) / n * 100) : 0;
-    var st = streakDays();
+    var h = state.history, n = h.length, resume = viewResume(), first = !n && !resume ? firstTopic() : null;
+    var head = '<div class="screen"><div class="row topbar"><div class="row brand">' + logo(48) + t().appName + '</div><button class="xbtn" data-act="help" aria-label="' + t().help + '">' + svg(ICON.help, 22) + "</button></div>" +
+      '<div class="list" style="gap:6px"><h1>' + esc(t().hello(userName())) + '</h1><p class="sub">' + (first ? t().firstSub : t().helloSub) + "</p></div>";
+    var other = '<button class="card" data-act="tab" data-tab="topics"><div class="ico">' + svg(ICON.tests, 22, "#C9A24B") + '</div><div class="grow"><div class="name">' + t().otherTest + "</div></div>" + svg(ICON.right, 20, "#AAB3CC") + "</button>";
+    if (first) {
+      var q = qCount(first.id);
+      return head + '<div class="lead"><div class="sec-t">' + t().firstTitle + '</div><div class="meta" style="font-size:14px">' + esc(L(first.title)) + " · " + t().questionsN(q) + " · " + t().about(Math.ceil(q / 2)) +
+        '</div><button class="btn gold" data-act="first">' + t().firstGo + "</button></div>" + viewCountdown() + other + '<p class="sub center" style="font-size:14px;padding:8px 0">' + t().firstNote + "</p></div>";
+    }
+    var html = head + viewCountdown() + (resume ? resume + other : '<button class="btn gold" data-act="tab" data-tab="topics">' + t().startTest + "</button>");
+    if (!n) return html + '<p class="sub center" style="font-size:14px;padding:8px 0">' + t().firstNote + "</p></div>";
+    var best = Math.max.apply(null, h.map(pctOf)), avg = Math.round(h.reduce(function (s, r) { return s + r.correct / r.total; }, 0) / n * 100);
     var recent = h.slice(-5).reverse();
-    var list = recent.length ? '<div class="list">' + recent.map(function (r) {
+    return html + '<div class="strip">' + [[best + "%", t().best], [avg + "%", t().avg], [n, t().attempts], [streakDays() + " " + t().dayWord, t().streak]].map(function (x) {
+      return "<div><b>" + x[0] + "</b><span>" + x[1] + "</span></div>";
+    }).join("") + '</div><div class="row topbar" style="margin-top:6px"><div class="name">' + t().yourResults + '</div><div class="meta">' + t().lastN(recent.length) + '</div></div><div class="list">' + recent.map(function (r) {
       return '<div class="card"><div class="grow"><div class="name">' + esc(topicTitle(r.topicId)) + '</div><div class="meta">' + fmtDate(r.date) + " · " + fmt(r.secs) +
         " · " + r.correct + "/" + r.total + '</div></div><div class="pct">' + pctOf(r) + "%</div></div>";
-    }).join("") + "</div>" : '<div class="empty">' + t().noResults + "</div>";
-    return '<div class="screen"><div class="row topbar"><div class="row brand">' + logo(48) + t().appName + '</div><button class="xbtn" data-act="help" aria-label="' + t().help + '">' + svg(ICON.help, 22) + "</button></div>" +
-      '<div class="list" style="gap:6px"><h1>' + esc(t().hello(userName())) + '</h1><p class="sub">' + t().helloSub + "</p></div>" + viewCountdown() + viewResume() +
-      '<button class="cta" data-act="tab" data-tab="topics"><div class="sico gold">' + svg(ICON.tests, 22, "#0F1E3D") + '</div><div class="grow"><div class="name">' + t().startTest +
-      '</div><div class="meta">' + t().pickTopic + "</div></div>" + svg(ICON.right, 20, "#C9A24B") + "</button>" +
-      '<div class="grid2">' +
-      statCard("cup", "#C9A24B", best === null ? "—" : best + "%", t().best) +
-      statCard("target", "#6FB7FF", avg + "%", t().avg) +
-      statCard("list", "#9AA7FF", n, t().attempts) +
-      statCard("flame", "#FFA45C", st + " " + t().dayWord, t().streak) + "</div>" +
-      '<div class="row topbar" style="margin-top:6px"><div class="name">' + t().yourResults + '</div>' + (recent.length ? '<div class="meta">' + t().lastN(recent.length) + "</div>" : "") + "</div>" + list + "</div>";
+    }).join("") + "</div></div>";
   }
 
   function viewTopics() {
@@ -755,7 +765,7 @@
     var verdict = shown ? '<div class="note ' + (good ? "ok" : "bad") + '" role="status"><b>' + (good ? t().right : t().wrongIs + esc(L(it.q.o[it.q.a]))) + "</b>" + (L(it.q.e) ? "<span>" + esc(L(it.q.e)) + "</span>" : "") + "</div>" : "";
     var first = qz.i === 0, last = qz.i === n - 1;
     var html = '<div class="screen' + (shown && state.justPicked ? " go" : "") + '" style="padding-bottom:12px"><div class="row topbar"><div class="row" style="gap:10px"><button class="exitb" data-act="exitQuiz" aria-label="' + t().exitTest + '">' + t().exitBtn + '</button><div class="chip timer' + (isLate(qz) ? " late" : "") + '">' + svg(ICON.clock, 18) + '<span id="timer">' + clockText(qz) + "</span></div></div>" +
-      '<button class="finish" data-act="finish">' + svg(ICON.check, 18, "#fff") + t().finish + "</button></div>" +
+      (last ? "" : '<button class="finish" data-act="finish">' + t().finish + "</button>") + "</div>" +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="row topbar"><div class="meta" style="font-size:14px"><b style="color:var(--ink)">' + t().questionOf(qz.i + 1, n).replace(/(\d+)/, "$1") + '</b></div><div class="meta">' + t().marked(ans, n) + "</div></div>" +
       '<div class="meta" style="margin-top:-8px">' + esc(quizTitle(qz)) + " · " + (qz.mode === "exam" ? t().exam : t().practice) + "</div>" +
@@ -763,7 +773,7 @@
       '<div class="list">' + opts + verdict + "</div></div>" +
       '<div class="qbar"><button class="qb prev" data-act="prev"' + (first ? " disabled" : "") + ">" + svg(ICON.left, 18) + t().prev + "</button>" +
       '<button class="qb gridbtn" data-act="grid" aria-label="' + t().gridLabel + '">' + svg(ICON.gridsq, 22) + "</button>" +
-      '<button class="qb nextb" data-act="next"' + (last ? " disabled" : "") + ">" + t().next + svg(ICON.right, 18, "currentColor") + "</button></div>";
+      (last ? '<button class="qb nextb last" data-act="finish">' + t().finishTest + "</button></div>" : '<button class="qb nextb" data-act="next">' + t().next + svg(ICON.right, 18, "currentColor") + "</button></div>");
     if (state.sheet) html += viewSheet(qz, ans, n);
     return html;
   }
@@ -777,7 +787,7 @@
       '<div class="row topbar"><div class="list" style="gap:4px"><div class="name" style="font-size:20px">' + t().questions + '</div><div class="meta">' + t().sheetSub(ans, n) +
       '</div></div><button class="xbtn" data-act="closeSheet" aria-label="' + t().close + '">' + svg(ICON.x, 20) + "</button></div>" +
       '<div class="nums">' + cells + "</div>" +
-      '<button class="btn green" data-act="finish">' + svg(ICON.check, 20, "#fff") + '<span style="margin-left:8px">' + t().finishTest + "</span></button></div></div>";
+      '<button class="btn gold" data-act="finish">' + svg(ICON.check, 20) + '<span style="margin-left:8px">' + t().finishTest + "</span></button></div></div>";
   }
 
   function viewThemes(list) {
@@ -886,6 +896,9 @@
       '</span></div><div class="stat"><b>' + avg + "%</b><span>" + t().avg + "</span></div></div>" +
       '<div class="list" style="gap:10px"><div class="label">' + t().language + '</div><div class="seg"><button data-act="lang" data-lang="uz" class="' + (state.lang === "uz" ? "on" : "") +
       '">O\'zbekcha</button><button data-act="lang" data-lang="kk" class="' + (state.lang === "kk" ? "on" : "") + '">Qaraqalpaqsha</button></div><p class="sub" style="font-size:13px">' + t().languageHint + "</p></div>" +
+      '<div class="list" style="gap:10px"><div class="label">' + t().size + '</div><div class="seg">' + ["A", "A+", "A++"].map(function (x, i) {
+        return '<button data-act="size" data-i="' + i + '" aria-pressed="' + (state.size === i) + '" class="' + (state.size === i ? "on" : "") + '" style="font-size:' + (15 + i * 3) + 'px">' + x + "</button>";
+      }).join("") + '</div><p class="sample">' + t().sizeSample + "</p></div>" +
       '<button class="card" data-act="help"><div class="ico">' + svg(ICON.help, 22, "#C9A24B") + '</div><div class="grow"><div class="name">' + t().help + '</div><div class="meta">' + t().helpDesc + "</div></div>" + svg(ICON.right, 20, "#AAB3CC") + "</button>" +
       '<p class="sub" style="font-size:13px">' + (state.ukey ? t().syncOn : t().syncOff) + "</p>" + copyright() + "</div>";
   }
@@ -1060,6 +1073,8 @@
     else if (act === "jump") { state.quiz.i = +el.getAttribute("data-i"); state.sheet = false; render(); window.scrollTo(0, 0); }
     else if (act === "finish") { requestFinish(); }
     else if (act === "exitQuiz") { exitQuiz(); }
+    else if (act === "size") { applySize(el.getAttribute("data-i")); safeSet(SIZE_KEY, state.size); renderKeepScroll(); }
+    else if (act === "first") { beginQuiz(firstTopic().id, "practice"); }
     else if (act === "lang") { state.lang = el.getAttribute("data-lang"); safeSet(LANG_KEY, state.lang); render(); }
   });
 
@@ -1067,7 +1082,7 @@
   // Ilova yopilayotganda yoki orqaga o'tganda joriy testni saqlab qo'yamiz
   document.addEventListener("visibilitychange", function () { if (document.hidden) saveQuiz(); });
   window.addEventListener("pagehide", saveQuiz);
-  loadExam(); loadGuard();
+  applySize(safeGet(SIZE_KEY)); loadExam(); loadGuard();
   render();
   initGrants();
   loadCatalog();
