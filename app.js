@@ -44,7 +44,14 @@
       ratingAll: "Umumiy", ratingTopics: "Mavzular", lbHint: "Eng ko'p ball to'plagan foydalanuvchilar.", lbEmpty: "Reyting hozircha bo'sh.", lbErr: "Reytingni yuklab bo'lmadi.",
       you: "siz", testsN: function (n) { return n + " ta test"; },
       syncOn: "Natijalar qurilmalar o'rtasida sinxronlanadi.", syncOff: "Sinxronlash va reyting uchun botga /start yuboring va chatdagi menyu tugmasi orqali oching.",
-      previewBtn: "Bepul sinov savollari", previewName: "sinov", buyFull: "To'liq blokni ochish", pickTest: "Testni tanlang", bestLbl: "eng yaxshi", exitTest: "Testdan chiqish", exitBtn: "Chiqish", rights: "Barcha huquqlar himoyalangan. Test va savollarni ruxsatsiz nusxalash, tarqatish va sotish taqiqlanadi.", exitAsk: "Testdan chiqasizmi? Natija saqlanmaydi."
+      previewBtn: "Bepul sinov savollari", previewName: "sinov", buyFull: "To'liq blokni ochish", pickTest: "Testni tanlang", bestLbl: "eng yaxshi", exitTest: "Testdan chiqish", exitBtn: "Chiqish", rights: "Barcha huquqlar himoyalangan. Test va savollarni ruxsatsiz nusxalash, tarqatish va sotish taqiqlanadi.", exitAsk: "Testdan chiqasizmi? Keyin qolgan joyingizdan davom ettirasiz.",
+      resume: "Davom ettirish", resumeDrop: "Boshlangan testni o'chirish", resumeGone: "Bu testning savollari yangilangan. Testni boshidan boshlang.",
+      pickMode: "Rejimni tanlang", practice: "Mashq", practiceDesc: "Javob darhol tekshiriladi, vaqt cheklanmagan.", exam: "Imtihon", examDesc: function (n) { return n + " daqiqa vaqt, natija oxirida chiqadi."; },
+      right: "To'g'ri!", wrongIs: "Noto'g'ri. To'g'ri javob: ", testsQ: function (a, b) { return a + " ta test · " + b + " ta savol"; }, doneOf: function (a, b) { return a + "/" + b + " test ishlangan"; },
+      inside: "Blok ichida", insideModes: "Mashq va imtihon rejimi", insideMistakes: "Har testdan keyin xatolar tahlili", payHow: "Qanday ochiladi",
+      onlyWrong: function (n) { return "Faqat xatolarni ishlash (" + n + ")"; }, wrongName: "xatolar ustida", share: "Do'stga ulashish",
+      shareText: function (name, a, b) { return "«" + name + "» testida " + b + " tadan " + a + " ta to'g'ri javob berdim. Siz ham sinab ko'ring!"; },
+      myPlace: "Sizning natijangiz", toTop: function (n) { return "Kuchli 20 talikka " + n + " ball qoldi"; }, notInLb: "Test ishlang, bir necha daqiqada reytingda paydo bo'lasiz."
     },
     kk: {
       appName: "Huqıq Test",
@@ -84,7 +91,14 @@
       ratingAll: "Ulıwma", ratingTopics: "Temalar", lbHint: "Eń kóp bal toplaǵan paydalanıwshılar.", lbEmpty: "Reyting házirshe bos.", lbErr: "Reytingti júklep bolmadı.",
       you: "siz", testsN: function (n) { return n + " test"; },
       syncOn: "Nátiyjeler qurılmalar arasında sinxronlanadı.", syncOff: "Sinxronlaw hám reyting ushın botqa /start jiberip, chattaǵı menyu túymesi arqalı ashıń.",
-      previewBtn: "Biypul sınaq sorawları", previewName: "sınaq", buyFull: "Tolıq blokti ashıw", pickTest: "Testti saylań", bestLbl: "eń jaqsı", exitTest: "Testten shıǵıw", exitBtn: "Shıǵıw", rights: "Barlıq huqıqlar qorǵalǵan. Test hám sorawlardı ruxsatsız kóshiriw, tarqatıw hám satıw qadaǵan etiledi.", exitAsk: "Testten shıǵasızba? Nátiyje saqlanbaydı."
+      previewBtn: "Biypul sınaq sorawları", previewName: "sınaq", buyFull: "Tolıq blokti ashıw", pickTest: "Testti saylań", bestLbl: "eń jaqsı", exitTest: "Testten shıǵıw", exitBtn: "Shıǵıw", rights: "Barlıq huqıqlar qorǵalǵan. Test hám sorawlardı ruxsatsız kóshiriw, tarqatıw hám satıw qadaǵan etiledi.", exitAsk: "Testten shıǵasızba? Keyin qalǵan jerińizden dawam ettiresiz.",
+      resume: "Dawam ettiriw", resumeDrop: "Baslanǵan testti óshiriw", resumeGone: "Bul testtiń sorawları jańalanǵan. Testti basınan baslań.",
+      pickMode: "Rejimdi saylań", practice: "Shınıǵıw", practiceDesc: "Juwap birden tekseriledi, waqıt sheklenbegen.", exam: "Imtixan", examDesc: function (n) { return n + " minut waqıt, nátiyje aqırında shıǵadı."; },
+      right: "Durıs!", wrongIs: "Qáte. Durıs juwap: ", testsQ: function (a, b) { return a + " test · " + b + " soraw"; }, doneOf: function (a, b) { return a + "/" + b + " test islengen"; },
+      inside: "Blok ishinde", insideModes: "Shınıǵıw hám imtixan rejimi", insideMistakes: "Hár testten keyin qátelikler talqılawı", payHow: "Qalay ashıladı",
+      onlyWrong: function (n) { return "Tek qátelerdi islew (" + n + ")"; }, wrongName: "qáteler ústinde", share: "Dosqa jiberiw",
+      shareText: function (name, a, b) { return "«" + name + "» testinde " + b + " sorawdan " + a + " ine durıs juwap berdim. Siz de sınap kóriń!"; },
+      myPlace: "Sizdiń nátiyjeńiz", toTop: function (n) { return "Eń kúshli 20 lıqqa " + n + " bal qaldı"; }, notInLb: "Test isleń, birneshe minutta reytingde payda bolasız."
     }
   };
 
@@ -113,6 +127,8 @@
     clipcheck: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/>',
     award: '<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+    play: '<path d="M8 5l11 7-11 7z"/>',
+    share: '<path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>',
     target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8"/>',
     flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
     list: '<path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/>'
@@ -156,7 +172,7 @@
     if (id.indexOf("preview:") === 0) { var pt = topicById(id.slice(8)); return (pt ? L(pt.title) : id) + " (" + t().previewName + ")"; }
     if (id.indexOf("#") > 0) {
       var parts = id.split("#"), bt = topicById(parts[0]), tl = (state.tests[parts[0]] || []).filter(function (x) { return x.id === parts[1]; })[0];
-      return (bt ? L(bt.title) : parts[0]) + " · " + (tl && tl.title ? L(tl.title) : parts[1]);
+      return (bt ? L(bt.title) : parts[0]) + " · " + (tl && tl.title ? L(tl.title) : parts[1].replace(/^t(\d+)$/, "Test-$1"));
     }
     var tp = topicById(id);
     return tp ? L(tp.title) : id;
@@ -209,9 +225,9 @@
       window.TOPICS.forEach(function (tp) {
         if (!tp.paid) return;
         var b = data.blocks[tp.id], soon = !(b && b.questions > 0);
-        if (soon !== !!tp.soon) { tp.soon = soon; changed = true; }
+        tp.soon = soon; tp.info = soon ? null : b; changed = true;
       });
-      if (changed && state.view === "tabs" && state.tab === "topics") renderKeepScroll();
+      if (changed && state.view === "tabs" && state.tab === "topics" || state.view === "pay") renderKeepScroll();
     });
   }
   function openBot(param) {
@@ -294,30 +310,74 @@
   function loadLeaderboard() {
     var d = db(); if (!d) { state.lb = { err: true }; return; }
     state.lb = { loading: true };
-    if (state.ukey && !state.myLb) hashKey(state.ukey, function (h) { state.myLb = h; if (state.lb && state.lb.rows && state.tab === "rating") render(); });
+    if (state.ukey && !state.myLb) hashKey(state.ukey, function (h) { state.myLb = h; if (state.lb && state.lb.rows) { loadMyRow(); if (state.tab === "rating" && state.view === "tabs") render(); } });
     d.collection("leaderboard").orderBy("points", "desc").limit(20).get().then(function (qs) {
       var rows = []; qs.forEach(function (doc) { var x = doc.data(); x.id = doc.id; rows.push(x); });
       state.lb = { rows: rows };
+      loadMyRow();
       if (state.tab === "rating" && state.view === "tabs") render();
     }).catch(function () { state.lb = { err: true }; if (state.tab === "rating" && state.view === "tabs") render(); });
   }
 
-  // ---------- Test ----------
-  function buildQuiz(topicId) {
-    var pool = [];
-    if (topicId.indexOf("mixed") === 0) {
-      var sec = sectionById(topicId.split(":")[1]);
-      var ids = sec ? sec.topics : Object.keys(window.QUESTIONS);
-      ids.forEach(function (id) { (window.QUESTIONS[id] || []).forEach(function (q) { pool.push(q); }); });
-      pool = shuffle(pool).slice(0, 10);
-    } else {
-      pool = shuffle(window.QUESTIONS[topicId] || []);
-    }
-    var items = pool.map(function (q) {
-      return { q: q, order: shuffle(q.o.map(function (_, i) { return i; })), picked: null };
-    });
-    return { topicId: topicId, items: items, i: 0, startedAt: Date.now(), deadline: Date.now() + items.length * 60000 };
+  // Kuchli 20 talikka kirmagan foydalanuvchining o'z qatori
+  function loadMyRow() {
+    var lb = state.lb;
+    if (!state.myLb || !lb || !lb.rows || lb.me || lb.rows.some(function (r) { return r.id === state.myLb; })) return;
+    db().collection("leaderboard").doc(state.myLb).get().then(function (snap) {
+      lb.me = snap.exists ? snap.data() : { none: true };
+      if (state.lb === lb && state.tab === "rating" && state.view === "tabs") renderKeepScroll();
+    }).catch(function () {});
   }
+
+  // ---------- Test ----------
+  // Testning barcha savollari (davom ettirishda saqlangan savollar ham shu yerdan qidiriladi)
+  function poolOf(topicId) {
+    if (topicId.indexOf("preview:") === 0) return (window.PREVIEW || {})[topicId.slice(8)] || [];
+    if (topicId.indexOf("mixed") !== 0) return window.QUESTIONS[topicId] || [];
+    var sec = sectionById(topicId.split(":")[1]), pool = [];
+    (sec ? sec.topics : []).forEach(function (id) { pool = pool.concat(window.QUESTIONS[id] || []); });
+    return pool;
+  }
+  // mode: "practice" (javob darhol tekshiriladi) yoki "exam". only: faqat shu savollar (xatolar ustida ishlash)
+  function buildQuiz(topicId, mode, only) {
+    var pool = shuffle(only || poolOf(topicId));
+    if (!only && topicId.indexOf("mixed") === 0) pool = pool.slice(0, 10);
+    var items = pool.map(function (q) { return { q: q, order: shuffle(q.o.map(function (_, i) { return i; })), picked: null }; });
+    return { topicId: topicId, mode: mode, sub: !!only, items: items, i: 0, startedAt: Date.now(), limit: items.length * 60000 };
+  }
+  function leftSec(qz) { return Math.round((qz.startedAt + qz.limit - Date.now()) / 1000); }
+  function clockText(qz) { return fmt(qz.mode === "exam" ? leftSec(qz) : Math.min(5999, Math.round((Date.now() - qz.startedAt) / 1000))); }
+  function isLate(qz) { return qz.mode === "exam" && qz.limit > 60000 && leftSec(qz) <= 60; }
+
+  // ---------- Boshlangan testni saqlash ----------
+  // Savol matni saqlanmaydi, faqat belgisi: pullik savollar qurilmada qolib ketmasin.
+  var QUIZ_KEY = "huquq_test_quiz";
+  function tgId() { var u = tg && tg.initDataUnsafe && tg.initDataUnsafe.user; return u ? String(u.id) : ""; }
+  function qKey(q) { var s = q.q.uz + "|" + q.o.map(function (o) { return o.uz; }).join("|"), h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36) + "." + s.length; }
+  function saveQuiz() {
+    var qz = state.quiz; if (!qz || !answeredCount(qz)) return;
+    safeSet(QUIZ_KEY, JSON.stringify({
+      u: tgId(), topicId: qz.topicId, title: quizTitle(qz), mode: qz.mode, sub: qz.sub, i: qz.i, at: Date.now(), spent: Date.now() - qz.startedAt, limit: qz.limit,
+      items: qz.items.map(function (it) { return { k: qKey(it.q), o: it.order, p: it.picked }; })
+    }));
+  }
+  function dropSaved() { safeSet(QUIZ_KEY, ""); }
+  function savedQuiz() {
+    try {
+      var s = JSON.parse(safeGet(QUIZ_KEY) || "null");
+      return s && s.u === tgId() && Array.isArray(s.items) && s.items.length && Date.now() - s.at < 7 * 86400000 ? s : null;
+    } catch (e) { return null; }
+  }
+  function resumeQuiz() {
+    var s = savedQuiz(); if (!s) { render(); return; }
+    withQuestions(s.topicId, function () {
+      var byKey = {}; poolOf(s.topicId).forEach(function (q) { byKey[qKey(q)] = q; });
+      var items = s.items.map(function (x) { return { q: byKey[x.k], order: x.o, picked: x.p }; });
+      if (items.some(function (it) { return !it.q; })) { dropSaved(); state.view = "tabs"; render(); notify(t().resumeGone); return; }
+      runQuiz({ topicId: s.topicId, mode: s.mode, sub: s.sub, items: items, i: Math.min(s.i, items.length - 1), startedAt: Date.now() - s.spent, limit: s.limit });
+    });
+  }
+  function quizTitle(qz) { return topicTitle(qz.topicId) + (qz.sub ? " (" + t().wrongName + ")" : ""); }
 
   function normalizeTests(data) {
     if (data.tests && data.tests.length) return data.tests.filter(function (x) { return x && x.questions && x.questions.length; });
@@ -335,74 +395,88 @@
     });
   }
 
-  function startQuiz(topicId) {
+  // Savollar tayyor bo'lgach cb() chaqiriladi. Pullik blok ochilmagan bo'lsa, to'lov oynasi chiqadi.
+  function withQuestions(topicId, cb) {
     var base = baseId(topicId), tp = topicById(base);
-    if (tp && tp.paid) {
-      if (!state.grants[base] && tp.soon) { notify(t().comingSoon); return; }
-      if (!state.grants[base]) { state.pay = base; state.view = "pay"; render(); return; }
-      state.view = "loading"; render();
-      ensureTests(base, function (err, tests) {
-        if (err) {
-          if (err === "missing") { delete state.grants[base]; saveGrants(); state.pay = base; state.view = "pay"; }
-          else { state.view = "tabs"; notify(t().loadErr); }
-          render(); return;
-        }
-        var tid = topicId.indexOf("#") > 0 ? topicId.split("#")[1] : null;
-        var test = tid ? tests.filter(function (x) { return x.id === tid; })[0] : null;
-        if (!test) { state.testsFor = base; state.view = "tests"; render(); return; }
-        window.QUESTIONS[topicId] = test.questions;
-        beginQuiz(topicId);
-      });
-      return;
+    if (!tp || !tp.paid) { cb(); return; }
+    if (!state.grants[base]) {
+      if (tp.soon) { notify(t().comingSoon); return; }
+      state.pay = base; state.view = "pay"; render(); return;
     }
-    beginQuiz(topicId);
+    state.view = "loading"; render();
+    ensureTests(base, function (err, tests) {
+      if (err) {
+        if (err === "missing") { delete state.grants[base]; saveGrants(); state.pay = base; state.view = "pay"; }
+        else { state.view = "tabs"; notify(t().loadErr); }
+        render(); return;
+      }
+      var tid = topicId.indexOf("#") > 0 ? topicId.split("#")[1] : null;
+      var test = tid ? tests.filter(function (x) { return x.id === tid; })[0] : null;
+      if (!test) { state.testsFor = base; state.view = "tests"; render(); return; }
+      window.QUESTIONS[topicId] = test.questions;
+      cb();
+    });
   }
-
-  function beginQuiz(topicId) {
+  function startQuiz(topicId) {
+    withQuestions(topicId, function () {
+      if (!poolOf(topicId).length) { state.view = "tabs"; state.tab = "topics"; render(); return; }
+      state.modeFor = topicId; state.view = "mode"; render(); window.scrollTo(0, 0);
+    });
+  }
+  function beginQuiz(topicId, mode, only) {
+    var qz = buildQuiz(topicId, mode, only);
+    if (qz.items.length) runQuiz(qz);
+  }
+  function runQuiz(qz) {
     stopTimer();
-    state.quiz = buildQuiz(topicId);
-    if (!state.quiz.items.length) { state.quiz = null; return; }
-    state.view = "quiz"; state.sheet = false;
-    render();
+    state.quiz = qz; state.view = "quiz"; state.sheet = false;
+    render(); window.scrollTo(0, 0);
     state.timer = setInterval(tick, 1000);
+    tick();
   }
   function stopTimer() { if (state.timer) { clearInterval(state.timer); state.timer = null; } }
 
   function tick() {
     if (!state.quiz) { stopTimer(); return; }
-    var left = Math.round((state.quiz.deadline - Date.now()) / 1000);
     var el = document.getElementById("timer");
-    if (el) el.textContent = fmt(left);
-    if (left <= 0) finishQuiz();
+    if (el) { el.textContent = clockText(state.quiz); el.parentNode.classList.toggle("late", isLate(state.quiz)); }
+    if (state.quiz.mode === "exam" && leftSec(state.quiz) <= 0) finishQuiz();
+    else if (Math.round((Date.now() - state.quiz.startedAt) / 1000) % 5 === 0) saveQuiz();
   }
 
   function finishQuiz() {
     var qz = state.quiz; if (!qz) return;
-    stopTimer();
+    stopTimer(); dropSaved();
     var correct = 0, wrong = [];
     qz.items.forEach(function (it, idx) {
       if (it.picked !== null && it.order[it.picked] === it.q.a) correct++;
       else wrong.push({ n: idx + 1, it: it });
     });
     var total = qz.items.length;
-    var secs = Math.min(Math.round((Date.now() - qz.startedAt) / 1000), total * 60);
+    var secs = Math.min(Math.round((Date.now() - qz.startedAt) / 1000), qz.mode === "exam" ? total * 60 : 5999);
     var res = { topicId: qz.topicId, correct: correct, total: total, secs: secs, points: correct * 10, date: Date.now() };
-    if (qz.topicId.indexOf("preview:") !== 0) { state.history.push(res); saveHistory(state.history); pushHistory(); state.lb = null; }
-    state.result = { res: res, wrong: wrong };
+    if (qz.topicId.indexOf("preview:") !== 0 && !qz.sub) { state.history.push(res); saveHistory(state.history); pushHistory(); state.lb = null; }
+    state.result = { res: res, wrong: wrong, mode: qz.mode, sub: qz.sub, title: quizTitle(qz) };
     state.quiz = null; state.sheet = false; state.view = "result";
-    render();
+    render(); window.scrollTo(0, 0);
   }
 
-  // Testdan natijasiz chiqish
+  // Testdan chiqish: javob berilgan bo'lsa, keyin davom ettirish uchun saqlanadi
   function exitQuiz() {
     var qz = state.quiz; if (!qz) return;
-    if (!window.confirm(t().exitAsk)) return;
-    stopTimer();
+    if (answeredCount(qz) && !window.confirm(t().exitAsk)) return;
+    saveQuiz(); stopTimer();
     var base = baseId(qz.topicId), tp = topicById(base);
     state.quiz = null; state.sheet = false;
     if (qz.topicId.indexOf("#") > 0 && tp && tp.paid && state.tests[base]) { state.testsFor = base; state.view = "tests"; }
     else { state.view = "tabs"; }
     render(); window.scrollTo(0, 0);
+  }
+  function shareResult() {
+    var r = state.result.res, bot = window.CONFIG && window.CONFIG.botUsername;
+    var url = "https://t.me/share/url?url=" + encodeURIComponent("https://t.me/" + bot) + "&text=" + encodeURIComponent(t().shareText(state.result.title, r.correct, r.total));
+    try { if (tg && tg.openTelegramLink) { tg.openTelegramLink(url); return; } } catch (e) {}
+    window.open(url, "_blank");
   }
 
   function requestFinish() {
@@ -429,6 +503,52 @@
     return '<div class="stat big"><div class="sico" style="color:' + color + '">' + svg(ICON[icon], 22, color) + "</div><b>" + value + "</b><span>" + label + "</span></div>";
   }
 
+  // Savol matni: "1) ... 2) ..." va "a) ... b) ..." bandlari alohida qatorlarga ajratiladi
+  function questionHtml(text) {
+    var re = /(^|[\s;:,.])(\d{1,2}|[a-h])\)\s*/g, m, found = [], next = { n: 1, l: 97 };
+    while ((m = re.exec(text))) {
+      var num = /\d/.test(m[2]), val = num ? +m[2] : m[2].charCodeAt(0);
+      if (val !== (num ? next.n : next.l)) continue;
+      next[num ? "n" : "l"]++;
+      found.push({ num: num, label: m[2], start: m.index + m[1].length, body: re.lastIndex });
+    }
+    var parts = found.filter(function (x) { return x.num ? next.n > 2 : next.l > 98; });
+    var stem = (parts.length ? text.slice(0, parts[0].start) : text).trim();
+    var html = '<h1 class="q-title' + (stem.length > 110 ? " long" : "") + '">' + esc(stem) + "</h1>", after = "";
+    parts.forEach(function (x, i) {
+      var body = text.slice(x.body, i + 1 < parts.length ? parts[i + 1].start : text.length);
+      if (i + 1 === parts.length && body.indexOf("\n") > 0) { after = body.slice(body.indexOf("\n")).trim(); body = body.slice(0, body.indexOf("\n")); }
+      if (i === 0 || parts[i - 1].num !== x.num) html += (i ? "</div>" : "") + '<div class="bands">';
+      html += '<div class="band"><b>' + x.label + "</b><span>" + esc(body.trim().replace(/[;.,]$/, "")) + "</span></div>";
+    });
+    return html + (parts.length ? "</div>" : "") + (after ? '<p class="sub">' + esc(after) + "</p>" : "");
+  }
+  function progress(pct) { return '<div class="bar thin"><i style="width:' + pct + '%"></i></div>'; }
+  function backRow(act, label) {
+    return '<div class="row" style="gap:8px"><button class="xbtn" data-act="' + act + '" aria-label="' + t().back + '">' + svg(ICON.left, 20) +
+      '</button><div class="meta" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + label + "</div></div>";
+  }
+
+  function viewResume() {
+    var s = savedQuiz(); if (!s) return "";
+    var done = s.items.filter(function (x) { return x.p !== null; }).length;
+    return '<div class="resume"><button class="resume-go" data-act="resume"><div class="sico gold">' + svg(ICON.play, 22, "#0F1E3D") + '</div><div class="grow"><div class="name">' + t().resume +
+      '</div><div class="meta">' + esc(s.title || topicTitle(s.topicId)) + " · " + (s.mode === "exam" ? t().exam : t().practice) + " · " + done + "/" + s.items.length + "</div>" + progress(Math.round(done / s.items.length * 100)) +
+      '</div></button><button class="resume-x" data-act="resumeDrop" aria-label="' + t().resumeDrop + '">' + svg(ICON.x, 18) + "</button></div>";
+  }
+
+  function viewMode() {
+    var id = state.modeFor, pool = poolOf(id), n = id.indexOf("mixed") === 0 ? Math.min(10, pool.length) : pool.length;
+    var card = function (mode, icon, name, desc) {
+      return '<button class="sec' + (mode === "practice" ? " first" : "") + '" data-act="begin" data-mode="' + mode + '"><div class="row" style="gap:14px;width:100%"><div class="sico' + (mode === "practice" ? " gold" : "") +
+        '" style="margin:0;flex-shrink:0">' + svg(ICON[icon], 22, mode === "practice" ? "#0F1E3D" : "#C9A24B") + '</div><div class="grow"><div class="sec-t">' + name + '</div><div class="meta" style="font-size:14px">' + desc + "</div></div>" +
+        svg(ICON.right, 20, "#C9A24B") + "</div></button>";
+    };
+    return '<div class="screen">' + backRow("modeBack", t().back) +
+      '<div class="list" style="gap:8px"><h1 style="font-size:28px">' + esc(topicTitle(id)) + '</h1><p class="sub">' + t().questionsN(n) + " · " + t().pickMode + "</p></div>" +
+      '<div class="list" style="gap:14px">' + card("practice", "book", t().practice, t().practiceDesc) + card("exam", "clock", t().exam, t().examDesc(n)) + "</div></div>";
+  }
+
   function viewHome() {
     var h = state.history, n = h.length;
     var best = n ? Math.max.apply(null, h.map(pctOf)) : null;
@@ -440,7 +560,7 @@
         " · " + r.correct + "/" + r.total + '</div></div><div class="pct">' + pctOf(r) + "%</div></div>";
     }).join("") + "</div>" : '<div class="empty">' + t().noResults + "</div>";
     return '<div class="screen"><div class="row topbar"><div class="row brand"><div class="logo">' + svg(ICON.scales, 20, "#0F1E3D") + "</div>" + t().appName + "</div></div>" +
-      '<div class="list" style="gap:6px"><h1>' + esc(t().hello(userName())) + '</h1><p class="sub">' + t().helloSub + "</p></div>" +
+      '<div class="list" style="gap:6px"><h1>' + esc(t().hello(userName())) + '</h1><p class="sub">' + t().helloSub + "</p></div>" + viewResume() +
       '<button class="cta" data-act="tab" data-tab="topics"><div class="sico gold">' + svg(ICON.tests, 22, "#0F1E3D") + '</div><div class="grow"><div class="name">' + t().startTest +
       '</div><div class="meta">' + t().pickTopic + "</div></div>" + svg(ICON.right, 20, "#C9A24B") + "</button>" +
       '<div class="grid2">' +
@@ -471,10 +591,13 @@
     var rows = tps.map(function (tp) {
       var n = qCount(tp.id), paid = !!tp.paid, open = paid && !!state.grants[tp.id], soon = paid && !open && !!tp.soon;
       var enabled = paid ? !soon : n > 0;
-      var meta = soon ? t().comingSoon : paid ? (open ? t().unlocked : t().paidLabel + (priceOf(tp.id) ? " · " + priceOf(tp.id) : "")) : (n ? t().questionsN(n) : t().comingSoon);
+      var info = paid && tp.info, best = null, done = {};
+      state.history.forEach(function (r) { if (baseId(r.topicId) === tp.id) { done[r.topicId] = 1; best = Math.max(best || 0, pctOf(r)); } });
+      var doneN = info ? Math.min(info.tests, Object.keys(done).length) : 0, pct = open && info ? Math.round(doneN / info.tests * 100) : !paid && best !== null ? best : null;
+      var meta = soon ? t().comingSoon : info ? t().testsQ(info.tests, info.questions) + (open ? "<br>" + t().doneOf(doneN, info.tests) : priceOf(tp.id) ? "<br>" + esc(priceOf(tp.id)) : "") : paid ? (open ? t().unlocked : t().paidLabel + (priceOf(tp.id) ? " · " + priceOf(tp.id) : "")) : (n ? t().questionsN(n) + (best !== null ? " · " + t().bestLbl + " " + best + "%" : "") : t().comingSoon);
       var tail = soon ? "" : paid ? (open ? svg(ICON.check, 20, "#5FD39A") : svg(ICON.lock, 20, "#C9A24B")) : (n ? svg(ICON.right, 20, "#AAB3CC") : "");
       return '<button class="card" data-act="start" data-id="' + tp.id + '"' + (enabled ? "" : " disabled") + '><div class="ico">' + svg(ICON[tp.icon] || ICON.doc, 22, "#C9A24B") +
-        '</div><div class="grow"><div class="name">' + esc(L(tp.title)) + '</div><div class="meta">' + meta + "</div></div>" + tail + "</button>";
+        '</div><div class="grow"><div class="name">' + esc(L(tp.title)) + '</div><div class="meta">' + meta + "</div>" + (pct !== null ? progress(pct) : "") + "</div>" + tail + "</button>";
     }).join("");
     return '<div class="screen"><div class="row" style="gap:8px"><button class="xbtn" data-act="sectionBack" aria-label="' + t().back + '">' + svg(ICON.left, 20) + '</button><div class="meta" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + t().tabs.topics + "</div></div>" +
       '<div class="list" style="gap:8px"><h1 style="font-size:28px">' + esc(L(sec.title)) + '</h1><p class="sub">' + t().pickTopic + "</p></div>" +
@@ -485,21 +608,24 @@
   function viewQuiz() {
     var qz = state.quiz, it = qz.items[qz.i], n = qz.items.length;
     var keys = ["A", "B", "C", "D", "E", "F"];
-    var left = Math.round((qz.deadline - Date.now()) / 1000);
+    var shown = qz.mode === "practice" && it.picked !== null;  // mashqda javob berilgan savol darhol tekshiriladi
+    var rightPos = it.order.indexOf(it.q.a), good = it.picked === rightPos;
     var ans = answeredCount(qz);
     var pct = Math.round((ans / n) * 100);
     var opts = it.order.map(function (orig, pos) {
-      return '<button class="opt' + (pos === it.picked ? " sel" : "") + '" data-act="pick" data-pos="' + pos + '"><span class="key">' + keys[pos] +
+      var cls = shown ? (pos === rightPos ? " ok" : pos === it.picked ? " bad" : " dim") : pos === it.picked ? " sel" : "";
+      return '<button class="opt' + cls + '" data-act="pick" data-pos="' + pos + '"' + (shown ? " disabled" : "") + '><span class="key">' + keys[pos] +
         "</span><span>" + esc(L(it.q.o[orig])) + "</span></button>";
     }).join("");
+    var verdict = shown ? '<div class="note ' + (good ? "ok" : "bad") + '" role="status"><b>' + (good ? t().right : t().wrongIs + keys[rightPos]) + "</b>" + (L(it.q.e) ? "<span>" + esc(L(it.q.e)) + "</span>" : "") + "</div>" : "";
     var first = qz.i === 0, last = qz.i === n - 1;
-    var html = '<div class="screen" style="padding-bottom:12px"><div class="row topbar"><div class="row" style="gap:10px"><button class="exitb" data-act="exitQuiz" aria-label="' + t().exitTest + '">' + t().exitBtn + '</button><div class="chip timer">' + svg(ICON.clock, 18, "#C9CFDD") + '<span id="timer">' + fmt(left) + "</span></div></div>" +
+    var html = '<div class="screen" style="padding-bottom:12px"><div class="row topbar"><div class="row" style="gap:10px"><button class="exitb" data-act="exitQuiz" aria-label="' + t().exitTest + '">' + t().exitBtn + '</button><div class="chip timer' + (isLate(qz) ? " late" : "") + '">' + svg(ICON.clock, 18) + '<span id="timer">' + clockText(qz) + "</span></div></div>" +
       '<button class="finish" data-act="finish">' + svg(ICON.check, 18, "#fff") + t().finish + "</button></div>" +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="row topbar"><div class="meta" style="font-size:14px"><b style="color:var(--ink)">' + t().questionOf(qz.i + 1, n).replace(/(\d+)/, "$1") + '</b></div><div class="meta">' + t().marked(ans, n) + "</div></div>" +
-      '<div class="meta" style="margin-top:-8px">' + esc(topicTitle(qz.topicId)) + "</div>" +
-      '<h1 class="q-title">' + esc(L(it.q.q)) + "</h1>" +
-      '<div class="list">' + opts + "</div></div>" +
+      '<div class="meta" style="margin-top:-8px">' + esc(quizTitle(qz)) + " · " + (qz.mode === "exam" ? t().exam : t().practice) + "</div>" +
+      questionHtml(L(it.q.q)) +
+      '<div class="list">' + opts + verdict + "</div></div>" +
       '<div class="qbar"><button class="qb prev" data-act="prev"' + (first ? " disabled" : "") + ">" + svg(ICON.left, 18) + t().prev + "</button>" +
       '<button class="qb gridbtn" data-act="grid" aria-label="' + t().gridLabel + '">' + svg(ICON.gridsq, 22) + "</button>" +
       '<button class="qb nextb" data-act="next"' + (last ? " disabled" : "") + ">" + t().next + svg(ICON.right, 18, "currentColor") + "</button></div>";
@@ -509,7 +635,7 @@
 
   function viewSheet(qz, ans, n) {
     var cells = qz.items.map(function (it, idx) {
-      var cls = "num" + (idx === qz.i ? " cur" : it.picked !== null ? " done" : "");
+      var cls = "num" + (idx === qz.i ? " cur" : it.picked === null ? "" : qz.mode === "exam" ? " done" : it.order[it.picked] === it.q.a ? " ok" : " bad");
       return '<button class="' + cls + '" data-act="jump" data-i="' + idx + '">' + (idx + 1) + "</button>";
     }).join("");
     return '<div class="sheet-back" data-act="closeSheet"><div class="sheet" role="dialog" aria-label="' + t().questions + '">' +
@@ -522,20 +648,21 @@
   function viewResult() {
     var r = state.result.res, pct = pctOf(r), wrong = state.result.wrong;
     var isPrev = r.topicId.indexOf("preview:") === 0;
-    var keys = ["A", "B", "C", "D", "E", "F"];
     var mistakes = wrong.length ? wrong.map(function (w) {
       var it = w.it;
       var mine = it.picked === null ? t().noAnswer : esc(L(it.q.o[it.order[it.picked]]));
-      return '<div class="note bad"><b>' + t().mistakeN(w.n) + "</b><span style=\"color:var(--ink);font-weight:500\">" + esc(L(it.q.q)) + "</span>" +
-        '<span style="color:var(--bad)">× ' + mine + "</span><span style=\"color:var(--ok)\">✓ " + esc(L(it.q.o[it.q.a])) + "</span><span>" + esc(L(it.q.e)) + "</span></div>";
+      return '<div class="note bad"><b>' + t().mistakeN(w.n) + "</b><span style=\"color:var(--ink);font-weight:500;white-space:pre-line\">" + esc(L(it.q.q)) + "</span>" +
+        '<span style="color:var(--bad)">× ' + mine + "</span><span style=\"color:var(--ok)\">✓ " + esc(L(it.q.o[it.q.a])) + "</span>" + (L(it.q.e) ? "<span>" + esc(L(it.q.e)) + "</span>" : "") + "</div>";
     }).join("") : '<div class="note ok"><b>' + t().noMistakes + "</b></div>";
-    return '<div class="screen"><div class="brand row" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + esc(topicTitle(r.topicId)) + ": " + t().resultTitle + "</div>" +
-      '<div class="score"><strong>' + r.correct + "/" + r.total + "</strong><span>" + t().rightAnswers + "</span></div>" +
+    return '<div class="screen"><div class="brand row" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + esc(state.result.title) + ": " + t().resultTitle + "</div>" +
+      '<div class="score" style="--p:' + pct + "%;--c:" + (pct >= 60 ? "var(--gold)" : "var(--bad)") + '"><strong>' + r.correct + "/" + r.total + "</strong><span>" + t().rightAnswers + "</span></div>" +
       '<div class="list center" style="gap:8px"><h1 style="font-size:28px">' + t().verdict(pct) + '</h1><p class="sub">' + t().verdictSub(pct) + "</p></div>" +
-      '<div class="stats"><div class="stat"><b>' + fmt(r.secs) + "</b><span>" + t().spent + '</span></div><div class="stat"><b>+' + r.points + "</b><span>" + t().points + "</span></div></div>" +
+      '<div class="stats"><div class="stat"><b>' + fmt(r.secs) + "</b><span>" + t().spent + "</span></div>" + (isPrev || state.result.sub ? "" : '<div class="stat"><b>+' + r.points + "</b><span>" + t().points + "</span></div>") + "</div>" +
+      (wrong.length && wrong.length < r.total ? '<button class="btn gold" data-act="retryWrong">' + t().onlyWrong(wrong.length) + "</button>" : "") +
+      (state.result.sub ? "" : '<button class="btn ghost" data-act="share">' + svg(ICON.share, 18) + '<span style="margin-left:8px">' + t().share + "</span></button>") +
       (wrong.length ? '<div class="name">' + t().mistakesTitle + "</div>" : "") + '<div class="list">' + mistakes + "</div>" +
       '<div class="list spacer">' + (isPrev && topicById(r.topicId.slice(8)) && !state.grants[r.topicId.slice(8)] ? '<button class="btn gold" data-act="buyFromPreview" data-id="' + esc(r.topicId.slice(8)) + '">' + t().buyFull + "</button>" : "") +
-      '<button class="btn ' + (isPrev ? "ghost" : "gold") + '" data-act="retry" data-id="' + r.topicId + '">' + t().retry + '</button><button class="btn ghost" data-act="goTopics">' + t().toTopics + "</button></div></div>";
+      '<button class="btn ' + (isPrev || wrong.length && wrong.length < r.total ? "ghost" : "gold") + '" data-act="retry">' + t().retry + '</button><button class="btn ghost" data-act="goTopics">' + t().toTopics + "</button></div></div>";
   }
 
   function viewRating() {
@@ -548,11 +675,24 @@
     if (lb.loading || !lb.rows && !lb.err) body = '<div class="empty">' + t().loading + "</div>";
     else if (lb.err) body = '<div class="empty">' + t().lbErr + "</div>";
     else if (!lb.rows.length) body = '<div class="empty">' + t().lbEmpty + "</div>";
-    else body = '<div class="list">' + lb.rows.map(function (r, i) {
-      var me = state.myLb && r.id === state.myLb;
-      return '<div class="card"' + (me ? ' style="border-color:var(--gold)"' : "") + '><div class="num' + (i < 3 ? " cur" : "") + '" style="width:36px;min-height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0">' + (i + 1) +
-        '</div><div class="grow"><div class="name">' + esc(r.name || "?") + (me ? ' <span class="meta">(' + t().you + ")</span>" : "") + '</div><div class="meta">' + t().testsN(r.tests || 0) + " · " + (r.avg || 0) + '%</div></div><div class="pct">' + (r.points || 0) + "</div></div>";
-    }).join("") + "</div>";
+    else {
+      var row = function (r, place, me) {
+        return '<div class="card' + (me ? " me" : "") + '"><div class="place">' + place + '</div><div class="grow"><div class="name">' + esc(r.name || "?") + (me ? ' <span class="meta">(' + t().you + ")</span>" : "") +
+          '</div><div class="meta">' + t().testsN(+r.tests || 0) + " · " + (+r.avg || 0) + '%</div></div><div class="pct">' + (+r.points || 0) + "</div></div>";
+      };
+      var isMe = function (r) { return !!state.myLb && r.id === state.myLb; };
+      var podium = lb.rows.length >= 3 ? [1, 0, 2] : [];
+      body = (podium.length ? '<div class="podium">' + podium.map(function (i) {
+        var r = lb.rows[i];
+        return '<div class="pod p' + (i + 1) + (isMe(r) ? " me" : "") + '"><div class="medal">' + (i + 1) + '</div><div class="name">' + esc(r.name || "?") + "</div>" + (isMe(r) ? '<div class="meta">(' + t().you + ")</div>" : "") +
+          '<div class="pct">' + (+r.points || 0) + '</div><div class="meta">' + (+r.avg || 0) + "%</div></div>";
+      }).join("") + "</div>" : "") + '<div class="list">' + lb.rows.slice(podium.length).map(function (r, i) { return row(r, i + podium.length + 1, isMe(r)); }).join("") + "</div>";
+      if (lb.me) {
+        var lastPts = +lb.rows[lb.rows.length - 1].points || 0;
+        body += '<div class="mine"><div class="label">' + t().myPlace + "</div>" + (lb.me.none ? '<div class="card me"><div class="meta">' + t().notInLb + "</div></div>" :
+          row(lb.me, "20+", true) + '<div class="meta">' + t().toTop(Math.max(10, lastPts - (+lb.me.points || 0) + 10)) + "</div>") + "</div>";
+      }
+    }
     return '<div class="screen"><div class="list" style="gap:8px"><h1>' + t().ratingTitle + '</h1><p class="sub">' + t().lbHint + "</p></div>" + seg + body + "</div>";
   }
 
@@ -633,12 +773,16 @@
       '<div class="list center" style="gap:12px"><div class="sico gold" style="width:64px;height:64px;border-radius:32px">' + svg(ICON.lock, 30, "#0F1E3D") + "</div>" +
       '<h1 style="font-size:26px">' + esc(L(tp.title)) + "</h1>" +
       (price ? '<div class="chip gold" style="font-size:16px">' + t().payPrice + ": " + esc(price) + "</div>" : "") + "</div>" +
+      '<div class="note"><b>' + t().inside + "</b>" + [tp.info ? t().testsQ(tp.info.tests, tp.info.questions) : "", t().insideModes, t().insideMistakes].filter(Boolean).map(function (x) {
+        return '<span class="tick">' + svg(ICON.check, 16, "#5FD39A") + x + "</span>";
+      }).join("") + "</div>" +
+      (window.PREVIEW && window.PREVIEW[tp.id] && window.PREVIEW[tp.id].length ? '<button class="btn ghost" data-act="preview" data-id="' + tp.id + '">' + t().previewBtn + " (" + window.PREVIEW[tp.id].length + ")</button>" : "") +
+      '<div class="label">' + t().payHow + "</div>" +
       '<div class="card" style="justify-content:space-between"><div class="grow"><div class="meta">' + t().cardLabel + '</div><div class="name" style="font-size:20px;letter-spacing:1px">' +
       esc(card.number || "") + '</div><div class="meta">' + esc(card.owner || "") + '</div></div><button class="xbtn" data-act="copy" data-text="' + esc(card.number || "") +
       '" aria-label="' + t().copy + '">' + svg(ICON.copy, 20) + "</button></div>" +
       '<div class="note"><span>1. ' + t().payStep1 + "</span><span>2. " + t().payStep2 + "</span><span>3. " + t().payStep3 + "</span></div>" +
-      (window.PREVIEW && window.PREVIEW[tp.id] && window.PREVIEW[tp.id].length ? '<button class="btn ghost spacer" data-act="preview" data-id="' + tp.id + '">' + t().previewBtn + " (" + window.PREVIEW[tp.id].length + ")</button>" : "") +
-      '<button class="btn gold' + (window.PREVIEW && window.PREVIEW[tp.id] ? "" : " spacer") + '" data-act="iPaid" data-id="' + tp.id + '">' + t().iPaid + "</button>" + copyright() + "</div>";
+      '<button class="btn gold spacer" data-act="iPaid" data-id="' + tp.id + '">' + t().iPaid + "</button>" + copyright() + "</div>";
   }
 
   function viewNav() {
@@ -656,6 +800,7 @@
     if (state.view === "quiz" && state.quiz) html = viewQuiz();
     else if (state.view === "result" && state.result) html = viewResult() + viewNav();
     else if (state.view === "pay" && state.pay) html = viewPay() + viewNav();
+    else if (state.view === "mode" && state.modeFor) html = viewMode() + viewNav();
     else if (state.view === "tests" && state.testsFor) html = viewTests() + viewNav();
     else if (state.view === "loading") html = '<div class="screen"><div class="empty" style="margin:auto 0">' + t().loading + "</div></div>" + viewNav();
     else {
@@ -691,16 +836,27 @@
     else if (act === "testsBack") { state.view = "tabs"; state.tab = "topics"; render(); window.scrollTo(0, 0); }
     else if (act === "ratingTab") { state.ratingTab = el.getAttribute("data-tab"); render(); }
     else if (act === "buyFromPreview") { state.pay = el.getAttribute("data-id"); state.view = "pay"; render(); window.scrollTo(0, 0); }
-    else if (act === "preview") { var pid = el.getAttribute("data-id"); window.QUESTIONS["preview:" + pid] = window.PREVIEW[pid]; beginQuiz("preview:" + pid); window.scrollTo(0, 0); }
+    else if (act === "preview") { beginQuiz("preview:" + el.getAttribute("data-id"), "practice"); }
+    else if (act === "begin") { beginQuiz(state.modeFor, el.getAttribute("data-mode")); }
+    else if (act === "modeBack") { if (state.modeFor.indexOf("#") > 0) { state.testsFor = baseId(state.modeFor); state.view = "tests"; } else { state.view = "tabs"; state.tab = "topics"; } render(); window.scrollTo(0, 0); }
+    else if (act === "resume") { resumeQuiz(); }
+    else if (act === "resumeDrop") { dropSaved(); render(); }
+    else if (act === "share") { shareResult(); }
+    else if (act === "retryWrong") { beginQuiz(state.result.res.topicId, state.result.mode, state.result.wrong.map(function (w) { return w.it.q; })); }
+    else if (act === "retry") { beginQuiz(state.result.res.topicId, state.result.mode); }
     else if (act === "section") { state.section = el.getAttribute("data-id"); render(); window.scrollTo(0, 0); }
     else if (act === "sectionBack") { state.section = null; render(); window.scrollTo(0, 0); }
     else if (act === "iPaid") { openBot("pay_" + el.getAttribute("data-id")); }
     else if (act === "payBack") { state.view = "tabs"; render(); window.scrollTo(0, 0); }
     else if (act === "copy") { copyText(el.getAttribute("data-text")); }
     else if (act === "mineTab") { state.mineTab = el.getAttribute("data-tab"); render(); }
-    else if (act === "start" || act === "retry") { startQuiz(el.getAttribute("data-id")); window.scrollTo(0, 0); }
+    else if (act === "start") { startQuiz(el.getAttribute("data-id")); window.scrollTo(0, 0); }
     else if (act === "goTopics") { state.view = "tabs"; state.tab = "topics"; render(); window.scrollTo(0, 0); }
-    else if (act === "pick") { state.quiz.items[state.quiz.i].picked = +el.getAttribute("data-pos"); haptic("light"); renderKeepScroll(); }
+    else if (act === "pick") { 
+      var cur = state.quiz.items[state.quiz.i];
+      cur.picked = +el.getAttribute("data-pos"); haptic("light"); saveQuiz(); renderKeepScroll();
+      var note = document.querySelector(".note[role=status]"); if (note) note.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
     else if (act === "prev") { if (state.quiz.i > 0) { state.quiz.i--; render(); window.scrollTo(0, 0); } }
     else if (act === "next") { if (state.quiz.i < state.quiz.items.length - 1) { state.quiz.i++; render(); window.scrollTo(0, 0); } }
     else if (act === "grid") { state.sheet = true; render(); }
@@ -712,6 +868,9 @@
   });
 
   document.addEventListener("contextmenu", function (e) { if (document.body.classList.contains("prot")) e.preventDefault(); });
+  // Ilova yopilayotganda yoki orqaga o'tganda joriy testni saqlab qo'yamiz
+  document.addEventListener("visibilitychange", function () { if (document.hidden) saveQuiz(); });
+  window.addEventListener("pagehide", saveQuiz);
   render();
   initGrants();
   loadCatalog();

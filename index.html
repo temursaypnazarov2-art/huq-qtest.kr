@@ -58,7 +58,7 @@ button.card:active{background:#1b3270}
 .note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45;color:#E4E7F0}
 .note b{font-size:13px;color:var(--gold)}
 .note.ok b{color:var(--ok)} .note.bad b{color:var(--bad)}
-.score{align-self:center;width:150px;height:150px;border-radius:75px;border:6px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.score{align-self:center;width:160px;height:160px;border-radius:80px;background:radial-gradient(closest-side,var(--bg) 90%,transparent 91%),conic-gradient(var(--c,var(--gold)) var(--p,100%),var(--line) 0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .score strong{font-family:'Playfair Display',Georgia,serif;font-size:46px;line-height:1}
 .score span{font-size:13px;color:var(--ink-3)}
 .center{text-align:center;align-items:center}
@@ -107,15 +107,43 @@ svg{display:block}
 .wm{position:fixed;inset:0;pointer-events:none;z-index:50}
 .exitb{background:none;border:1px solid var(--line-2);color:var(--ink-2);border-radius:12px;min-height:40px;padding:0 14px;font-weight:600;font-size:14px}
 .copyr{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--muted);text-align:center}
+.q-title.long{font-size:20px;line-height:1.4}
+.bands{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.bands + .bands,.q-title + .bands{margin-top:-6px}
+.band{display:flex;gap:12px;padding:9px 0;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.band + .band{border-top:1px solid var(--line)}
+.band b{color:var(--gold);min-width:14px;font-weight:600}
+.opt{color:var(--ink)}
+.opt.dim{opacity:.6}
+.num.ok{border-color:var(--ok);color:var(--ok)} .num.bad{border-color:var(--bad);color:var(--bad)}
+.chip.timer.late{color:#FFD9D9;background:#5A1F2E;border-color:var(--bad)}
+#timer{font-variant-numeric:tabular-nums}
+.bar.thin{height:4px;margin-top:8px} .bar.thin > i{height:4px}
+.resume{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--gold);border-radius:16px}
+.resume-go{flex:1;min-width:0;background:none;border:0;text-align:left;display:flex;align-items:center;gap:14px;padding:14px 4px 14px 16px}
+.resume-x{width:48px;background:none;border:0;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.tick{display:flex;align-items:center;gap:8px}
+.card.me,.pod.me{border-color:var(--gold)}
+.place{min-width:36px;height:36px;border-radius:12px;border:1px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;color:var(--ink-3);flex-shrink:0}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+.pod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.pod .name{font-size:14px;max-width:100%;overflow-wrap:anywhere}
+.pod.p1{padding:22px 8px}
+.medal{width:36px;height:36px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold-ink);background:#C98F62}
+.p1 .medal{width:46px;height:46px;border-radius:23px;font-size:20px;background:var(--gold)} .p2 .medal{background:#C9CFDD}
+.mine{display:flex;flex-direction:column;gap:8px}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.note[role=status]{scroll-margin-bottom:110px}
+@media (max-width:359px){.exitb{padding:0 9px}.chip.timer{padding:8px 10px;gap:6px}.finish{padding:0 11px;font-size:14px;gap:5px}.topbar{gap:8px}}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<!-- Kesh muammosi bo'lsa, fayllarni yangilaganingizdan keyin quyidagi v=11 ni v=12, v=13 ... ga oshiring -->
-<script src="questions.js?v=11"></script>
-<script src="config.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<!-- Kesh muammosi bo'lsa, fayllarni yangilaganingizdan keyin quyidagi v=12 ni v=13, v=14 ... ga oshiring -->
+<script src="questions.js?v=12"></script>
+<script src="config.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>
