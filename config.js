@@ -11,7 +11,7 @@ window.CONFIG = {
   card: { number: "5614 6865 0884 9695", owner: "Temur Saypnazarov" },
 
   // Har bir pullik blok narxi (matn ko'rinishida, ilovada shunday chiqadi)
-  prices: { sinf8: "10 000", sinf9: "10 000", sinf10: "10 000", sinf11: "10 000" },
+  prices: { sinf8: "10 000 so'm", sinf9: "10 000 so'm", sinf10: "10 000 so'm", sinf11: "10 000 so'm" },
 
   // Firebase konsolida: Project settings > General > Your apps > Web app > SDK setup and configuration.
   // Bu qiymatlar ochiq bo'lishi mumkin (xavfsizlikni Firestore qoidalari ta'minlaydi).

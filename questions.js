@@ -12,8 +12,8 @@
 window.SECTIONS = [
   {
     id: "attestatsiya", icon: "clipcheck",
-    title: { uz: "Atestatsiyaga tayyorlanish", kk: "Attestatsiyaǵa tayarlanıw" },
-    desc: { uz: "Darslik mavzulari bo'yicha savollar", kk: "Dárislik temaları boyınsha sorawlar" },
+    title: { uz: "Attestatsiyaga tayyorlanish", kk: "Attestatsiyaǵa tayarlanıw" },
+    desc: { uz: "Darslik mavzulari bo'yicha savollar", kk: "Sabaqlıq temaları boyınsha sorawlar" },
     topics: ["sinf8", "sinf9", "sinf10", "sinf11"]
   },
   {
@@ -27,12 +27,13 @@ window.SECTIONS = [
 window.TOPICS = [
   // PULLIK darsliklar (paid: true). Ularning savollari bu faylda EMAS, botdagi paid_questions.json
   // faylida turadi va to'lov tasdiqlangach Firebase orqali foydalanuvchiga beriladi.
-  { id: "sinf8", title: { uz: "8-sinf huquq darsligi", kk: "8-klass huqıq dárisligi" }, icon: "book", paid: true },
-  { id: "sinf9", title: { uz: "9-sinf huquq darsligi", kk: "9-klass huqıq dárisligi" }, icon: "book", paid: true },
-  { id: "sinf10", title: { uz: "10-sinf huquq darsligi", kk: "10-klass huqıq dárisligi" }, icon: "book", paid: true },
-  { id: "sinf11", title: { uz: "11-sinf huquq darsligi", kk: "11-klass huqıq dárisligi" }, icon: "book", paid: true },
+  // soon: true = savollari hali tayyor emas: ilovada "Tez orada" deb turadi va sotilmaydi. Savol qo'shgach olib tashlang.
+  { id: "sinf8", title: { uz: "8-sinf huquq darsligi", kk: "8-klass huqıq sabaqlıǵı" }, icon: "book", paid: true },
+  { id: "sinf9", title: { uz: "9-sinf huquq darsligi", kk: "9-klass huqıq sabaqlıǵı" }, icon: "book", paid: true, soon: true },
+  { id: "sinf10", title: { uz: "10-sinf huquq darsligi", kk: "10-klass huqıq sabaqlıǵı" }, icon: "book", paid: true, soon: true },
+  { id: "sinf11", title: { uz: "11-sinf huquq darsligi", kk: "11-klass huqıq sabaqlıǵı" }, icon: "book", paid: true, soon: true },
   // Umumiy mavzular
-  { id: "nazariya", title: { uz: "Davlat va huquq nazariyasi", kk: "Mámleket hám huqıq teoriyası" }, icon: "scales" },
+  { id: "nazariya", title: { uz: "Davlat va huquq asoslari", kk: "Mámleket hám huqıq tiykarları" }, icon: "scales" },
   { id: "konst", title: { uz: "Konstitutsiyaviy huquq", kk: "Konstitutsiyalıq huqıq" }, icon: "doc" },
   { id: "fuqaro", title: { uz: "Fuqarolik huquqi", kk: "Puqaralıq huqıq" }, icon: "handshake" },
   { id: "jinoyat", title: { uz: "Jinoyat huquqi", kk: "Jinayat huqıqı" }, icon: "lock" },

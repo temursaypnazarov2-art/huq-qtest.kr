@@ -324,6 +324,7 @@
   function startQuiz(topicId) {
     var base = baseId(topicId), tp = topicById(base);
     if (tp && tp.paid) {
+      if (!state.grants[base] && tp.soon) { notify(t().comingSoon); return; }
       if (!state.grants[base]) { state.pay = base; state.view = "pay"; render(); return; }
       state.view = "loading"; render();
       ensureTests(base, function (err, tests) {
@@ -454,10 +455,10 @@
     var tps = sec.topics.map(topicById).filter(Boolean);
     var total = tps.reduce(function (s, tp) { return s + qCount(tp.id); }, 0);
     var rows = tps.map(function (tp) {
-      var n = qCount(tp.id), paid = !!tp.paid, open = paid && !!state.grants[tp.id];
-      var enabled = paid || n > 0;
-      var meta = paid ? (open ? t().unlocked : t().paidLabel + (priceOf(tp.id) ? " · " + priceOf(tp.id) : "")) : (n ? t().questionsN(n) : t().comingSoon);
-      var tail = paid ? (open ? svg(ICON.check, 20, "#5FD39A") : svg(ICON.lock, 20, "#C9A24B")) : (n ? svg(ICON.right, 20, "#AAB3CC") : "");
+      var n = qCount(tp.id), paid = !!tp.paid, open = paid && !!state.grants[tp.id], soon = paid && !open && !!tp.soon;
+      var enabled = paid ? !soon : n > 0;
+      var meta = soon ? t().comingSoon : paid ? (open ? t().unlocked : t().paidLabel + (priceOf(tp.id) ? " · " + priceOf(tp.id) : "")) : (n ? t().questionsN(n) : t().comingSoon);
+      var tail = soon ? "" : paid ? (open ? svg(ICON.check, 20, "#5FD39A") : svg(ICON.lock, 20, "#C9A24B")) : (n ? svg(ICON.right, 20, "#AAB3CC") : "");
       return '<button class="card" data-act="start" data-id="' + tp.id + '"' + (enabled ? "" : " disabled") + '><div class="ico">' + svg(ICON[tp.icon] || ICON.doc, 22, "#C9A24B") +
         '</div><div class="grow"><div class="name">' + esc(L(tp.title)) + '</div><div class="meta">' + meta + "</div></div>" + tail + "</button>";
     }).join("");
@@ -660,7 +661,7 @@
     var label = u ? (u.id + " " + (u.username ? "@" + u.username : (u.first_name || ""))) : (state.ukey ? "ID " + state.ukey.slice(0, 6) : "huquq-test");
     var txt = esc(label).replace(/&#39;/g, "'");
     var svgTxt = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="140"><text x="10" y="80" fill="#ffffff" fill-opacity="0.09" font-size="15" font-family="sans-serif" transform="rotate(-25 110 70)">' + txt + "</text></svg>";
-    return '<div class="wm" style="background:url(\'data:image/svg+xml;utf8,' + encodeURIComponent(svgTxt) + "')\"></div>";
+    return '<div class="wm" style="background:url(\'data:image/svg+xml;utf8,' + encodeURIComponent(svgTxt).replace(/'/g, "%27") + "')\"></div>";
   }
 
   function renderKeepScroll() { var y = window.scrollY; render(); window.scrollTo(0, y); }
