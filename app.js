@@ -51,7 +51,19 @@
       inside: "Blok ichida", insideModes: "Mashq va imtihon rejimi", insideMistakes: "Har testdan keyin xatolar tahlili", payHow: "Qanday ochiladi",
       onlyWrong: function (n) { return "Faqat xatolarni ishlash (" + n + ")"; }, wrongName: "xatolar ustida", share: "Do'stga ulashish",
       shareText: function (name, a, b) { return "«" + name + "» testida " + b + " tadan " + a + " ta to'g'ri javob berdim. Siz ham sinab ko'ring!"; },
-      myPlace: "Sizning natijangiz", toTop: function (n) { return "Kuchli 20 talikka " + n + " ball qoldi"; }, notInLb: "Test ishlang, bir necha daqiqada reytingda paydo bo'lasiz."
+      myPlace: "Sizning natijangiz", toTop: function (n) { return "Kuchli 20 talikka " + n + " ball qoldi"; }, notInLb: "Test ishlang, bir necha daqiqada reytingda paydo bo'lasiz.",
+      help: "Yordam", helpDesc: "To'lov, savol-javoblar, admin bilan aloqa", helpPay: "Qanday to'lanadi", helpFaq: "Ko'p so'raladigan savollar", helpAsk: "Adminga yozish", helpAskDesc: "Bot ochiladi, savolingizni yozasiz. Javob ham shu botga keladi.", helpLink: "Savolingiz bormi?",
+      helpSteps: ["«Testlar» bo'limida kerakli blokni tanlang.", "Ko'rsatilgan narxni kartaga o'tkazing.", "«To'lov qildim» tugmasini bosing, bot ochiladi.", "Chek rasmini botga yuboring.", "Admin tasdiqlagach, botga «Blok ochildi» xabari keladi. Undagi tugmani bosing."],
+      faq: [
+        ["To'lovdan oldin savollarni ko'rsa bo'ladimi?", "Ha. Blokni bossangiz, «Bepul sinov savollari» tugmasi chiqadi."],
+        ["To'ladim, blok qachon ochiladi?", "Admin to'lovni tekshirib tasdiqlagach ochiladi va botdan xabar keladi. Uzoq kutsangiz, adminga yozing."],
+        ["Chekni yubordim, lekin bot qabul qilmadi.", "Ilovada blokni ochib, «To'lov qildim» tugmasini qayta bosing, keyin chek rasmini yuboring."],
+        ["Blok ochildi, lekin ilovada ko'rinmayapti.", "Botdagi «Blok ochildi» xabari ostidagi tugma orqali kiring. Xabarni topolmasangiz, adminga yozing."],
+        ["Boshqa telefonda ham ishlaydimi?", "Ha, o'sha Telegram hisobingiz bilan kirsangiz, ochilgan bloklar saqlanadi."],
+        ["Mashq va Imtihon nima bilan farq qiladi?", "Mashqda javob darhol tekshiriladi, vaqt cheklanmagan. Imtihonda har savolga 1 daqiqa beriladi, natija oxirida chiqadi."],
+        ["Reytingda ismimni yashirsam bo'ladimi?", "Ha, botga /yashirish deb yozing. Kundalik eslatmani o'chirish uchun /eslatma deb yozing."],
+        ["Savolda xato topdim.", "Adminga yozing: qaysi sinf, qaysi test va savol matnini ko'rsating."]
+      ]
     },
     kk: {
       appName: "Huqıq Test",
@@ -98,7 +110,19 @@
       inside: "Blok ishinde", insideModes: "Shınıǵıw hám imtixan rejimi", insideMistakes: "Hár testten keyin qátelikler talqılawı", payHow: "Qalay ashıladı",
       onlyWrong: function (n) { return "Tek qátelerdi islew (" + n + ")"; }, wrongName: "qáteler ústinde", share: "Dosqa jiberiw",
       shareText: function (name, a, b) { return "«" + name + "» testinde " + b + " sorawdan " + a + " ine durıs juwap berdim. Siz de sınap kóriń!"; },
-      myPlace: "Sizdiń nátiyjeńiz", toTop: function (n) { return "Eń kúshli 20 lıqqa " + n + " bal qaldı"; }, notInLb: "Test isleń, birneshe minutta reytingde payda bolasız."
+      myPlace: "Sizdiń nátiyjeńiz", toTop: function (n) { return "Eń kúshli 20 lıqqa " + n + " bal qaldı"; }, notInLb: "Test isleń, birneshe minutta reytingde payda bolasız.",
+      help: "Járdem", helpDesc: "Tólem, soraw-juwaplar, admin menen baylanıs", helpPay: "Qalay tólenedi", helpFaq: "Kóp soralatuǵın sorawlar", helpAsk: "Adminge jazıw", helpAskDesc: "Bot ashıladı, sorawıńızdı jazasız. Juwap ta usı botqa keledi.", helpLink: "Sorawıńız bar ma?",
+      helpSteps: ["«Testler» bóliminde kerekli blokti saylań.", "Kórsetilgen bahanı kartaǵa ótkeriń.", "«Tólem ettim» túymesin basıń, bot ashıladı.", "Chek suwretin botqa jiberiń.", "Admin tastıyıqlaǵannan keyin botqa «Blok ashıldı» xabarı keledi. Ondaǵı túymeni basıń."],
+      faq: [
+        ["Tólemnen aldın sorawlardı kóriwge bola ma?", "Awa. Blokti bassańız, «Biypul sınaq sorawları» túymesi shıǵadı."],
+        ["Tóledim, blok qashan ashıladı?", "Admin tólemdi tekserip tastıyıqlaǵannan keyin ashıladı hám bottan xabar keledi. Uzaq kútseńiz, adminge jazıń."],
+        ["Chekti jiberdim, biraq bot qabıllamadı.", "Qosımshada blokti ashıp, «Tólem ettim» túymesin qayta basıń, keyin chek suwretin jiberiń."],
+        ["Blok ashıldı, biraq qosımshada kórinbey atır.", "Bottaǵı «Blok ashıldı» xabarı astındaǵı túyme arqalı kiriń. Xabardı taba almasańız, adminge jazıń."],
+        ["Basqa telefonda da isley me?", "Awa, sol Telegram akkauntıńız benen kirseńiz, ashılǵan bloklar saqlanadı."],
+        ["Shınıǵıw hám Imtixannıń ayırmashılıǵı nede?", "Shınıǵıwda juwap birden tekseriledi, waqıt sheklenbegen. Imtixanda hár sorawǵa 1 minut beriledi, nátiyje aqırında shıǵadı."],
+        ["Reytingde atımdı jasırsam bola ma?", "Awa, botqa /yashirish dep jazıń. Kúnlik eskertiwdi óshiriw ushın /eslatma dep jazıń."],
+        ["Sorawda qáte taptım.", "Adminge jazıń: qaysı klass, qaysı test hám soraw tekstin kórsetiń."]
+      ]
     }
   };
 
@@ -127,6 +151,8 @@
     clipcheck: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/>',
     award: '<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7"/><path d="M12 17h.01"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/>',
     play: '<path d="M8 5l11 7-11 7z"/>',
     share: '<path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>',
     target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8"/>',
@@ -559,7 +585,7 @@
       return '<div class="card"><div class="grow"><div class="name">' + esc(topicTitle(r.topicId)) + '</div><div class="meta">' + fmtDate(r.date) + " · " + fmt(r.secs) +
         " · " + r.correct + "/" + r.total + '</div></div><div class="pct">' + pctOf(r) + "%</div></div>";
     }).join("") + "</div>" : '<div class="empty">' + t().noResults + "</div>";
-    return '<div class="screen"><div class="row topbar"><div class="row brand"><div class="logo">' + svg(ICON.scales, 20, "#0F1E3D") + "</div>" + t().appName + "</div></div>" +
+    return '<div class="screen"><div class="row topbar"><div class="row brand"><div class="logo">' + svg(ICON.scales, 20, "#0F1E3D") + "</div>" + t().appName + '</div><button class="xbtn" data-act="help" aria-label="' + t().help + '">' + svg(ICON.help, 22) + "</button></div>" +
       '<div class="list" style="gap:6px"><h1>' + esc(t().hello(userName())) + '</h1><p class="sub">' + t().helloSub + "</p></div>" + viewResume() +
       '<button class="cta" data-act="tab" data-tab="topics"><div class="sico gold">' + svg(ICON.tests, 22, "#0F1E3D") + '</div><div class="grow"><div class="name">' + t().startTest +
       '</div><div class="meta">' + t().pickTopic + "</div></div>" + svg(ICON.right, 20, "#C9A24B") + "</button>" +
@@ -722,7 +748,17 @@
       '</span></div><div class="stat"><b>' + avg + "%</b><span>" + t().avg + "</span></div></div>" +
       '<div class="list" style="gap:10px"><div class="label">' + t().language + '</div><div class="seg"><button data-act="lang" data-lang="uz" class="' + (state.lang === "uz" ? "on" : "") +
       '">O\'zbekcha</button><button data-act="lang" data-lang="kk" class="' + (state.lang === "kk" ? "on" : "") + '">Qaraqalpaqsha</button></div><p class="sub" style="font-size:13px">' + t().languageHint + "</p></div>" +
+      '<button class="card" data-act="help"><div class="ico">' + svg(ICON.help, 22, "#C9A24B") + '</div><div class="grow"><div class="name">' + t().help + '</div><div class="meta">' + t().helpDesc + "</div></div>" + svg(ICON.right, 20, "#AAB3CC") + "</button>" +
       '<p class="sub" style="font-size:13px">' + (state.ukey ? t().syncOn : t().syncOff) + "</p>" + copyright() + "</div>";
+  }
+
+  function viewHelp() {
+    return '<div class="screen">' + backRow("helpBack", t().back) + '<h1 style="font-size:28px">' + t().help + "</h1>" +
+      '<button class="cta" data-act="askAdmin"><div class="sico gold">' + svg(ICON.chat, 22, "#0F1E3D") + '</div><div class="grow"><div class="name">' + t().helpAsk + '</div><div class="meta">' + t().helpAskDesc + "</div></div>" + svg(ICON.right, 20, "#C9A24B") + "</button>" +
+      '<div class="list" style="gap:10px"><div class="label">' + t().helpPay + '</div><div class="bands">' + t().helpSteps.map(function (x, i) { return '<div class="band"><b>' + (i + 1) + "</b><span>" + x + "</span></div>"; }).join("") + "</div></div>" +
+      '<div class="list" style="gap:10px"><div class="label">' + t().helpFaq + "</div>" + t().faq.map(function (x) {
+        return '<details class="faq"><summary><span>' + x[0] + "</span>" + svg(ICON.right, 18, "#C9A24B") + "</summary><p>" + x[1] + "</p></details>";
+      }).join("") + "</div></div>";
   }
 
   function viewTests() {
@@ -782,7 +818,7 @@
       esc(card.number || "") + '</div><div class="meta">' + esc(card.owner || "") + '</div></div><button class="xbtn" data-act="copy" data-text="' + esc(card.number || "") +
       '" aria-label="' + t().copy + '">' + svg(ICON.copy, 20) + "</button></div>" +
       '<div class="note"><span>1. ' + t().payStep1 + "</span><span>2. " + t().payStep2 + "</span><span>3. " + t().payStep3 + "</span></div>" +
-      '<button class="btn gold spacer" data-act="iPaid" data-id="' + tp.id + '">' + t().iPaid + "</button>" + copyright() + "</div>";
+      '<button class="btn gold spacer" data-act="iPaid" data-id="' + tp.id + '">' + t().iPaid + '</button><button class="link" data-act="help">' + t().helpLink + " " + t().help + "</button>" + copyright() + "</div>";
   }
 
   function viewNav() {
@@ -800,6 +836,7 @@
     if (state.view === "quiz" && state.quiz) html = viewQuiz();
     else if (state.view === "result" && state.result) html = viewResult() + viewNav();
     else if (state.view === "pay" && state.pay) html = viewPay() + viewNav();
+    else if (state.view === "help") html = viewHelp() + viewNav();
     else if (state.view === "mode" && state.modeFor) html = viewMode() + viewNav();
     else if (state.view === "tests" && state.testsFor) html = viewTests() + viewNav();
     else if (state.view === "loading") html = '<div class="screen"><div class="empty" style="margin:auto 0">' + t().loading + "</div></div>" + viewNav();
@@ -839,6 +876,9 @@
     else if (act === "preview") { beginQuiz("preview:" + el.getAttribute("data-id"), "practice"); }
     else if (act === "begin") { beginQuiz(state.modeFor, el.getAttribute("data-mode")); }
     else if (act === "modeBack") { if (state.modeFor.indexOf("#") > 0) { state.testsFor = baseId(state.modeFor); state.view = "tests"; } else { state.view = "tabs"; state.tab = "topics"; } render(); window.scrollTo(0, 0); }
+    else if (act === "help") { state.helpFrom = state.view; state.view = "help"; render(); window.scrollTo(0, 0); }
+    else if (act === "helpBack") { state.view = state.helpFrom === "pay" ? "pay" : "tabs"; render(); window.scrollTo(0, 0); }
+    else if (act === "askAdmin") { openBot("help"); }
     else if (act === "resume") { resumeQuiz(); }
     else if (act === "resumeDrop") { dropSaved(); render(); }
     else if (act === "share") { shareResult(); }

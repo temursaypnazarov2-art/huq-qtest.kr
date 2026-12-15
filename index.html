@@ -135,15 +135,22 @@ svg{display:block}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .note[role=status]{scroll-margin-bottom:110px}
 @media (max-width:359px){.exitb{padding:0 9px}.chip.timer{padding:8px 10px;gap:6px}.finish{padding:0 11px;font-size:14px;gap:5px}.topbar{gap:8px}}
+.faq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px 0;font-size:15px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex-shrink:0;transition:transform .15s}
+.faq[open] summary svg{transform:rotate(90deg)}
+.faq p{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--ink-3)}
+.link{background:none;border:0;min-height:44px;color:var(--gold);font-size:14px;font-weight:600}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<!-- Kesh muammosi bo'lsa, fayllarni yangilaganingizdan keyin quyidagi v=12 ni v=13, v=14 ... ga oshiring -->
-<script src="questions.js?v=12"></script>
-<script src="config.js?v=12"></script>
-<script src="app.js?v=12"></script>
+<!-- Kesh muammosi bo'lsa, fayllarni yangilaganingizdan keyin quyidagi v=13 ni v=14, v=15 ... ga oshiring -->
+<script src="questions.js?v=13"></script>
+<script src="config.js?v=13"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
