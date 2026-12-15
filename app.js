@@ -52,6 +52,8 @@
       onlyWrong: function (n) { return "Faqat xatolarni ishlash (" + n + ")"; }, wrongName: "xatolar ustida", share: "Do'stga ulashish",
       shareText: function (name, a, b) { return "«" + name + "» testida " + b + " tadan " + a + " ta to'g'ri javob berdim. Siz ham sinab ko'ring!"; },
       myPlace: "Sizning natijangiz", toTop: function (n) { return "Kuchli 20 talikka " + n + " ball qoldi"; }, notInLb: "Test ishlang, bir necha daqiqada reytingda paydo bo'lasiz.",
+      guardTitle: "Bu savollar faqat sizga ochilgan", guardList: ["Har savol ustida sizning ID raqamingiz yozilgan.", "Skrinshot tarqalsa, kimdan chiqqani ko'rinadi.", "Savollar tarqatilsa, blok yopiladi."], guardOk: "Tushundim, boshlash",
+      payRule: "Blok faqat sizga ochiladi. Savollarni tarqatsangiz, blok yopiladi.", closedMsg: "Bu blok sizda endi ochiq emas. Savolingiz bo'lsa, Yordam bo'limidan adminga yozing.",
       byTopic: "Mavzular bo'yicha", weak: "Zaif", middle: "O'rtacha", strong: "Kuchli", otherTopic: "Boshqa savollar", fewQ: "Savoli 3 tadan kam mavzuga baho berilmaydi.", drillWeak: function (x, n) { return "Zaif mavzuni ishlash: " + x + " (" + n + ")"; },
       examSet: "Attestatsiya sanasini belgilang", examSetHint: "Necha kun qolganini ko'rib turasiz", examTitle: "Attestatsiya sanasi", examHint: "Sana faqat sizga ko'rinadi. Istalgan payt o'zgartirasiz.",
       daysWord: "kun", examLeft: "Attestatsiyaga qoldi", examToday: "Bugun attestatsiya. Omad!", examPast: "Attestatsiya sanasi o'tdi", examPastHint: "Yangi sanani belgilang", save: "Saqlash", removeDate: "Sanani o'chirish", badDate: "Bugundan boshlab 3 yil ichidagi sanani tanlang.", change: "O'zgartirish",
@@ -114,6 +116,8 @@
       onlyWrong: function (n) { return "Tek qátelerdi islew (" + n + ")"; }, wrongName: "qáteler ústinde", share: "Dosqa jiberiw",
       shareText: function (name, a, b) { return "«" + name + "» testinde " + b + " sorawdan " + a + " ine durıs juwap berdim. Siz de sınap kóriń!"; },
       myPlace: "Sizdiń nátiyjeńiz", toTop: function (n) { return "Eń kúshli 20 lıqqa " + n + " bal qaldı"; }, notInLb: "Test isleń, birneshe minutta reytingde payda bolasız.",
+      guardTitle: "Bul sorawlar tek sizge ashılǵan", guardList: ["Hár soraw ústinde sizdiń ID nomerińiz jazılǵan.", "Skrinshot tarqalsa, kimnen shıqqanı kórinedi.", "Sorawlar tarqatılsa, blok jabıladı."], guardOk: "Túsindim, baslaw",
+      payRule: "Blok tek sizge ashıladı. Sorawlardı tarqatsańız, blok jabıladı.", closedMsg: "Bul blok sizde endi ashıq emes. Sorawıńız bolsa, Járdem bóliminen adminge jazıń.",
       byTopic: "Temalar boyınsha", weak: "Hálsiz", middle: "Ortasha", strong: "Kúshli", otherTopic: "Basqa sorawlar", fewQ: "Sorawı 3 ten az temaǵa baha berilmeydi.", drillWeak: function (x, n) { return "Hálsiz temanı islew: " + x + " (" + n + ")"; },
       examSet: "Attestatsiya sánesin belgileń", examSetHint: "Neshe kún qalǵanın kórip turasız", examTitle: "Attestatsiya sánesi", examHint: "Sáne tek sizge kórinedi. Qálegen waqıtta ózgertesiz.",
       daysWord: "kún", examLeft: "Attestatsiyaǵa qaldı", examToday: "Búgin attestatsiya. Áwmet!", examPast: "Attestatsiya sánesi ótti", examPastHint: "Jańa sáneni belgileń", save: "Saqlaw", removeDate: "Sáneni óshiriw", badDate: "Búginnen baslap 3 jıl ishindegi sáneni saylań.", change: "Ózgertiw",
@@ -163,6 +167,7 @@
     award: '<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
     calendar: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16"/><path d="M8 3v4"/><path d="M16 3v4"/>',
+    shield: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/>',
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7"/><path d="M12 17h.01"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/>',
     play: '<path d="M8 5l11 7-11 7z"/>',
@@ -454,6 +459,19 @@
     });
   }
 
+  // ---------- Ogohlantirish: sotib olingan blok birinchi marta ochilganda ----------
+  function guardKey() { return "guard" + tgId(); }
+  function loadGuard() {
+    state.guard = parseGrants(safeGet(guardKey()));
+    var c = cloud(); if (!c) return;
+    try { c.getItem("guard", function (err, v) { if (!err && v) { var o = parseGrants(v); Object.keys(o).forEach(function (k) { state.guard[k] = 1; }); } }); } catch (e) {}
+  }
+  function acceptGuard(base) {
+    state.guard[base] = 1;
+    var v = JSON.stringify(state.guard); safeSet(guardKey(), v);
+    var c = cloud(); if (c) { try { c.setItem("guard", v, function () {}); } catch (e) {} }
+  }
+
   // Savollar tayyor bo'lgach cb() chaqiriladi. Pullik blok ochilmagan bo'lsa, to'lov oynasi chiqadi.
   function withQuestions(topicId, cb) {
     var base = baseId(topicId), tp = topicById(base);
@@ -462,10 +480,14 @@
       if (tp.soon) { notify(t().comingSoon); return; }
       state.pay = base; state.view = "pay"; render(); return;
     }
+    if (!state.guard[base]) {
+      state.guardFor = base; state.guardNext = function () { withQuestions(topicId, cb); };
+      state.view = "guard"; render(); window.scrollTo(0, 0); return;
+    }
     state.view = "loading"; render();
     ensureTests(base, function (err, tests) {
       if (err) {
-        if (err === "missing") { delete state.grants[base]; saveGrants(); state.pay = base; state.view = "pay"; }
+        if (err === "missing") { delete state.grants[base]; saveGrants(); state.pay = base; state.view = "pay"; notify(t().closedMsg); }
         else { state.view = "tabs"; notify(t().loadErr); }
         render(); return;
       }
@@ -640,6 +662,13 @@
     return '<div class="screen">' + backRow("examBack", t().back) + '<div class="list" style="gap:8px"><h1 style="font-size:28px">' + t().examTitle + '</h1><p class="sub">' + t().examHint + "</p></div>" +
       '<input id="examDate" class="date" type="date" aria-label="' + t().examTitle + '" min="' + isoDay(today()) + '" max="' + isoDay(lastDay()) + '" value="' + (has && daysLeft(state.exam) >= 0 ? state.exam : "") + '">' +
       '<div class="list"><button class="btn gold" data-act="examSave">' + t().save + "</button>" + (has ? '<button class="btn ghost" data-act="examDrop">' + t().removeDate + "</button>" : "") + "</div></div>";
+  }
+
+  function viewGuard() {
+    return '<div class="screen">' + backRow("guardBack", topicTitle(state.guardFor)) +
+      '<div class="list center" style="gap:14px;padding-top:12px"><div class="sico gold" style="width:72px;height:72px;border-radius:36px">' + svg(ICON.shield, 34, "#0F1E3D") + '</div><h1 style="font-size:26px">' + t().guardTitle + "</h1></div>" +
+      '<div class="bands">' + t().guardList.map(function (x, i) { return '<div class="band"><b>' + (i + 1) + "</b><span>" + x + "</span></div>"; }).join("") + "</div>" +
+      '<button class="btn gold spacer" data-act="guardOk">' + t().guardOk + "</button></div>";
   }
 
   function viewMode() {
@@ -925,7 +954,7 @@
       '<div class="card" style="justify-content:space-between"><div class="grow"><div class="meta">' + t().cardLabel + '</div><div class="name" style="font-size:20px;letter-spacing:1px">' +
       esc(card.number || "") + '</div><div class="meta">' + esc(card.owner || "") + '</div></div><button class="xbtn" data-act="copy" data-text="' + esc(card.number || "") +
       '" aria-label="' + t().copy + '">' + svg(ICON.copy, 20) + "</button></div>" +
-      '<div class="note"><span>1. ' + t().payStep1 + "</span><span>2. " + t().payStep2 + "</span><span>3. " + t().payStep3 + "</span></div>" +
+      '<div class="note"><span>1. ' + t().payStep1 + "</span><span>2. " + t().payStep2 + "</span><span>3. " + t().payStep3 + "</span></div>" + '<p class="sub" style="font-size:13px">' + t().payRule + "</p>" +
       '<button class="btn gold spacer" data-act="iPaid" data-id="' + tp.id + '">' + t().iPaid + '</button><button class="link" data-act="help">' + t().helpLink + " " + t().help + "</button>" + copyright() + "</div>";
   }
 
@@ -944,6 +973,7 @@
     if (state.view === "quiz" && state.quiz) html = viewQuiz();
     else if (state.view === "result" && state.result) html = viewResult() + viewNav();
     else if (state.view === "pay" && state.pay) html = viewPay() + viewNav();
+    else if (state.view === "guard" && state.guardFor) html = viewGuard() + viewNav();
     else if (state.view === "exam") html = viewExam() + viewNav();
     else if (state.view === "help") html = viewHelp() + viewNav();
     else if (state.view === "mode" && state.modeFor) html = viewMode() + viewNav();
@@ -990,6 +1020,8 @@
     else if (act === "preview") { beginQuiz("preview:" + el.getAttribute("data-id"), "practice"); }
     else if (act === "begin") { beginQuiz(state.modeFor, el.getAttribute("data-mode")); }
     else if (act === "modeBack") { if (state.modeFor.indexOf("#") > 0) { state.testsFor = baseId(state.modeFor); state.view = "tests"; } else { state.view = "tabs"; state.tab = "topics"; } render(); window.scrollTo(0, 0); }
+    else if (act === "guardOk") { acceptGuard(state.guardFor); state.guardNext(); window.scrollTo(0, 0); }
+    else if (act === "guardBack") { state.view = "tabs"; render(); window.scrollTo(0, 0); }
     else if (act === "exam") { state.view = "exam"; render(); window.scrollTo(0, 0); }
     else if (act === "examBack") { state.view = "tabs"; render(); window.scrollTo(0, 0); }
     else if (act === "examSave") {
@@ -1035,7 +1067,7 @@
   // Ilova yopilayotganda yoki orqaga o'tganda joriy testni saqlab qo'yamiz
   document.addEventListener("visibilitychange", function () { if (document.hidden) saveQuiz(); });
   window.addEventListener("pagehide", saveQuiz);
-  loadExam();
+  loadExam(); loadGuard();
   render();
   initGrants();
   loadCatalog();
