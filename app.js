@@ -200,6 +200,20 @@
       if (!snap.exists) cb("missing"); else cb(null, snap.data());
     }).catch(function () { cb("error"); });
   }
+  // Qaysi blokda savol borligini bot yozib turadi: savoli bor blok o'zi sotuvga ochiladi, bo'shi "Tez orada" bo'ladi.
+  // O'qib bo'lmasa, questions.js dagi soon qiymati qoladi.
+  function loadCatalog() {
+    fetchGrant("public-catalog", function (err, data) {
+      if (err || !data || !data.blocks) return;
+      var changed = false;
+      window.TOPICS.forEach(function (tp) {
+        if (!tp.paid) return;
+        var b = data.blocks[tp.id], soon = !(b && b.questions > 0);
+        if (soon !== !!tp.soon) { tp.soon = soon; changed = true; }
+      });
+      if (changed && state.view === "tabs" && state.tab === "topics") renderKeepScroll();
+    });
+  }
   function openBot(param) {
     var bot = window.CONFIG && window.CONFIG.botUsername;
     var url = "https://t.me/" + bot + "?start=" + param;
@@ -700,5 +714,6 @@
   document.addEventListener("contextmenu", function (e) { if (document.body.classList.contains("prot")) e.preventDefault(); });
   render();
   initGrants();
+  loadCatalog();
   pullHistory();
 })();

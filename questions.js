@@ -25,9 +25,9 @@ window.SECTIONS = [
 ];
 
 window.TOPICS = [
-  // PULLIK darsliklar (paid: true). Ularning savollari bu faylda EMAS, botdagi paid_questions.json
-  // faylida turadi va to'lov tasdiqlangach Firebase orqali foydalanuvchiga beriladi.
-  // soon: true = savollari hali tayyor emas: ilovada "Tez orada" deb turadi va sotilmaydi. Savol qo'shgach olib tashlang.
+  // PULLIK darsliklar (paid: true). Ularning savollari bu faylda EMAS, Firestore bazasida
+  // turadi (botga Word fayl yuborib kiritiladi) va to'lov tasdiqlangach Firebase orqali foydalanuvchiga beriladi.
+  // soon: boshlang'ich qiymat. Blokda savol bor-yo'qligini bot bazadan aytib turadi, uni qo'lda o'zgartirish shart emas.
   { id: "sinf8", title: { uz: "8-sinf huquq darsligi", kk: "8-klass huqıq sabaqlıǵı" }, icon: "book", paid: true },
   { id: "sinf9", title: { uz: "9-sinf huquq darsligi", kk: "9-klass huqıq sabaqlıǵı" }, icon: "book", paid: true, soon: true },
   { id: "sinf10", title: { uz: "10-sinf huquq darsligi", kk: "10-klass huqıq sabaqlıǵı" }, icon: "book", paid: true, soon: true },
