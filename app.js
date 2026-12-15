@@ -52,6 +52,8 @@
       onlyWrong: function (n) { return "Faqat xatolarni ishlash (" + n + ")"; }, wrongName: "xatolar ustida", share: "Do'stga ulashish",
       shareText: function (name, a, b) { return "«" + name + "» testida " + b + " tadan " + a + " ta to'g'ri javob berdim. Siz ham sinab ko'ring!"; },
       myPlace: "Sizning natijangiz", toTop: function (n) { return "Kuchli 20 talikka " + n + " ball qoldi"; }, notInLb: "Test ishlang, bir necha daqiqada reytingda paydo bo'lasiz.",
+      examSet: "Attestatsiya sanasini belgilang", examSetHint: "Necha kun qolganini ko'rib turasiz", examTitle: "Attestatsiya sanasi", examHint: "Sana faqat sizga ko'rinadi. Istalgan payt o'zgartirasiz.",
+      daysWord: "kun", examLeft: "Attestatsiyaga qoldi", examToday: "Bugun attestatsiya. Omad!", examPast: "Attestatsiya sanasi o'tdi", examPastHint: "Yangi sanani belgilang", save: "Saqlash", removeDate: "Sanani o'chirish", badDate: "Bugundan boshlab 3 yil ichidagi sanani tanlang.", change: "O'zgartirish",
       help: "Yordam", helpDesc: "To'lov, savol-javoblar, admin bilan aloqa", helpPay: "Qanday to'lanadi", helpFaq: "Ko'p so'raladigan savollar", helpAsk: "Adminga yozish", helpAskDesc: "Bot ochiladi, savolingizni yozasiz. Javob ham shu botga keladi.", helpLink: "Savolingiz bormi?",
       helpSteps: ["«Testlar» bo'limida kerakli blokni tanlang.", "Ko'rsatilgan narxni kartaga o'tkazing.", "«To'lov qildim» tugmasini bosing, bot ochiladi.", "Chek rasmini botga yuboring.", "Admin tasdiqlagach, botga «Blok ochildi» xabari keladi. Undagi tugmani bosing."],
       faq: [
@@ -111,6 +113,8 @@
       onlyWrong: function (n) { return "Tek qátelerdi islew (" + n + ")"; }, wrongName: "qáteler ústinde", share: "Dosqa jiberiw",
       shareText: function (name, a, b) { return "«" + name + "» testinde " + b + " sorawdan " + a + " ine durıs juwap berdim. Siz de sınap kóriń!"; },
       myPlace: "Sizdiń nátiyjeńiz", toTop: function (n) { return "Eń kúshli 20 lıqqa " + n + " bal qaldı"; }, notInLb: "Test isleń, birneshe minutta reytingde payda bolasız.",
+      examSet: "Attestatsiya sánesin belgileń", examSetHint: "Neshe kún qalǵanın kórip turasız", examTitle: "Attestatsiya sánesi", examHint: "Sáne tek sizge kórinedi. Qálegen waqıtta ózgertesiz.",
+      daysWord: "kún", examLeft: "Attestatsiyaǵa qaldı", examToday: "Búgin attestatsiya. Áwmet!", examPast: "Attestatsiya sánesi ótti", examPastHint: "Jańa sáneni belgileń", save: "Saqlaw", removeDate: "Sáneni óshiriw", badDate: "Búginnen baslap 3 jıl ishindegi sáneni saylań.", change: "Ózgertiw",
       help: "Járdem", helpDesc: "Tólem, soraw-juwaplar, admin menen baylanıs", helpPay: "Qalay tólenedi", helpFaq: "Kóp soralatuǵın sorawlar", helpAsk: "Adminge jazıw", helpAskDesc: "Bot ashıladı, sorawıńızdı jazasız. Juwap ta usı botqa keledi.", helpLink: "Sorawıńız bar ma?",
       helpSteps: ["«Testler» bóliminde kerekli blokti saylań.", "Kórsetilgen bahanı kartaǵa ótkeriń.", "«Tólem ettim» túymesin basıń, bot ashıladı.", "Chek suwretin botqa jiberiń.", "Admin tastıyıqlaǵannan keyin botqa «Blok ashıldı» xabarı keledi. Ondaǵı túymeni basıń."],
       faq: [
@@ -131,6 +135,11 @@
     return '<svg width="' + (size || 22) + '" height="' + (size || 22) + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || "currentColor") +
       '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + "</svg>";
   }
+  // Bot rasmidagi tarozi. index.html dagi yuklanish ekranida ham shu chizma turadi.
+  var LOGO = '<circle cx="512" cy="512" r="500" fill="#0B1733"/><circle cx="512" cy="512" r="482" fill="none" stroke="#C9A24B" stroke-width="26"/><g transform="translate(0 132)"><g stroke="#DDB75F" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M512 196V640M400 654H624" stroke-width="42"/><path d="M262 268C350 268 430 236 512 236S674 268 762 268" stroke-width="38"/><path d="M262 272L176 462M262 272L348 462M762 272L676 462M762 272L848 462" stroke-width="18"/></g><circle cx="512" cy="162" r="40" fill="#EACB7F"/><path d="M146 458H378C378 534 326 576 262 576S146 534 146 458Z" fill="#D2AA52"/><path d="M646 458H878C878 534 826 576 762 576S646 534 646 458Z" fill="#D2AA52"/><circle cx="262" cy="384" r="66" fill="#0B1733" stroke="#F6F1E4" stroke-width="14"/><path d="M236 416L262 350L288 416M245 396H279" fill="none" stroke="#F6F1E4" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="762" cy="384" r="73" fill="#2FA866"/><path d="M729 387L753 412L797 360" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/></g>';
+  function logo(size) { return '<svg class="mark" width="' + size + '" height="' + size + '" viewBox="0 0 1024 1024" aria-hidden="true">' + LOGO + "</svg>"; }
+  // Mavzu belgisi: sinflarda katta raqam, qolganlarida ikonka
+  function topicIco(tp) { return tp.num ? '<div class="ico num-ico">' + tp.num + "</div>" : '<div class="ico">' + svg(ICON[tp.icon] || ICON.doc, 22, "#C9A24B") + "</div>"; }
   var ICON = {
     scales: '<path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/>',
     doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7"/><path d="M9 17h7"/>',
@@ -151,6 +160,7 @@
     clipcheck: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M9 14l2 2 4-4"/>',
     award: '<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>',
     copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+    calendar: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16"/><path d="M8 3v4"/><path d="M16 3v4"/>',
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7"/><path d="M12 17h.01"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/>',
     play: '<path d="M8 5l11 7-11 7z"/>',
@@ -512,6 +522,35 @@
     if (window.confirm(msg)) finishQuiz();
   }
 
+  // ---------- Attestatsiya sanasi ----------
+  // "2027-03-15" ko'rinishida saqlanadi: Telegram hisobida (CloudStorage) va shu qurilmada.
+  function examKey() { return "examDate" + tgId(); }
+  function parseDay(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ""); if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return d.getMonth() === +m[2] - 1 && d.getDate() === +m[3] ? d : null;
+  }
+  function isoDay(d) { var p = function (x) { return (x < 10 ? "0" : "") + x; }; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+  function today() { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function lastDay() { var d = today(); d.setFullYear(d.getFullYear() + 3); return d; }
+  function daysLeft(v) { var d = parseDay(v); return d ? Math.round((d - today()) / 86400000) : null; }
+  function loadExam() {
+    state.exam = safeGet(examKey()) || "";
+    var c = cloud(); if (!c) return;
+    try {
+      c.getItem("examDate", function (err, v) {
+        if (err || (v || "") === state.exam) return;
+        if (!v) { c.setItem("examDate", state.exam, function () {}); return; }
+        state.exam = v === "-" ? "" : v; safeSet(examKey(), state.exam);
+        if (state.view === "tabs" && state.tab === "home") renderKeepScroll();
+      });
+    } catch (e) {}
+  }
+  function saveExam(v) {
+    state.exam = v; safeSet(examKey(), v);
+    var c = cloud(); if (c) { try { c.setItem("examDate", v || "-", function () {}); } catch (e) {} }
+  }
+
   // ---------- Kunlik seriya ----------
   function dayKey(ts) { var d = new Date(ts); return d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate(); }
   function streakDays() {
@@ -563,6 +602,22 @@
       '</div></button><button class="resume-x" data-act="resumeDrop" aria-label="' + t().resumeDrop + '">' + svg(ICON.x, 18) + "</button></div>";
   }
 
+  function viewCountdown() {
+    var n = daysLeft(state.exam);
+    if (n === null) return '<button class="card exam-set" data-act="exam"><div class="ico">' + svg(ICON.calendar, 22, "#C9A24B") + '</div><div class="grow"><div class="name">' + t().examSet + '</div><div class="meta">' + t().examSetHint + "</div></div>" + svg(ICON.right, 20, "#AAB3CC") + "</button>";
+    var name = n > 0 ? t().examLeft : n === 0 ? t().examToday : t().examPast;
+    return '<button class="count' + (n >= 0 && n <= 7 ? " soon" : "") + '" data-act="exam" aria-label="' + name + (n > 0 ? ": " + n + " " + t().daysWord : "") + ". " + t().change + '">' +
+      (n > 0 ? '<div class="count-n"><b>' + n + "</b><span>" + t().daysWord + "</span></div>" : '<div class="ico">' + svg(ICON.calendar, 22, "#C9A24B") + "</div>") +
+      '<div class="grow"><div class="name">' + name + '</div><div class="meta">' + (n < 0 ? t().examPastHint : fmtDate(+parseDay(state.exam))) + "</div></div>" + svg(ICON.calendar, 20, "#AAB3CC") + "</button>";
+  }
+
+  function viewExam() {
+    var has = parseDay(state.exam);
+    return '<div class="screen">' + backRow("examBack", t().back) + '<div class="list" style="gap:8px"><h1 style="font-size:28px">' + t().examTitle + '</h1><p class="sub">' + t().examHint + "</p></div>" +
+      '<input id="examDate" class="date" type="date" aria-label="' + t().examTitle + '" min="' + isoDay(today()) + '" max="' + isoDay(lastDay()) + '" value="' + (has && daysLeft(state.exam) >= 0 ? state.exam : "") + '">' +
+      '<div class="list"><button class="btn gold" data-act="examSave">' + t().save + "</button>" + (has ? '<button class="btn ghost" data-act="examDrop">' + t().removeDate + "</button>" : "") + "</div></div>";
+  }
+
   function viewMode() {
     var id = state.modeFor, pool = poolOf(id), n = id.indexOf("mixed") === 0 ? Math.min(10, pool.length) : pool.length;
     var card = function (mode, icon, name, desc) {
@@ -585,8 +640,8 @@
       return '<div class="card"><div class="grow"><div class="name">' + esc(topicTitle(r.topicId)) + '</div><div class="meta">' + fmtDate(r.date) + " · " + fmt(r.secs) +
         " · " + r.correct + "/" + r.total + '</div></div><div class="pct">' + pctOf(r) + "%</div></div>";
     }).join("") + "</div>" : '<div class="empty">' + t().noResults + "</div>";
-    return '<div class="screen"><div class="row topbar"><div class="row brand"><div class="logo">' + svg(ICON.scales, 20, "#0F1E3D") + "</div>" + t().appName + '</div><button class="xbtn" data-act="help" aria-label="' + t().help + '">' + svg(ICON.help, 22) + "</button></div>" +
-      '<div class="list" style="gap:6px"><h1>' + esc(t().hello(userName())) + '</h1><p class="sub">' + t().helloSub + "</p></div>" + viewResume() +
+    return '<div class="screen"><div class="row topbar"><div class="row brand">' + logo(48) + t().appName + '</div><button class="xbtn" data-act="help" aria-label="' + t().help + '">' + svg(ICON.help, 22) + "</button></div>" +
+      '<div class="list" style="gap:6px"><h1>' + esc(t().hello(userName())) + '</h1><p class="sub">' + t().helloSub + "</p></div>" + viewCountdown() + viewResume() +
       '<button class="cta" data-act="tab" data-tab="topics"><div class="sico gold">' + svg(ICON.tests, 22, "#0F1E3D") + '</div><div class="grow"><div class="name">' + t().startTest +
       '</div><div class="meta">' + t().pickTopic + "</div></div>" + svg(ICON.right, 20, "#C9A24B") + "</button>" +
       '<div class="grid2">' +
@@ -622,8 +677,7 @@
       var doneN = info ? Math.min(info.tests, Object.keys(done).length) : 0, pct = open && info ? Math.round(doneN / info.tests * 100) : !paid && best !== null ? best : null;
       var meta = soon ? t().comingSoon : info ? t().testsQ(info.tests, info.questions) + (open ? "<br>" + t().doneOf(doneN, info.tests) : priceOf(tp.id) ? "<br>" + esc(priceOf(tp.id)) : "") : paid ? (open ? t().unlocked : t().paidLabel + (priceOf(tp.id) ? " · " + priceOf(tp.id) : "")) : (n ? t().questionsN(n) + (best !== null ? " · " + t().bestLbl + " " + best + "%" : "") : t().comingSoon);
       var tail = soon ? "" : paid ? (open ? svg(ICON.check, 20, "#5FD39A") : svg(ICON.lock, 20, "#C9A24B")) : (n ? svg(ICON.right, 20, "#AAB3CC") : "");
-      return '<button class="card" data-act="start" data-id="' + tp.id + '"' + (enabled ? "" : " disabled") + '><div class="ico">' + svg(ICON[tp.icon] || ICON.doc, 22, "#C9A24B") +
-        '</div><div class="grow"><div class="name">' + esc(L(tp.title)) + '</div><div class="meta">' + meta + "</div>" + (pct !== null ? progress(pct) : "") + "</div>" + tail + "</button>";
+      return '<button class="card" data-act="start" data-id="' + tp.id + '"' + (enabled ? "" : " disabled") + '>' + topicIco(tp) + '<div class="grow"><div class="name">' + esc(L(tp.title)) + '</div><div class="meta">' + meta + "</div>" + (pct !== null ? progress(pct) : "") + "</div>" + tail + "</button>";
     }).join("");
     return '<div class="screen"><div class="row" style="gap:8px"><button class="xbtn" data-act="sectionBack" aria-label="' + t().back + '">' + svg(ICON.left, 20) + '</button><div class="meta" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + t().tabs.topics + "</div></div>" +
       '<div class="list" style="gap:8px"><h1 style="font-size:28px">' + esc(L(sec.title)) + '</h1><p class="sub">' + t().pickTopic + "</p></div>" +
@@ -728,7 +782,7 @@
     }).map(function (tp) {
       var best = null;
       state.history.forEach(function (r) { if (baseId(r.topicId) === tp.id) { var p = pctOf(r); if (best === null || p > best) best = p; } });
-      return '<div class="card"><div class="ico">' + svg(ICON[tp.icon] || ICON.doc, 22, "#C9A24B") + '</div><div class="grow"><div class="name">' + esc(L(tp.title)) +
+      return '<div class="card">' + topicIco(tp) + '<div class="grow"><div class="name">' + esc(L(tp.title)) +
         '</div></div><div class="pct">' + (best === null ? '<span class="meta">' + t().ratingNone + "</span>" : best + "%") + "</div></div>";
     }).join("");
     return '<div class="screen"><div class="list" style="gap:8px"><h1>' + t().ratingTitle + '</h1><p class="sub">' + t().ratingHint + "</p></div>" + seg + '<div class="list">' + rows + "</div></div>";
@@ -785,8 +839,7 @@
     var body;
     if (tab === "bought") {
       body = boughtTopics.length ? '<div class="list">' + boughtTopics.map(function (tp) {
-        return '<button class="card" data-act="start" data-id="' + tp.id + '"><div class="ico">' + svg(ICON[tp.icon] || ICON.doc, 22, "#C9A24B") +
-          '</div><div class="grow"><div class="name">' + esc(L(tp.title)) + '</div><div class="meta">' + t().unlocked + "</div></div>" + svg(ICON.check, 20, "#5FD39A") + "</button>";
+        return '<button class="card" data-act="start" data-id="' + tp.id + '">' + topicIco(tp) + '<div class="grow"><div class="name">' + esc(L(tp.title)) + '</div><div class="meta">' + t().unlocked + "</div></div>" + svg(ICON.check, 20, "#5FD39A") + "</button>";
       }).join("") + "</div>" : '<div class="empty">' + t().noBought + "</div>";
     } else {
       body = doneList.length ? '<div class="list">' + doneList.map(function (r) {
@@ -806,7 +859,7 @@
     var price = priceOf(tp.id);
     return '<div class="screen"><div class="row" style="gap:8px"><button class="xbtn" data-act="payBack" aria-label="' + t().back + '">' + svg(ICON.left, 20) +
       '</button><div class="meta" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + t().payTitle + "</div></div>" +
-      '<div class="list center" style="gap:12px"><div class="sico gold" style="width:64px;height:64px;border-radius:32px">' + svg(ICON.lock, 30, "#0F1E3D") + "</div>" +
+      '<div class="list center" style="gap:12px">' + (tp.num ? '<div class="ico num-ico big">' + tp.num + "</div>" : '<div class="sico gold" style="width:64px;height:64px;border-radius:32px">' + svg(ICON.lock, 30, "#0F1E3D") + "</div>") +
       '<h1 style="font-size:26px">' + esc(L(tp.title)) + "</h1>" +
       (price ? '<div class="chip gold" style="font-size:16px">' + t().payPrice + ": " + esc(price) + "</div>" : "") + "</div>" +
       '<div class="note"><b>' + t().inside + "</b>" + [tp.info ? t().testsQ(tp.info.tests, tp.info.questions) : "", t().insideModes, t().insideMistakes].filter(Boolean).map(function (x) {
@@ -836,10 +889,11 @@
     if (state.view === "quiz" && state.quiz) html = viewQuiz();
     else if (state.view === "result" && state.result) html = viewResult() + viewNav();
     else if (state.view === "pay" && state.pay) html = viewPay() + viewNav();
+    else if (state.view === "exam") html = viewExam() + viewNav();
     else if (state.view === "help") html = viewHelp() + viewNav();
     else if (state.view === "mode" && state.modeFor) html = viewMode() + viewNav();
     else if (state.view === "tests" && state.testsFor) html = viewTests() + viewNav();
-    else if (state.view === "loading") html = '<div class="screen"><div class="empty" style="margin:auto 0">' + t().loading + "</div></div>" + viewNav();
+    else if (state.view === "loading") html = '<div class="screen"><div class="splash">' + logo(112) + "<span>" + t().loading + "</span></div></div>" + viewNav();
     else {
       state.view = "tabs";
       html = { home: viewHome, topics: viewTopics, rating: viewRating, profile: viewProfile }[state.tab]() + viewNav();
@@ -876,6 +930,14 @@
     else if (act === "preview") { beginQuiz("preview:" + el.getAttribute("data-id"), "practice"); }
     else if (act === "begin") { beginQuiz(state.modeFor, el.getAttribute("data-mode")); }
     else if (act === "modeBack") { if (state.modeFor.indexOf("#") > 0) { state.testsFor = baseId(state.modeFor); state.view = "tests"; } else { state.view = "tabs"; state.tab = "topics"; } render(); window.scrollTo(0, 0); }
+    else if (act === "exam") { state.view = "exam"; render(); window.scrollTo(0, 0); }
+    else if (act === "examBack") { state.view = "tabs"; render(); window.scrollTo(0, 0); }
+    else if (act === "examSave") {
+      var day = document.getElementById("examDate").value, n = daysLeft(day);
+      if (n === null || n < 0 || parseDay(day) > lastDay()) { notify(t().badDate); return; }
+      saveExam(day); haptic("light"); state.view = "tabs"; render(); window.scrollTo(0, 0);
+    }
+    else if (act === "examDrop") { saveExam(""); state.view = "tabs"; render(); window.scrollTo(0, 0); }
     else if (act === "help") { state.helpFrom = state.view; state.view = "help"; render(); window.scrollTo(0, 0); }
     else if (act === "helpBack") { state.view = state.helpFrom === "pay" ? "pay" : "tabs"; render(); window.scrollTo(0, 0); }
     else if (act === "askAdmin") { openBot("help"); }
@@ -911,6 +973,7 @@
   // Ilova yopilayotganda yoki orqaga o'tganda joriy testni saqlab qo'yamiz
   document.addEventListener("visibilitychange", function () { if (document.hidden) saveQuiz(); });
   window.addEventListener("pagehide", saveQuiz);
+  loadExam();
   render();
   initGrants();
   loadCatalog();
