@@ -52,6 +52,7 @@
       onlyWrong: function (n) { return "Faqat xatolarni ishlash (" + n + ")"; }, wrongName: "xatolar ustida", share: "Do'stga ulashish",
       shareText: function (name, a, b) { return "«" + name + "» testida " + b + " tadan " + a + " ta to'g'ri javob berdim. Siz ham sinab ko'ring!"; },
       myPlace: "Sizning natijangiz", toTop: function (n) { return "Kuchli 20 talikka " + n + " ball qoldi"; }, notInLb: "Test ishlang, bir necha daqiqada reytingda paydo bo'lasiz.",
+      byTopic: "Mavzular bo'yicha", weak: "Zaif", middle: "O'rtacha", strong: "Kuchli", otherTopic: "Boshqa savollar", fewQ: "Savoli 3 tadan kam mavzuga baho berilmaydi.", drillWeak: function (x, n) { return "Zaif mavzuni ishlash: " + x + " (" + n + ")"; },
       examSet: "Attestatsiya sanasini belgilang", examSetHint: "Necha kun qolganini ko'rib turasiz", examTitle: "Attestatsiya sanasi", examHint: "Sana faqat sizga ko'rinadi. Istalgan payt o'zgartirasiz.",
       daysWord: "kun", examLeft: "Attestatsiyaga qoldi", examToday: "Bugun attestatsiya. Omad!", examPast: "Attestatsiya sanasi o'tdi", examPastHint: "Yangi sanani belgilang", save: "Saqlash", removeDate: "Sanani o'chirish", badDate: "Bugundan boshlab 3 yil ichidagi sanani tanlang.", change: "O'zgartirish",
       help: "Yordam", helpDesc: "To'lov, savol-javoblar, admin bilan aloqa", helpPay: "Qanday to'lanadi", helpFaq: "Ko'p so'raladigan savollar", helpAsk: "Adminga yozish", helpAskDesc: "Bot ochiladi, savolingizni yozasiz. Javob ham shu botga keladi.", helpLink: "Savolingiz bormi?",
@@ -113,6 +114,7 @@
       onlyWrong: function (n) { return "Tek qátelerdi islew (" + n + ")"; }, wrongName: "qáteler ústinde", share: "Dosqa jiberiw",
       shareText: function (name, a, b) { return "«" + name + "» testinde " + b + " sorawdan " + a + " ine durıs juwap berdim. Siz de sınap kóriń!"; },
       myPlace: "Sizdiń nátiyjeńiz", toTop: function (n) { return "Eń kúshli 20 lıqqa " + n + " bal qaldı"; }, notInLb: "Test isleń, birneshe minutta reytingde payda bolasız.",
+      byTopic: "Temalar boyınsha", weak: "Hálsiz", middle: "Ortasha", strong: "Kúshli", otherTopic: "Basqa sorawlar", fewQ: "Sorawı 3 ten az temaǵa baha berilmeydi.", drillWeak: function (x, n) { return "Hálsiz temanı islew: " + x + " (" + n + ")"; },
       examSet: "Attestatsiya sánesin belgileń", examSetHint: "Neshe kún qalǵanın kórip turasız", examTitle: "Attestatsiya sánesi", examHint: "Sáne tek sizge kórinedi. Qálegen waqıtta ózgertesiz.",
       daysWord: "kún", examLeft: "Attestatsiyaǵa qaldı", examToday: "Búgin attestatsiya. Áwmet!", examPast: "Attestatsiya sánesi ótti", examPastHint: "Jańa sáneni belgileń", save: "Saqlaw", removeDate: "Sáneni óshiriw", badDate: "Búginnen baslap 3 jıl ishindegi sáneni saylań.", change: "Ózgertiw",
       help: "Járdem", helpDesc: "Tólem, soraw-juwaplar, admin menen baylanıs", helpPay: "Qalay tólenedi", helpFaq: "Kóp soralatuǵın sorawlar", helpAsk: "Adminge jazıw", helpAskDesc: "Bot ashıladı, sorawıńızdı jazasız. Juwap ta usı botqa keledi.", helpLink: "Sorawıńız bar ma?",
@@ -375,11 +377,32 @@
     return pool;
   }
   // mode: "practice" (javob darhol tekshiriladi) yoki "exam". only: faqat shu savollar (xatolar ustida ishlash)
-  function buildQuiz(topicId, mode, only) {
+  // name: only bitta mavzu savollari bo'lsa, o'sha mavzu nomi
+  function buildQuiz(topicId, mode, only, name) {
     var pool = shuffle(only || poolOf(topicId));
     if (!only && topicId.indexOf("mixed") === 0) pool = pool.slice(0, 10);
     var items = pool.map(function (q) { return { q: q, order: shuffle(q.o.map(function (_, i) { return i; })), picked: null }; });
-    return { topicId: topicId, mode: mode, sub: !!only, items: items, i: 0, startedAt: Date.now(), limit: items.length * 60000 };
+    return { topicId: topicId, mode: mode, sub: only ? name || true : false, items: items, i: 0, startedAt: Date.now(), limit: items.length * 60000 };
+  }
+  // Savolning mavzusi: Word'dagi «Mavzu:» qatori, aralash testda esa bo'lim nomi. Bo'lmasa null.
+  function themeOf(topicId, q) {
+    if (q.m && q.m.uz) return { key: q.m.uz, name: L(q.m) };
+    if (topicId.indexOf("mixed") !== 0) return null;
+    var sec = sectionById(topicId.split(":")[1]), id = (sec ? sec.topics : []).filter(function (x) { return (window.QUESTIONS[x] || []).indexOf(q) >= 0; })[0];
+    return id ? { key: id, name: L(topicById(id).title) } : null;
+  }
+  // Natijani mavzularga bo'ladi: avval eng zaifi. 3 tadan kam savolli mavzuga baho berilmaydi (level yo'q).
+  function splitThemes(qz) {
+    var by = {}, list = [];
+    qz.items.forEach(function (it) {
+      var th = themeOf(qz.topicId, it.q), key = th ? "t" + th.key : "";
+      if (!by[key]) { by[key] = { key: th ? th.key : "", name: th ? th.name : t().otherTopic, right: 0, total: 0 }; list.push(by[key]); }
+      by[key].total++;
+      if (it.picked !== null && it.order[it.picked] === it.q.a) by[key].right++;
+    });
+    if (list.filter(function (x) { return x.key; }).length < 2) return [];
+    list.forEach(function (x) { x.pct = Math.round(x.right / x.total * 100); x.level = x.key && x.total >= 3 ? (x.pct < 50 ? "weak" : x.pct < 80 ? "middle" : "strong") : ""; });
+    return list.sort(function (a, b) { return (a.level ? 0 : 1) - (b.level ? 0 : 1) || (a.key ? 0 : 1) - (b.key ? 0 : 1) || a.pct - b.pct; });
   }
   function leftSec(qz) { return Math.round((qz.startedAt + qz.limit - Date.now()) / 1000); }
   function clockText(qz) { return fmt(qz.mode === "exam" ? leftSec(qz) : Math.min(5999, Math.round((Date.now() - qz.startedAt) / 1000))); }
@@ -413,7 +436,7 @@
       runQuiz({ topicId: s.topicId, mode: s.mode, sub: s.sub, items: items, i: Math.min(s.i, items.length - 1), startedAt: Date.now() - s.spent, limit: s.limit });
     });
   }
-  function quizTitle(qz) { return topicTitle(qz.topicId) + (qz.sub ? " (" + t().wrongName + ")" : ""); }
+  function quizTitle(qz) { return topicTitle(qz.topicId) + (qz.sub === true ? " (" + t().wrongName + ")" : qz.sub ? " · " + qz.sub : ""); }
 
   function normalizeTests(data) {
     if (data.tests && data.tests.length) return data.tests.filter(function (x) { return x && x.questions && x.questions.length; });
@@ -459,8 +482,8 @@
       state.modeFor = topicId; state.view = "mode"; render(); window.scrollTo(0, 0);
     });
   }
-  function beginQuiz(topicId, mode, only) {
-    var qz = buildQuiz(topicId, mode, only);
+  function beginQuiz(topicId, mode, only, name) {
+    var qz = buildQuiz(topicId, mode, only, name);
     if (qz.items.length) runQuiz(qz);
   }
   function runQuiz(qz) {
@@ -492,7 +515,8 @@
     var secs = Math.min(Math.round((Date.now() - qz.startedAt) / 1000), qz.mode === "exam" ? total * 60 : 5999);
     var res = { topicId: qz.topicId, correct: correct, total: total, secs: secs, points: correct * 10, date: Date.now() };
     if (qz.topicId.indexOf("preview:") !== 0 && !qz.sub) { state.history.push(res); saveHistory(state.history); pushHistory(); state.lb = null; }
-    state.result = { res: res, wrong: wrong, mode: qz.mode, sub: qz.sub, title: quizTitle(qz) };
+    state.result = { res: res, wrong: wrong, mode: qz.mode, sub: qz.sub, title: quizTitle(qz), themes: splitThemes(qz) };
+    state.fresh = true;
     state.quiz = null; state.sheet = false; state.view = "result";
     render(); window.scrollTo(0, 0);
   }
@@ -685,6 +709,8 @@
       (total ? '<button class="btn gold spacer" data-act="start" data-id="mixed:' + sec.id + '">' + t().mixedSection + "</button>" : "") + "</div>";
   }
 
+  var MARK_OK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="✓"><path class="draw" d="M5 12l5 5 9-10"/></svg>';
+  var MARK_BAD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" role="img" aria-label="×"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   function viewQuiz() {
     var qz = state.quiz, it = qz.items[qz.i], n = qz.items.length;
     var keys = ["A", "B", "C", "D", "E", "F"];
@@ -694,12 +720,12 @@
     var pct = Math.round((ans / n) * 100);
     var opts = it.order.map(function (orig, pos) {
       var cls = shown ? (pos === rightPos ? " ok" : pos === it.picked ? " bad" : " dim") : pos === it.picked ? " sel" : "";
-      return '<button class="opt' + cls + '" data-act="pick" data-pos="' + pos + '"' + (shown ? " disabled" : "") + '><span class="key">' + keys[pos] +
+      return '<button class="opt' + cls + '" data-act="pick" data-pos="' + pos + '"' + (shown ? " disabled" : "") + '><span class="key">' + (shown && pos === rightPos ? MARK_OK : shown && pos === it.picked ? MARK_BAD : keys[pos]) +
         "</span><span>" + esc(L(it.q.o[orig])) + "</span></button>";
     }).join("");
-    var verdict = shown ? '<div class="note ' + (good ? "ok" : "bad") + '" role="status"><b>' + (good ? t().right : t().wrongIs + keys[rightPos]) + "</b>" + (L(it.q.e) ? "<span>" + esc(L(it.q.e)) + "</span>" : "") + "</div>" : "";
+    var verdict = shown ? '<div class="note ' + (good ? "ok" : "bad") + '" role="status"><b>' + (good ? t().right : t().wrongIs + esc(L(it.q.o[it.q.a]))) + "</b>" + (L(it.q.e) ? "<span>" + esc(L(it.q.e)) + "</span>" : "") + "</div>" : "";
     var first = qz.i === 0, last = qz.i === n - 1;
-    var html = '<div class="screen" style="padding-bottom:12px"><div class="row topbar"><div class="row" style="gap:10px"><button class="exitb" data-act="exitQuiz" aria-label="' + t().exitTest + '">' + t().exitBtn + '</button><div class="chip timer' + (isLate(qz) ? " late" : "") + '">' + svg(ICON.clock, 18) + '<span id="timer">' + clockText(qz) + "</span></div></div>" +
+    var html = '<div class="screen' + (shown && state.justPicked ? " go" : "") + '" style="padding-bottom:12px"><div class="row topbar"><div class="row" style="gap:10px"><button class="exitb" data-act="exitQuiz" aria-label="' + t().exitTest + '">' + t().exitBtn + '</button><div class="chip timer' + (isLate(qz) ? " late" : "") + '">' + svg(ICON.clock, 18) + '<span id="timer">' + clockText(qz) + "</span></div></div>" +
       '<button class="finish" data-act="finish">' + svg(ICON.check, 18, "#fff") + t().finish + "</button></div>" +
       '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="row topbar"><div class="meta" style="font-size:14px"><b style="color:var(--ink)">' + t().questionOf(qz.i + 1, n).replace(/(\d+)/, "$1") + '</b></div><div class="meta">' + t().marked(ans, n) + "</div></div>" +
@@ -725,24 +751,53 @@
       '<button class="btn green" data-act="finish">' + svg(ICON.check, 20, "#fff") + '<span style="margin-left:8px">' + t().finishTest + "</span></button></div></div>";
   }
 
+  function viewThemes(list) {
+    if (!list.length) return "";
+    return '<div class="note themes"><b>' + t().byTopic + "</b>" + list.map(function (x, i) {
+      return '<div class="theme ' + x.level + '"><div class="theme-top"><span>' + esc(x.name) + '</span><span class="meta">' + (x.level ? "<em>" + t()[x.level] + "</em> · " : "") + x.right + "/" + x.total +
+        '</span></div><div class="bar"><i style="width:' + x.pct + "%;animation-delay:" + (350 + Math.min(i, 8) * 130) + 'ms"></i></div></div>';
+    }).join("") + (list.some(function (x) { return x.key && !x.level; }) ? '<span class="meta">' + t().fewQ + "</span>" : "") + "</div>";
+  }
+  function weakTheme() {
+    var w = state.result.themes[0];
+    if (!w || !w.level || w.level === "strong") return null;
+    w.qs = poolOf(state.result.res.topicId).filter(function (q) { var th = themeOf(state.result.res.topicId, q); return th && th.key === w.key; });
+    return w;
+  }
+  // O'rtadagi son halqa bilan birga sanaladi
+  function countUp(el, to, total) {
+    var start = null;
+    var step = function (now) {
+      if (start === null) start = now;
+      var k = Math.min(1, (now - start) / 1000);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + "/" + total;
+      if (k < 1 && document.body.contains(el)) window.requestAnimationFrame(step);
+    };
+    window.requestAnimationFrame(step);
+  }
+
   function viewResult() {
     var r = state.result.res, pct = pctOf(r), wrong = state.result.wrong;
-    var isPrev = r.topicId.indexOf("preview:") === 0;
+    var isPrev = r.topicId.indexOf("preview:") === 0, weak = weakTheme(), arc = 2 * Math.PI * 76;
     var mistakes = wrong.length ? wrong.map(function (w) {
       var it = w.it;
       var mine = it.picked === null ? t().noAnswer : esc(L(it.q.o[it.order[it.picked]]));
       return '<div class="note bad"><b>' + t().mistakeN(w.n) + "</b><span style=\"color:var(--ink);font-weight:500;white-space:pre-line\">" + esc(L(it.q.q)) + "</span>" +
         '<span style="color:var(--bad)">× ' + mine + "</span><span style=\"color:var(--ok)\">✓ " + esc(L(it.q.o[it.q.a])) + "</span>" + (L(it.q.e) ? "<span>" + esc(L(it.q.e)) + "</span>" : "") + "</div>";
     }).join("") : '<div class="note ok"><b>' + t().noMistakes + "</b></div>";
-    return '<div class="screen"><div class="brand row" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + esc(state.result.title) + ": " + t().resultTitle + "</div>" +
-      '<div class="score" style="--p:' + pct + "%;--c:" + (pct >= 60 ? "var(--gold)" : "var(--bad)") + '"><strong>' + r.correct + "/" + r.total + "</strong><span>" + t().rightAnswers + "</span></div>" +
+    return '<div class="screen' + (state.fresh ? " run" : "") + '"><div class="brand row" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + esc(state.result.title) + ": " + t().resultTitle + "</div>" +
+      '<div class="score" role="img" aria-label="' + r.correct + "/" + r.total + " " + t().rightAnswers + '"><svg width="160" height="160" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="76" fill="none" stroke="var(--line)" stroke-width="8"/>' +
+      (r.correct ? '<circle class="ring" style="--arc:' + arc.toFixed(1) + '" cx="80" cy="80" r="76" fill="none" stroke="' + (pct >= 60 ? "var(--gold)" : "var(--bad)") + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + arc.toFixed(1) + '" stroke-dashoffset="' + (arc * (1 - pct / 100)).toFixed(1) + '" transform="rotate(-90 80 80)"/>' : "") +
+      '</svg><strong id="scoreN">' + r.correct + "/" + r.total + "</strong><span>" + t().rightAnswers + "</span></div>" +
       '<div class="list center" style="gap:8px"><h1 style="font-size:28px">' + t().verdict(pct) + '</h1><p class="sub">' + t().verdictSub(pct) + "</p></div>" +
       '<div class="stats"><div class="stat"><b>' + fmt(r.secs) + "</b><span>" + t().spent + "</span></div>" + (isPrev || state.result.sub ? "" : '<div class="stat"><b>+' + r.points + "</b><span>" + t().points + "</span></div>") + "</div>" +
-      (wrong.length && wrong.length < r.total ? '<button class="btn gold" data-act="retryWrong">' + t().onlyWrong(wrong.length) + "</button>" : "") +
+      viewThemes(state.result.themes) +
+      (weak ? '<button class="btn gold tall" data-act="drillWeak">' + esc(t().drillWeak(weak.name, weak.qs.length)) + "</button>" : "") +
+      (wrong.length && wrong.length < r.total ? '<button class="btn ' + (weak ? "ghost" : "gold") + '" data-act="retryWrong">' + t().onlyWrong(wrong.length) + "</button>" : "") +
       (state.result.sub ? "" : '<button class="btn ghost" data-act="share">' + svg(ICON.share, 18) + '<span style="margin-left:8px">' + t().share + "</span></button>") +
       (wrong.length ? '<div class="name">' + t().mistakesTitle + "</div>" : "") + '<div class="list">' + mistakes + "</div>" +
       '<div class="list spacer">' + (isPrev && topicById(r.topicId.slice(8)) && !state.grants[r.topicId.slice(8)] ? '<button class="btn gold" data-act="buyFromPreview" data-id="' + esc(r.topicId.slice(8)) + '">' + t().buyFull + "</button>" : "") +
-      '<button class="btn ' + (isPrev || wrong.length && wrong.length < r.total ? "ghost" : "gold") + '" data-act="retry">' + t().retry + '</button><button class="btn ghost" data-act="goTopics">' + t().toTopics + "</button></div></div>";
+      '<button class="btn ' + (isPrev || weak || wrong.length && wrong.length < r.total ? "ghost" : "gold") + '" data-act="retry">' + t().retry + '</button><button class="btn ghost" data-act="goTopics">' + t().toTopics + "</button></div></div>";
   }
 
   function viewRating() {
@@ -903,6 +958,11 @@
     var protectedView = !!(ptp && ptp.paid);
     document.body.classList.toggle("prot", protectedView);
     app.innerHTML = html + (protectedView ? watermark() : "");
+    if (state.fresh && state.view === "result") {  // harakat faqat natija birinchi chiqqanda
+      state.fresh = false;
+      var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!still && state.result.res.correct) countUp(document.getElementById("scoreN"), state.result.res.correct, state.result.res.total);
+    }
   }
 
   // Pullik savollar ustida foydalanuvchi belgisi (suv belgisi): rasm tarqalsa, kim tarqatgani bilinadi
@@ -945,6 +1005,7 @@
     else if (act === "resumeDrop") { dropSaved(); render(); }
     else if (act === "share") { shareResult(); }
     else if (act === "retryWrong") { beginQuiz(state.result.res.topicId, state.result.mode, state.result.wrong.map(function (w) { return w.it.q; })); }
+    else if (act === "drillWeak") { var w = weakTheme(); if (w) beginQuiz(state.result.res.topicId, "practice", w.qs, w.name); }
     else if (act === "retry") { beginQuiz(state.result.res.topicId, state.result.mode); }
     else if (act === "section") { state.section = el.getAttribute("data-id"); render(); window.scrollTo(0, 0); }
     else if (act === "sectionBack") { state.section = null; render(); window.scrollTo(0, 0); }
@@ -956,7 +1017,8 @@
     else if (act === "goTopics") { state.view = "tabs"; state.tab = "topics"; render(); window.scrollTo(0, 0); }
     else if (act === "pick") { 
       var cur = state.quiz.items[state.quiz.i];
-      cur.picked = +el.getAttribute("data-pos"); haptic("light"); saveQuiz(); renderKeepScroll();
+      cur.picked = +el.getAttribute("data-pos"); haptic("light"); saveQuiz();
+      state.justPicked = true; renderKeepScroll(); state.justPicked = false;
       var note = document.querySelector(".note[role=status]"); if (note) note.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
     else if (act === "prev") { if (state.quiz.i > 0) { state.quiz.i--; render(); window.scrollTo(0, 0); } }
