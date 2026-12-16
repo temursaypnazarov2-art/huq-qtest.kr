@@ -787,7 +787,7 @@
       '<div class="row topbar"><div class="list" style="gap:4px"><div class="name" style="font-size:20px">' + t().questions + '</div><div class="meta">' + t().sheetSub(ans, n) +
       '</div></div><button class="xbtn" data-act="closeSheet" aria-label="' + t().close + '">' + svg(ICON.x, 20) + "</button></div>" +
       '<div class="nums">' + cells + "</div>" +
-      '<button class="btn gold" data-act="finish">' + svg(ICON.check, 20) + '<span style="margin-left:8px">' + t().finishTest + "</span></button></div></div>";
+      '<button class="btn green" data-act="finish">' + svg(ICON.check, 20) + '<span style="margin-left:8px">' + t().finishTest + "</span></button></div></div>";
   }
 
   function viewThemes(list) {
