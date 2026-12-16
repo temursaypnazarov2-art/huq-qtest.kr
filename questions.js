@@ -277,19 +277,33 @@ function P(qu, qk, opts, a, eu, ek) {
   return { q: { uz: qu, kk: qk }, o: opts.map(function (x) { return { uz: x[0], kk: x[1] }; }), a: a, e: { uz: eu, kk: ek } };
 }
 window.PREVIEW = {
+  // Bular ilovada hammaga ochiq. Blokdagi savollarni bu yerga ko'chirmang, faqat shu uslubdagi yangi savol yozing.
   sinf8: [
-    P("O'zbekiston Respublikasi Konstitutsiyasi qachon qabul qilingan?", "Ózbekstan Respublikası Konstitutsiyası qashan qabıllanǵan?",
-      [["1992-yil 8-dekabr", "1992-jıl 8-dekabr"], ["1991-yil 1-sentabr", "1991-jıl 1-sentyabr"], ["1995-yil 8-dekabr", "1995-jıl 8-dekabr"], ["1990-yil 20-iyun", "1990-jıl 20-iyun"]], 0,
-      "Konstitutsiya 1992-yil 8-dekabrda qabul qilingan va shu kun Konstitutsiya kuni sifatida nishonlanadi.", "Konstitutsiya 1992-jıl 8-dekabrde qabıllanǵan hám sol kún Konstitutsiya kúni retinde belgilenedi."),
-    P("Davlat ramzlari qaysilar?", "Mámleketlik simvollar qaysılar?",
-      [["Bayroq, gerb va madhiya", "Bayraq, gerb hám gimn"], ["Bayroq, gerb va pul birligi", "Bayraq, gerb hám pul birligi"], ["Bayroq, madhiya va poytaxt", "Bayraq, gimn hám paytaxt"], ["Gerb, madhiya va davlat tili", "Gerb, gimn hám mámleketlik til"]], 0,
-      "Davlat ramzlari: davlat bayrog'i, davlat gerbi va davlat madhiyasi.", "Mámleketlik simvollar: mámleketlik bayraq, gerb hám gimn."),
-    P("Davlat hokimiyati qaysi uch tarmoqqa bo'linadi?", "Mámleketlik hákimiyat qaysı úsh tarawǵa bólinedi?",
-      [["Qonun chiqaruvchi, ijro etuvchi va sud", "Nızam shıǵarıwshı, atqarıwshı hám sud"], ["Qonun chiqaruvchi, harbiy va sud", "Nızam shıǵarıwshı, áskeriy hám sud"], ["Ijro etuvchi, moliyaviy va sud", "Atqarıwshı, finanslıq hám sud"], ["Siyosiy, iqtisodiy va ijtimoiy", "Siyasiy, ekonomikalıq hám sociallıq"]], 0,
-      "Hokimiyat bo'linishi tamoyiliga ko'ra davlat hokimiyati qonun chiqaruvchi, ijro etuvchi va sud tarmoqlariga bo'linadi.", "Hákimiyat bólinisi principine kóre mámleketlik hákimiyat nızam shıǵarıwshı, atqarıwshı hám sud tarawlarına bólinedi."),
-    P("Saylov huquqiga ega bo'lish uchun fuqaro necha yoshga to'lgan bo'lishi kerak?", "Saylaw huqıqına iye bolıw ushın puqara neshe jasqa tolǵan bolıwı kerek?",
-      [["18 yosh", "18 jas"], ["16 yosh", "16 jas"], ["21 yosh", "21 jas"], ["25 yosh", "25 jas"]], 0,
-      "Saylash huquqi 18 yoshga to'lgan fuqarolarga beriladi.", "Saylaw huqıqı 18 jasqa tolǵan puqaralarǵa beriledi.")
+    P("Bitta telefon to'rt xil usulda qo'lga kiritildi. Har bir holatni jinoyat turi bilan moslashtiring.\n1) sumkadan sezdirmay olindi;\n2) hammaning ko'zi oldida qo'ldan yulib qochildi;\n3) «bir daqiqa qo'ng'iroq qilay» deb aldab olindi;\n4) pichoq o'qtalib tortib olindi;\na) bosqinchilik;\nb) o'g'rilik;\nc) firibgarlik;\nd) talonchilik.",
+      "Bir telefon tórt túrli usılda qolǵa kirgizildi. Hár bir jaǵdaydı jınayat túri menen sáykeslendiriń.\n1) sumkadan bildirmey alındı;\n2) hámmeniń kóz aldında qoldan julıp qashıldı;\n3) «bir minut qońıraw eteyin» dep aldap alındı;\n4) pıshaq kózep tartıp alındı;\na) basqınshılıq;\nb) urlıq;\nc) alayaqlıq;\nd) talawshılıq.",
+      [["1-d, 2-b, 3-c, 4-a", "1-d, 2-b, 3-c, 4-a"], ["1-b, 2-a, 3-c, 4-d", "1-b, 2-a, 3-c, 4-d"], ["1-b, 2-d, 3-c, 4-a", "1-b, 2-d, 3-c, 4-a"], ["1-c, 2-d, 3-b, 4-a", "1-c, 2-d, 3-b, 4-a"]], 2,
+      "Hal qiluvchi belgi — usul: yashirin, ochiq, aldash yoki hayot uchun xavfli tahdid. «Pichoq» bo'lsa, talonchilik emas, bosqinchilik (122-123-bet).",
+      "Sheshiwshi belgi — usıl: jasırın, ashıq, aldaw yamasa ómir ushın qáwipli qorqıtıw. «Pıshaq» bolsa, talawshılıq emes, basqınshılıq (122-123-bet)."),
+    P("Bitta yong'in, to'rt xil ayb. Har safar qo'shnining ombori yondi, lekin Karimning ichki holati boshqacha edi. Moslashtiring.\n1) o'ch olish uchun omborni o'zi yoqdi;\n2) xashagini yoqdi, olov yetishini bildi: «menga baribir»;\n3) xashagini yoqdi, xavfni bildi: «tajribam bor, yetkazmayman»;\n4) gulxanni o'chirmay ketdi, xavf xayoliga ham kelmadi;\na) beparvolik;\nb) to'g'ri qasd;\nc) o'z-o'ziga ishonish;\nd) egri qasd.",
+      "Bir órt, tórt túrli ayıp. Hár saparı qońsınıń qoyması jandı, biraq Karimniń ishki halatı basqasha edi. Sáykeslendiriń.\n1) ósh alıw ushın qoymanı ózi jaqtı;\n2) pishenin jaqtı, ottıń jetetuǵının bildi: «maǵan báribir»;\n3) pishenin jaqtı, qáwipti bildi: «tájiriybem bar, jetkermeymen»;\n4) gúlxandı óshirmey ketti, qáwip oyına da kelmedi;\na) biyparwalıq;\nb) tuwra qast;\nc) ózine-ózi iseniw;\nd) egri qast.",
+      [["1-b, 2-d, 3-c, 4-a", "1-b, 2-d, 3-c, 4-a"], ["1-b, 2-c, 3-d, 4-a", "1-b, 2-c, 3-d, 4-a"], ["1-d, 2-b, 3-c, 4-a", "1-d, 2-b, 3-c, 4-a"], ["1-b, 2-d, 3-a, 4-c", "1-b, 2-d, 3-a, 4-c"]], 0,
+      "2- va 3-holatda Karim xavfni bilgan. Farqi: birida oqibatga befarq, ikkinchisida bo'lmasligiga asossiz umid qilgan (74-bet).",
+      "2- hám 3-jaǵdayda Karim qáwipti bilgen. Parqı: birinde aqıbetke biyparıq, ekinshisinde bolmawına tiykarsız úmit etken (74-bet)."),
+    P("17 yoshli Dilnoza tikuvchilik sexini ochdi va emansipatsiya qilindi. To'g'ri fikrlarni aniqlang.\n1) mijozga yetkazgan zararni o'zi qoplaydi;\n2) endi boshqa bolaga vasiy bo'la oladi;\n3) shartnomalarni ota-onasining roziligisiz tuzadi;\n4) spirtli ichimlik iste'mol qilishga haqli bo'ladi;\n5) jinoyat qilsa, unga voyaga yetganlar jazosi qo'llanilmaydi.",
+      "17 jaslı Dilnoza tigiwshilik cexin ashtı hám emansipaciya qılındı. Durıs pikirlerdi anıqlań.\n1) qarıydarǵa jetkergen zıyandı ózi qaplaydı;\n2) endi basqa balaǵa qáwender bola aladı;\n3) shártnamalardı ata-anasınıń razılıǵısız dúzedi;\n4) spirtli ishimlik ishiwge haqılı boladı;\n5) jınayat islese, oǵan er jetkenler jazası qollanılmaydı.",
+      [["1, 2, 3", "1, 2, 3"], ["1, 3, 5", "1, 3, 5"], ["2, 4, 5", "2, 4, 5"], ["1, 3, 4", "1, 3, 4"]], 1,
+      "Emansipatsiya fuqarolik huquqida to'la layoqat beradi, lekin yosh bilan bog'liq taqiqlarni va jinoyat huquqidagi himoyani bekor qilmaydi (94-bet).",
+      "Emansipaciya puqaralıq huqıqında tolıq qábilet beredi, biraq jasqa baylanıslı qadaǵanlardı hám jınayat huqıqındaǵı qorǵawdı biykar etpeydi (94-bet)."),
+    P("Normani o'qing: «Agar haydovchi transport vositasini boshqarayotgan bo'lsa, telefondan foydalanishi mumkin emas, aks holda unga jarima solinadi». Qismlarini moslashtiring.\n1) «haydovchi transport vositasini boshqarayotgan bo'lsa»;\n2) «telefondan foydalanishi mumkin emas»;\n3) «unga jarima solinadi»;\na) sanksiya;\nb) gipoteza;\nc) dispozitsiya.",
+      "Normanı oqıń: «Eger aydawshı transport quralın basqarıp atırǵan bolsa, telefonnan paydalanıwına bolmaydı, bolmasa oǵan járiyma salınadı». Bólimlerin sáykeslendiriń.\n1) «aydawshı transport quralın basqarıp atırǵan bolsa»;\n2) «telefonnan paydalanıwına bolmaydı»;\n3) «oǵan járiyma salınadı»;\na) sankciya;\nb) gipoteza;\nc) dispoziciya.",
+      [["1-c, 2-b, 3-a", "1-c, 2-b, 3-a"], ["1-a, 2-c, 3-b", "1-a, 2-c, 3-b"], ["1-b, 2-a, 3-c", "1-b, 2-a, 3-c"], ["1-b, 2-c, 3-a", "1-b, 2-c, 3-a"]], 3,
+      "Formula: agar … (gipoteza), shunday qil (dispozitsiya), aks holda … (sanksiya) (47-48-bet).",
+      "Formula: eger … (gipoteza), usılay isle (dispoziciya), bolmasa … (sankciya) (47-48-bet)."),
+    P("Shartli davlatda prezidentni xalq saylaydi va u ijro hokimiyatini boshqaradi. Har bir hududiy subyektning o'z konstitutsiyasi bor. Saylovda bir nechta partiya erkin raqobatlashadi. Davlat shaklini uchala mezon bo'yicha aniqlang.",
+      "Shártli mámlekette prezidentti xalıq saylaydı hám ol atqarıwshı hákimiyattı basqaradı. Hár bir aymaqlıq subyekttiń óz konstituciyası bar. Saylawda bir neshe partiya erkin básekilesedi. Mámleket formasın úsh ólshem boyınsha anıqlań.",
+      [["Parlamentar respublika, federativ davlat, demokratik tartibot", "Parlamentlik respublika, federativlik mámleket, demokratiyalıq tártip"], ["Prezidentlik respublikasi, unitar davlat, demokratik tartibot", "Prezidentlik respublika, unitar mámleket, demokratiyalıq tártip"], ["Prezidentlik respublikasi, federativ davlat, demokratik tartibot", "Prezidentlik respublika, federativlik mámleket, demokratiyalıq tártip"], ["Prezidentlik respublikasi, konfederatsiya, totalitar tartibot", "Prezidentlik respublika, konfederaciya, totalitar tártip"]], 2,
+      "Uch savol bering: kim boshqaradi, hudud qanday tuzilgan, hokimiyat qanday usulda ishlaydi (25-29-bet).",
+      "Úsh soraw beriń: kim basqaradı, aymaq qanday dúzilgen, hákimiyat qanday usılda isleydi (25-29-bet).")
   ],
   sinf9: [
     P("Oliy Majlis qaysi palatalardan iborat?", "Oliy Majlis qaysı palatalardan ibarat?",

@@ -44,7 +44,7 @@
       ratingAll: "Umumiy", ratingTopics: "Mavzular", lbHint: "Eng ko'p ball to'plagan foydalanuvchilar.", lbEmpty: "Reyting hozircha bo'sh.", lbErr: "Reytingni yuklab bo'lmadi.",
       you: "siz", testsN: function (n) { return n + " ta test"; },
       syncOn: "Natijalar qurilmalar o'rtasida sinxronlanadi.", syncOff: "Sinxronlash va reyting uchun botga /start yuboring va chatdagi menyu tugmasi orqali oching.",
-      previewBtn: "Bepul sinov savollari", previewName: "sinov", buyFull: "To'liq blokni ochish", pickTest: "Testni tanlang", bestLbl: "eng yaxshi", exitTest: "Testdan chiqish", exitBtn: "Chiqish", rights: "Barcha huquqlar himoyalangan. Test va savollarni ruxsatsiz nusxalash, tarqatish va sotish taqiqlanadi.", exitAsk: "Testdan chiqasizmi? Keyin qolgan joyingizdan davom ettirasiz.",
+      previewBtn: "Bepul sinab ko'rish", previewName: "sinov", previewMore: function (n) { return "Blokda shu darajadagi yana " + n + " ta savol bor."; }, buyFull: "To'liq blokni ochish", pickTest: "Testni tanlang", bestLbl: "eng yaxshi", exitTest: "Testdan chiqish", exitBtn: "Chiqish", rights: "Barcha huquqlar himoyalangan. Test va savollarni ruxsatsiz nusxalash, tarqatish va sotish taqiqlanadi.", exitAsk: "Testdan chiqasizmi? Keyin qolgan joyingizdan davom ettirasiz.",
       resume: "Davom ettirish", resumeDrop: "Boshlangan testni o'chirish", resumeGone: "Bu testning savollari yangilangan. Testni boshidan boshlang.",
       pickMode: "Rejimni tanlang", practice: "Mashq", practiceDesc: "Javob darhol tekshiriladi, vaqt cheklanmagan.", exam: "Imtihon", examDesc: function (n) { return n + " daqiqa vaqt, natija oxirida chiqadi."; },
       right: "To'g'ri!", wrongIs: "Noto'g'ri. To'g'ri javob: ", testsQ: function (a, b) { return a + " ta test · " + b + " ta savol"; }, doneOf: function (a, b) { return a + "/" + b + " test ishlangan"; },
@@ -113,7 +113,7 @@
       ratingAll: "Ulıwma", ratingTopics: "Temalar", lbHint: "Eń kóp bal toplaǵan paydalanıwshılar.", lbEmpty: "Reyting házirshe bos.", lbErr: "Reytingti júklep bolmadı.",
       you: "siz", testsN: function (n) { return n + " test"; },
       syncOn: "Nátiyjeler qurılmalar arasında sinxronlanadı.", syncOff: "Sinxronlaw hám reyting ushın botqa /start jiberip, chattaǵı menyu túymesi arqalı ashıń.",
-      previewBtn: "Biypul sınaq sorawları", previewName: "sınaq", buyFull: "Tolıq blokti ashıw", pickTest: "Testti saylań", bestLbl: "eń jaqsı", exitTest: "Testten shıǵıw", exitBtn: "Shıǵıw", rights: "Barlıq huqıqlar qorǵalǵan. Test hám sorawlardı ruxsatsız kóshiriw, tarqatıw hám satıw qadaǵan etiledi.", exitAsk: "Testten shıǵasızba? Keyin qalǵan jerińizden dawam ettiresiz.",
+      previewBtn: "Biypul sınap kóriw", previewName: "sınaq", previewMore: function (n) { return "Blokta usı dárejedegi jáne " + n + " soraw bar."; }, buyFull: "Tolıq blokti ashıw", pickTest: "Testti saylań", bestLbl: "eń jaqsı", exitTest: "Testten shıǵıw", exitBtn: "Shıǵıw", rights: "Barlıq huqıqlar qorǵalǵan. Test hám sorawlardı ruxsatsız kóshiriw, tarqatıw hám satıw qadaǵan etiledi.", exitAsk: "Testten shıǵasızba? Keyin qalǵan jerińizden dawam ettiresiz.",
       resume: "Dawam ettiriw", resumeDrop: "Baslanǵan testti óshiriw", resumeGone: "Bul testtiń sorawları jańalanǵan. Testti basınan baslań.",
       pickMode: "Rejimdi saylań", practice: "Shınıǵıw", practiceDesc: "Juwap birden tekseriledi, waqıt sheklenbegen.", exam: "Imtixan", examDesc: function (n) { return n + " minut waqıt, nátiyje aqırında shıǵadı."; },
       right: "Durıs!", wrongIs: "Qáte. Durıs juwap: ", testsQ: function (a, b) { return a + " test · " + b + " soraw"; }, doneOf: function (a, b) { return a + "/" + b + " test islengen"; },
@@ -421,7 +421,8 @@
   // mode: "practice" (javob darhol tekshiriladi) yoki "exam". only: faqat shu savollar (xatolar ustida ishlash)
   // name: only bitta mavzu savollari bo'lsa, o'sha mavzu nomi
   function buildQuiz(topicId, mode, only, name) {
-    var pool = shuffle(only || poolOf(topicId));
+    var pool = only || poolOf(topicId);
+    if (topicId.indexOf("preview:") !== 0) pool = shuffle(pool);  // namunada tartib saqlanadi: eng qizig'i birinchi
     if (!only && topicId.indexOf("mixed") === 0) pool = pool.slice(0, 10);
     var items = pool.map(function (q) { return { q: q, order: shuffle(q.o.map(function (_, i) { return i; })), picked: null }; });
     return { topicId: topicId, mode: mode, sub: only ? name || true : false, items: items, i: 0, startedAt: Date.now(), limit: items.length * 60000 };
@@ -887,7 +888,7 @@
       (wrong.length && wrong.length < r.total ? '<button class="btn ' + (weak ? "ghost" : "gold") + '" data-act="retryWrong">' + t().onlyWrong(wrong.length) + "</button>" : "") +
       (state.result.sub ? "" : '<button class="btn ghost" data-act="share">' + svg(ICON.share, 18) + '<span style="margin-left:8px">' + t().share + "</span></button>") +
       (wrong.length ? '<div class="name">' + t().mistakesTitle + "</div>" : "") + '<div class="list">' + mistakes + "</div>" +
-      '<div class="list spacer">' + (isPrev && topicById(r.topicId.slice(8)) && !state.grants[r.topicId.slice(8)] ? '<button class="btn gold" data-act="buyFromPreview" data-id="' + esc(r.topicId.slice(8)) + '">' + t().buyFull + "</button>" : "") +
+      '<div class="list spacer">' + (isPrev && topicById(r.topicId.slice(8)) && !state.grants[r.topicId.slice(8)] ? (topicById(r.topicId.slice(8)).info ? '<p class="sub center">' + t().previewMore(topicById(r.topicId.slice(8)).info.questions) + "</p>" : "") + '<button class="btn gold" data-act="buyFromPreview" data-id="' + esc(r.topicId.slice(8)) + '">' + t().buyFull + "</button>" : "") +
       '<button class="btn ' + (isPrev || weak || wrong.length && wrong.length < r.total ? "ghost" : "gold") + '" data-act="retry">' + t().retry + '</button><button class="btn ghost" data-act="goTopics">' + t().toTopics + "</button></div></div>";
   }
 
@@ -1014,7 +1015,7 @@
       '<div class="note"><b>' + t().inside + "</b>" + [tp.info ? t().testsQ(tp.info.tests, tp.info.questions) : "", t().insideModes, t().insideMistakes].filter(Boolean).map(function (x) {
         return '<span class="tick">' + svg(ICON.check, 16, "#5FD39A") + x + "</span>";
       }).join("") + "</div>" +
-      (window.PREVIEW && window.PREVIEW[tp.id] && window.PREVIEW[tp.id].length ? '<button class="btn ghost" data-act="preview" data-id="' + tp.id + '">' + t().previewBtn + " (" + window.PREVIEW[tp.id].length + ")</button>" : "") +
+      (window.PREVIEW && window.PREVIEW[tp.id] && window.PREVIEW[tp.id].length ? '<button class="btn ghost" data-act="preview" data-id="' + tp.id + '">' + t().previewBtn + ": " + t().questionsN(window.PREVIEW[tp.id].length) + "</button>" : "") +
       '<div class="label">' + t().payHow + "</div>" +
       '<div class="card" style="justify-content:space-between"><div class="grow"><div class="meta">' + t().cardLabel + '</div><div class="name" style="font-size:20px;letter-spacing:1px">' +
       esc(card.number || "") + '</div><div class="meta">' + esc(card.owner || "") + '</div></div><button class="xbtn" data-act="copy" data-text="' + esc(card.number || "") +
