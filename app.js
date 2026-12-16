@@ -55,7 +55,7 @@
       firstTitle: "Birinchi testni ishlang", firstSub: "Bir necha daqiqada darajangizni bilib oling.", firstGo: "Boshlash", about: function (n) { return "taxminan " + n + " daqiqa"; }, firstNote: "Natijalaringiz shu yerda chiqadi.", otherTest: "Boshqa test tanlash",
       size: "Savol matni o'lchami", sizeSample: "Savollar va javoblar shunday o'lchamda chiqadi.",
       guardTitle: "Bu savollar faqat sizga ochilgan", guardList: ["Har savol ustida sizning ID raqamingiz yozilgan.", "Skrinshot tarqalsa, kimdan chiqqani ko'rinadi.", "Savollar tarqatilsa, blok yopiladi."], guardOk: "Tushundim, boshlash",
-      payRule: "Blok faqat sizga ochiladi. Savollarni tarqatsangiz, blok yopiladi.", closedMsg: "Bu blok sizda endi ochiq emas. Savolingiz bo'lsa, Yordam bo'limidan adminga yozing.",
+      payRule: "Blok faqat sizga ochiladi. Savollarni tarqatsangiz, blok yopiladi.", payTerm: "Attestatsiya mavsumi tugaguncha ochiq turadi.", closedMsg: "Bu blok yopilgan. Davom etish uchun qayta sotib oling. Savolingiz bo'lsa, Yordam bo'limidan adminga yozing.",
       byTopic: "Mavzular bo'yicha", weak: "Zaif", middle: "O'rtacha", strong: "Kuchli", otherTopic: "Boshqa savollar", fewQ: "Savoli 3 tadan kam mavzuga baho berilmaydi.", drillWeak: function (x, n) { return "Zaif mavzuni ishlash: " + x + " (" + n + ")"; },
       examSet: "Attestatsiya sanasini belgilang", examSetHint: "Necha kun qolganini ko'rib turasiz", examTitle: "Attestatsiya sanasi", examHint: "Sana faqat sizga ko'rinadi. Istalgan payt o'zgartirasiz.",
       daysWord: "kun", examLeft: "Attestatsiyaga qoldi", examToday: "Bugun attestatsiya. Omad!", examPast: "Attestatsiya sanasi o'tdi", examPastHint: "Yangi sanani belgilang", save: "Saqlash", removeDate: "Sanani o'chirish", badDate: "Bugundan boshlab 3 yil ichidagi sanani tanlang.", change: "O'zgartirish",
@@ -121,7 +121,7 @@
       firstTitle: "Birinshi testti isleń", firstSub: "Birneshe minutta dárejeńizdi bilip alıń.", firstGo: "Baslaw", about: function (n) { return "shama menen " + n + " minut"; }, firstNote: "Nátiyjelerińiz usı jerde shıǵadı.", otherTest: "Basqa test saylaw",
       size: "Soraw teksti ólshemi", sizeSample: "Sorawlar hám juwaplar usınday ólshemde shıǵadı.",
       guardTitle: "Bul sorawlar tek sizge ashılǵan", guardList: ["Hár soraw ústinde sizdiń ID nomerińiz jazılǵan.", "Skrinshot tarqalsa, kimnen shıqqanı kórinedi.", "Sorawlar tarqatılsa, blok jabıladı."], guardOk: "Túsindim, baslaw",
-      payRule: "Blok tek sizge ashıladı. Sorawlardı tarqatsańız, blok jabıladı.", closedMsg: "Bul blok sizde endi ashıq emes. Sorawıńız bolsa, Járdem bóliminen adminge jazıń.",
+      payRule: "Blok tek sizge ashıladı. Sorawlardı tarqatsańız, blok jabıladı.", payTerm: "Attestatsiya máwsimi tamamlanǵansha ashıq turadı.", closedMsg: "Bul blok jabılǵan. Dawam etiw ushın qayta satıp alıń. Sorawıńız bolsa, Járdem bóliminen adminge jazıń.",
       byTopic: "Temalar boyınsha", weak: "Hálsiz", middle: "Ortasha", strong: "Kúshli", otherTopic: "Basqa sorawlar", fewQ: "Sorawı 3 ten az temaǵa baha berilmeydi.", drillWeak: function (x, n) { return "Hálsiz temanı islew: " + x + " (" + n + ")"; },
       examSet: "Attestatsiya sánesin belgileń", examSetHint: "Neshe kún qalǵanın kórip turasız", examTitle: "Attestatsiya sánesi", examHint: "Sáne tek sizge kórinedi. Qálegen waqıtta ózgertesiz.",
       daysWord: "kún", examLeft: "Attestatsiyaǵa qaldı", examToday: "Búgin attestatsiya. Áwmet!", examPast: "Attestatsiya sánesi ótti", examPastHint: "Jańa sáneni belgileń", save: "Saqlaw", removeDate: "Sáneni óshiriw", badDate: "Búginnen baslap 3 jıl ishindegi sáneni saylań.", change: "Ózgertiw",
@@ -958,7 +958,7 @@
       '</button><div class="meta" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + t().payTitle + "</div></div>" +
       '<div class="list center" style="gap:12px">' + (tp.num ? '<div class="ico num-ico big">' + tp.num + "</div>" : '<div class="sico gold" style="width:64px;height:64px;border-radius:32px">' + svg(ICON.lock, 30, "#0F1E3D") + "</div>") +
       '<h1 style="font-size:26px">' + esc(L(tp.title)) + "</h1>" +
-      (price ? '<div class="chip gold" style="font-size:16px">' + t().payPrice + ": " + esc(price) + "</div>" : "") + "</div>" +
+      (price ? '<div class="chip gold" style="font-size:16px">' + t().payPrice + ": " + esc(price) + "</div>" : "") + '<p class="sub" style="font-size:15px">' + t().payTerm + "</p></div>" +
       '<div class="note"><b>' + t().inside + "</b>" + [tp.info ? t().testsQ(tp.info.tests, tp.info.questions) : "", t().insideModes, t().insideMistakes].filter(Boolean).map(function (x) {
         return '<span class="tick">' + svg(ICON.check, 16, "#5FD39A") + x + "</span>";
       }).join("") + "</div>" +
