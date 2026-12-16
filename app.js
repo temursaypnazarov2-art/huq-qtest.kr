@@ -49,6 +49,9 @@
       pickMode: "Rejimni tanlang", practice: "Mashq", practiceDesc: "Javob darhol tekshiriladi, vaqt cheklanmagan.", exam: "Imtihon", examDesc: function (n) { return n + " daqiqa vaqt, natija oxirida chiqadi."; },
       right: "To'g'ri!", wrongIs: "Noto'g'ri. To'g'ri javob: ", testsQ: function (a, b) { return a + " ta test · " + b + " ta savol"; }, doneOf: function (a, b) { return a + "/" + b + " test ishlangan"; },
       inside: "Blok ichida", insideModes: "Mashq va imtihon rejimi", insideMistakes: "Har testdan keyin xatolar tahlili", payHow: "Qanday ochiladi",
+      inviteCard: "3 do'st chaqiring, 1 test sovg'a", inviteCount: function (n) { return n + " / " + GIFT_FRIENDS + " do'st qo'shildi"; }, inviteTitle: "Do'stlarni taklif qilish", inviteSub: "3 ta do'stingiz botga kirib, bittadan test ishlasa, sizga Sovg'a testi bepul ochiladi: 20 ta savol.",
+      inviteJoined: "Qo'shilganlar", inviteNone: "Hali hech kim qo'shilmadi.", inviteSend: "Do'stga yuborish", inviteRule: "Faqat botga birinchi marta kirgan do'st hisoblanadi. Testni tugatgach, bir necha daqiqada shu yerda ko'rinadi.", inviteReady: "Sovg'angiz tayyor", inviteReadySub: "Sovg'a testi ochildi: 20 ta savol.", inviteGo: "Testni boshlash",
+      inviteText: "Huquq fanidan attestatsiyaga tayyorlanish uchun bepul testlar bor ekan. Sen ham sinab ko'r!", inviteCardReady: "Sovg'a testi ochildi",
       onlyWrong: function (n) { return "Faqat xatolarni ishlash (" + n + ")"; }, wrongName: "xatolar ustida", share: "Do'stga ulashish",
       shareText: function (name, a, b) { return "«" + name + "» testida " + b + " tadan " + a + " ta to'g'ri javob berdim. Siz ham sinab ko'ring!"; },
       myPlace: "Sizning natijangiz", toTop: function (n) { return "Kuchli 20 talikka " + n + " ball qoldi"; }, notInLb: "Test ishlang, bir necha daqiqada reytingda paydo bo'lasiz.",
@@ -115,6 +118,9 @@
       pickMode: "Rejimdi saylań", practice: "Shınıǵıw", practiceDesc: "Juwap birden tekseriledi, waqıt sheklenbegen.", exam: "Imtixan", examDesc: function (n) { return n + " minut waqıt, nátiyje aqırında shıǵadı."; },
       right: "Durıs!", wrongIs: "Qáte. Durıs juwap: ", testsQ: function (a, b) { return a + " test · " + b + " soraw"; }, doneOf: function (a, b) { return a + "/" + b + " test islengen"; },
       inside: "Blok ishinde", insideModes: "Shınıǵıw hám imtixan rejimi", insideMistakes: "Hár testten keyin qátelikler talqılawı", payHow: "Qalay ashıladı",
+      inviteCard: "3 dos shaqırıń, 1 test sawǵa", inviteCount: function (n) { return n + " / " + GIFT_FRIENDS + " dos qosıldı"; }, inviteTitle: "Doslardı shaqırıw", inviteSub: "3 dosıńız botqa kirip, bir testten islese, sizge Sawǵa testi biypul ashıladı: 20 soraw.",
+      inviteJoined: "Qosılǵanlar", inviteNone: "Ele hesh kim qosılmadı.", inviteSend: "Dosqa jiberiw", inviteRule: "Tek botqa birinshi márte kirgen dos esaplanadı. Testti tamamlaǵannan keyin, birneshe minutta usı jerde kórinedi.", inviteReady: "Sawǵańız tayar", inviteReadySub: "Sawǵa testi ashıldı: 20 soraw.", inviteGo: "Testti baslaw",
+      inviteText: "Huqıq páninen attestatsiyaǵa tayarlanıw ushın biypul testler bar eken. Sen de sınap kór!", inviteCardReady: "Sawǵa testi ashıldı",
       onlyWrong: function (n) { return "Tek qátelerdi islew (" + n + ")"; }, wrongName: "qáteler ústinde", share: "Dosqa jiberiw",
       shareText: function (name, a, b) { return "«" + name + "» testinde " + b + " sorawdan " + a + " ine durıs juwap berdim. Siz de sınap kóriń!"; },
       myPlace: "Sizdiń nátiyjeńiz", toTop: function (n) { return "Eń kúshli 20 lıqqa " + n + " bal qaldı"; }, notInLb: "Test isleń, birneshe minutta reytingde payda bolasız.",
@@ -175,6 +181,7 @@
     help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7"/><path d="M12 17h.01"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8"/><path d="M8 12h5"/>',
     play: '<path d="M8 5l11 7-11 7z"/>',
+    gift: '<rect x="4" y="9" width="16" height="4" rx="1"/><path d="M6 13v7h12v-7"/><path d="M12 9v11"/><path d="M12 9C9 9 7 8 7 6.2 7 5 8 4 9.2 4 11 4 12 6 12 9c0-3 1-5 2.8-5C16 4 17 5 17 6.2 17 8 15 9 12 9z"/>',
     share: '<path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/>',
     target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.8"/>',
     flame: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
@@ -183,6 +190,7 @@
 
   // ---------- Holat ----------
   var STORE_KEY = "huquq_test_v1";
+  var GIFT = "sovga", GIFT_FRIENDS = 3;  // bot.py dagi GIFT_FRIENDS bilan bir xil bo'lsin
   var LANG_KEY = "huquq_test_lang";
 
   function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
@@ -218,6 +226,7 @@
     if (id.indexOf("mixed") === 0) { return t().mixedName; }
     if (id.indexOf("preview:") === 0) { var pt = topicById(id.slice(8)); return (pt ? L(pt.title) : id) + " (" + t().previewName + ")"; }
     if (id.indexOf("#") > 0) {
+      if (baseId(id) === GIFT) return L(topicById(GIFT).title);
       var parts = id.split("#"), bt = topicById(parts[0]), tl = (state.tests[parts[0]] || []).filter(function (x) { return x.id === parts[1]; })[0];
       return (bt ? L(bt.title) : parts[0]) + " · " + (tl && tl.title ? L(tl.title) : parts[1].replace(/^t(\d+)$/, "Test-$1"));
     }
@@ -270,7 +279,7 @@
       if (err || !data || !data.blocks) return;
       var changed = false;
       window.TOPICS.forEach(function (tp) {
-        if (!tp.paid) return;
+        if (!tp.paid || tp.gift) return;
         var b = data.blocks[tp.id], soon = !(b && b.questions > 0);
         tp.soon = soon; tp.info = soon ? null : b; changed = true;
       });
@@ -297,7 +306,8 @@
           if (err || !data || !data.topicId) return;
           state.grants[data.topicId] = key; saveGrants();
           var sec = (window.SECTIONS || []).filter(function (s) { return s.topics.indexOf(data.topicId) >= 0; })[0];
-          state.tab = "topics"; state.view = "tabs"; state.section = sec ? sec.id : null;
+          if (data.topicId === GIFT) { state.view = "invite"; state.inviteFrom = "home"; }
+          else { state.tab = "topics"; state.view = "tabs"; state.section = sec ? sec.id : null; }
           render(); notify(t().unlockedMsg);
         });
       }
@@ -314,11 +324,11 @@
   }
   state.tests = {}; state.testsFor = null; state.ukey = initUkey(); state.ratingTab = "all"; state.lb = null; state.myLb = null;
 
-  function hashKey(key, cb) {
+  function hashKey(key, cb, len) {
     try {
       window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)).then(function (buf) {
         var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
-        cb(hex.slice(0, 16));
+        cb(hex.slice(0, len || 16));
       }, function () { cb(null); });
     } catch (e) { cb(null); }
   }
@@ -353,6 +363,29 @@
       if (changed) pushHistory();
       if (state.view === "tabs") render();
     }).catch(function () { state.sync = "err"; });
+  }
+  // Do'stlarni taklif qilish: nechta do'st qo'shilganini bot shaxsiy hujjatga yozib turadi
+  state.inv = { n: 0, names: [] };
+  function loadInvite() {
+    if (!state.ukey || !db()) return;
+    hashKey("taklif:" + state.ukey, function (id) {
+      if (!id) return;
+      fetchGrant(id, function (err, x) {
+        if (err || !x) return;
+        state.inv = { n: x.n || 0, names: x.names || [] };
+        if (x.grant && state.grants[GIFT] !== x.grant) { state.grants[GIFT] = x.grant; saveGrants(); }
+        if (state.view === "invite" || state.view === "tabs" && state.tab === "home") renderKeepScroll();
+      });
+    }, 32);
+  }
+  function botLink() {
+    var id = state.ukey ? tgId() : "";
+    return "https://t.me/" + (window.CONFIG && window.CONFIG.botUsername) + (id ? "?start=ref_" + (+id).toString(36) : "");
+  }
+  function shareLink(text) {
+    var url = "https://t.me/share/url?url=" + encodeURIComponent(botLink()) + "&text=" + encodeURIComponent(text);
+    try { if (tg && tg.openTelegramLink) { tg.openTelegramLink(url); return; } } catch (e) {}
+    window.open(url, "_blank");
   }
   function loadLeaderboard() {
     var d = db(); if (!d) { state.lb = { err: true }; return; }
@@ -481,6 +514,7 @@
     var base = baseId(topicId), tp = topicById(base);
     if (!tp || !tp.paid) { cb(); return; }
     if (!state.grants[base]) {
+      if (tp.gift) { openInvite(); return; }
       if (tp.soon) { notify(t().comingSoon); return; }
       state.pay = base; state.view = "pay"; render(); return;
     }
@@ -491,11 +525,13 @@
     state.view = "loading"; render();
     ensureTests(base, function (err, tests) {
       if (err) {
-        if (err === "missing") { delete state.grants[base]; saveGrants(); state.pay = base; state.view = "pay"; notify(t().closedMsg); }
+        if (err === "missing" && tp.gift) { delete state.grants[base]; saveGrants(); state.view = "invite"; notify(t().loadErr); }
+        else if (err === "missing") { delete state.grants[base]; saveGrants(); state.pay = base; state.view = "pay"; notify(t().closedMsg); }
         else { state.view = "tabs"; notify(t().loadErr); }
         render(); return;
       }
       var tid = topicId.indexOf("#") > 0 ? topicId.split("#")[1] : null;
+      if (tp.gift && !tid) { startQuiz(base + "#" + tests[0].id); return; }
       var test = tid ? tests.filter(function (x) { return x.id === tid; })[0] : null;
       if (!test) { state.testsFor = base; state.view = "tests"; render(); return; }
       window.QUESTIONS[topicId] = test.questions;
@@ -554,15 +590,13 @@
     saveQuiz(); stopTimer();
     var base = baseId(qz.topicId), tp = topicById(base);
     state.quiz = null; state.sheet = false;
-    if (qz.topicId.indexOf("#") > 0 && tp && tp.paid && state.tests[base]) { state.testsFor = base; state.view = "tests"; }
+    if (qz.topicId.indexOf("#") > 0 && tp && tp.paid && !tp.gift && state.tests[base]) { state.testsFor = base; state.view = "tests"; }
     else { state.view = "tabs"; }
     render(); window.scrollTo(0, 0);
   }
   function shareResult() {
-    var r = state.result.res, bot = window.CONFIG && window.CONFIG.botUsername;
-    var url = "https://t.me/share/url?url=" + encodeURIComponent("https://t.me/" + bot) + "&text=" + encodeURIComponent(t().shareText(state.result.title, r.correct, r.total));
-    try { if (tg && tg.openTelegramLink) { tg.openTelegramLink(url); return; } } catch (e) {}
-    window.open(url, "_blank");
+    var r = state.result.res;
+    shareLink(t().shareText(state.result.title, r.correct, r.total));
   }
 
   function requestFinish() {
@@ -662,6 +696,24 @@
       '<div class="grow"><div class="name">' + name + '</div><div class="meta">' + (n < 0 ? t().examPastHint : fmtDate(+parseDay(state.exam))) + "</div></div>" + svg(ICON.calendar, 20, "#AAB3CC") + "</button>";
   }
 
+  function openInvite() { if (state.view !== "invite") state.inviteFrom = state.tab; state.view = "invite"; render(); window.scrollTo(0, 0); loadInvite(); }
+  // Bosh sahifadagi karta. Sovg'a testi ishlangach yo'qoladi, Profilda esa doim turadi.
+  function inviteCard() {
+    var open = !!state.grants[GIFT];
+    return '<button class="card" data-act="invite"><div class="ico">' + svg(ICON.gift, 22, "#C9A24B") + '</div><div class="grow"><div class="name">' + (open ? t().inviteCardReady : t().inviteCard) +
+      '</div><div class="meta">' + t().inviteCount(Math.min(GIFT_FRIENDS, state.inv.n)) + "</div></div>" + svg(ICON.right, 20, "#AAB3CC") + "</button>";
+  }
+  function giftDone() { return state.history.some(function (r) { return baseId(r.topicId) === GIFT; }); }
+  function viewInvite() {
+    var n = Math.min(GIFT_FRIENDS, state.inv.n), open = !!state.grants[GIFT], steps = "";
+    for (var i = 0; i < GIFT_FRIENDS; i++) steps += '<i class="' + (i < n || open ? "on" : "") + '"></i>';
+    return '<div class="screen">' + backRow("inviteBack", t().back) + '<div class="list" style="gap:8px"><h1 style="font-size:28px">' + t().inviteTitle + '</h1><p class="sub">' + t().inviteSub + "</p></div>" +
+      (open ? '<div class="lead"><div class="sec-t">' + t().inviteReady + '</div><div class="meta" style="font-size:14px">' + t().inviteReadySub + '</div><button class="btn gold" data-act="start" data-id="' + GIFT + '">' + t().inviteGo + "</button></div>" : "") +
+      '<div class="lead"><div class="row topbar"><div class="name">' + t().inviteJoined + '</div><div class="name" style="color:var(--gold)">' + n + " / " + GIFT_FRIENDS + '</div></div><div class="steps">' + steps + "</div>" +
+      (state.inv.names.length ? state.inv.names.map(function (x) { return '<div class="row" style="gap:10px">' + svg(ICON.check, 18, "#5FD39A") + "<span>" + esc(x) + "</span></div>"; }).join("") : '<div class="meta">' + t().inviteNone + "</div>") + "</div>" +
+      '<button class="btn ' + (open ? "ghost" : "gold") + '" data-act="inviteSend">' + t().inviteSend + '</button><p class="sub" style="font-size:13px">' + (state.ukey ? t().inviteRule : t().syncOff) + "</p></div>";
+  }
+
   function viewExam() {
     var has = parseDay(state.exam);
     return '<div class="screen">' + backRow("examBack", t().back) + '<div class="list" style="gap:8px"><h1 style="font-size:28px">' + t().examTitle + '</h1><p class="sub">' + t().examHint + "</p></div>" +
@@ -703,7 +755,7 @@
       return head + '<div class="lead"><div class="sec-t">' + t().firstTitle + '</div><div class="meta" style="font-size:14px">' + esc(L(first.title)) + " · " + t().questionsN(q) + " · " + t().about(Math.ceil(q / 2)) +
         '</div><button class="btn gold" data-act="first">' + t().firstGo + "</button></div>" + viewCountdown() + other + '<p class="sub center" style="font-size:14px;padding:8px 0">' + t().firstNote + "</p></div>";
     }
-    var html = head + viewCountdown() + (resume ? resume + other : '<button class="btn gold" data-act="tab" data-tab="topics">' + t().startTest + "</button>");
+    var html = head + viewCountdown() + (resume ? resume + other : '<button class="btn gold" data-act="tab" data-tab="topics">' + t().startTest + "</button>") + (giftDone() ? "" : inviteCard());
     if (!n) return html + '<p class="sub center" style="font-size:14px;padding:8px 0">' + t().firstNote + "</p></div>";
     var best = Math.max.apply(null, h.map(pctOf)), avg = Math.round(h.reduce(function (s, r) { return s + r.correct / r.total; }, 0) / n * 100);
     var recent = h.slice(-5).reverse();
@@ -899,7 +951,7 @@
       '<div class="list" style="gap:10px"><div class="label">' + t().size + '</div><div class="seg">' + ["A", "A+", "A++"].map(function (x, i) {
         return '<button data-act="size" data-i="' + i + '" aria-pressed="' + (state.size === i) + '" class="' + (state.size === i ? "on" : "") + '" style="font-size:' + (15 + i * 3) + 'px">' + x + "</button>";
       }).join("") + '</div><p class="sample">' + t().sizeSample + "</p></div>" +
-      '<button class="card" data-act="help"><div class="ico">' + svg(ICON.help, 22, "#C9A24B") + '</div><div class="grow"><div class="name">' + t().help + '</div><div class="meta">' + t().helpDesc + "</div></div>" + svg(ICON.right, 20, "#AAB3CC") + "</button>" +
+      inviteCard() + '<button class="card" data-act="help"><div class="ico">' + svg(ICON.help, 22, "#C9A24B") + '</div><div class="grow"><div class="name">' + t().help + '</div><div class="meta">' + t().helpDesc + "</div></div>" + svg(ICON.right, 20, "#AAB3CC") + "</button>" +
       '<p class="sub" style="font-size:13px">' + (state.ukey ? t().syncOn : t().syncOff) + "</p>" + copyright() + "</div>";
   }
 
@@ -988,6 +1040,7 @@
     else if (state.view === "pay" && state.pay) html = viewPay() + viewNav();
     else if (state.view === "guard" && state.guardFor) html = viewGuard() + viewNav();
     else if (state.view === "exam") html = viewExam() + viewNav();
+    else if (state.view === "invite") html = viewInvite() + viewNav();
     else if (state.view === "help") html = viewHelp() + viewNav();
     else if (state.view === "mode" && state.modeFor) html = viewMode() + viewNav();
     else if (state.view === "tests" && state.testsFor) html = viewTests() + viewNav();
@@ -1032,7 +1085,7 @@
     else if (act === "buyFromPreview") { state.pay = el.getAttribute("data-id"); state.view = "pay"; render(); window.scrollTo(0, 0); }
     else if (act === "preview") { beginQuiz("preview:" + el.getAttribute("data-id"), "practice"); }
     else if (act === "begin") { beginQuiz(state.modeFor, el.getAttribute("data-mode")); }
-    else if (act === "modeBack") { if (state.modeFor.indexOf("#") > 0) { state.testsFor = baseId(state.modeFor); state.view = "tests"; } else { state.view = "tabs"; state.tab = "topics"; } render(); window.scrollTo(0, 0); }
+    else if (act === "modeBack") { if (baseId(state.modeFor) === GIFT) { state.view = "invite"; } else if (state.modeFor.indexOf("#") > 0) { state.testsFor = baseId(state.modeFor); state.view = "tests"; } else { state.view = "tabs"; state.tab = "topics"; } render(); window.scrollTo(0, 0); }
     else if (act === "guardOk") { acceptGuard(state.guardFor); state.guardNext(); window.scrollTo(0, 0); }
     else if (act === "guardBack") { state.view = "tabs"; render(); window.scrollTo(0, 0); }
     else if (act === "exam") { state.view = "exam"; render(); window.scrollTo(0, 0); }
@@ -1049,6 +1102,9 @@
     else if (act === "resume") { resumeQuiz(); }
     else if (act === "resumeDrop") { dropSaved(); render(); }
     else if (act === "share") { shareResult(); }
+    else if (act === "invite") { openInvite(); }
+    else if (act === "inviteBack") { state.view = "tabs"; state.tab = state.inviteFrom || "home"; render(); window.scrollTo(0, 0); }
+    else if (act === "inviteSend") { if (!state.ukey) { notify(t().syncOff); return; } shareLink(t().inviteText); }
     else if (act === "retryWrong") { beginQuiz(state.result.res.topicId, state.result.mode, state.result.wrong.map(function (w) { return w.it.q; })); }
     else if (act === "drillWeak") { var w = weakTheme(); if (w) beginQuiz(state.result.res.topicId, "practice", w.qs, w.name); }
     else if (act === "retry") { beginQuiz(state.result.res.topicId, state.result.mode); }
@@ -1086,5 +1142,6 @@
   render();
   initGrants();
   loadCatalog();
+  loadInvite();
   pullHistory();
 })();

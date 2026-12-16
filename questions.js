@@ -33,6 +33,8 @@ window.TOPICS = [
   { id: "sinf9", title: { uz: "9-sinf huquq darsligi", kk: "9-klass huqıq sabaqlıǵı" }, num: 9, icon: "book", paid: true, soon: true },
   { id: "sinf10", title: { uz: "10-sinf huquq darsligi", kk: "10-klass huqıq sabaqlıǵı" }, num: 10, icon: "book", paid: true, soon: true },
   { id: "sinf11", title: { uz: "11-sinf huquq darsligi", kk: "11-klass huqıq sabaqlıǵı" }, num: 11, icon: "book", paid: true, soon: true },
+  // Sovg'a testi: sotilmaydi, 3 ta do'st taklif qilganga bot o'zi ochadi (savollari sovga.json da, faqat bot papkasida)
+  { id: "sovga", title: { uz: "Sovg'a testi", kk: "Sawǵa testi" }, icon: "gift", paid: true, gift: true },
   // Umumiy mavzular
   { id: "nazariya", title: { uz: "Davlat va huquq asoslari", kk: "Mámleket hám huqıq tiykarları" }, icon: "scales" },
   { id: "konst", title: { uz: "Konstitutsiyaviy huquq", kk: "Konstitutsiyalıq huqıq" }, icon: "doc" },
