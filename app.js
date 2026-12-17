@@ -753,7 +753,7 @@
     var other = '<button class="card" data-act="tab" data-tab="topics"><div class="ico">' + svg(ICON.tests, 22, "#C9A24B") + '</div><div class="grow"><div class="name">' + t().otherTest + "</div></div>" + svg(ICON.right, 20, "#AAB3CC") + "</button>";
     if (first) {
       var q = qCount(first.id);
-      return head + '<div class="lead"><div class="sec-t">' + t().firstTitle + '</div><div class="meta" style="font-size:14px">' + esc(L(first.title)) + " · " + t().questionsN(q) + " · " + t().about(Math.ceil(q / 2)) +
+      return head + '<div class="lead"><div class="sec-t">' + t().firstTitle + '</div><div class="meta" style="font-size:14px">' + esc(L(first.title)) + " · " + t().questionsN(q) + " · " + t().about(q) +
         '</div><button class="btn gold" data-act="first">' + t().firstGo + "</button></div>" + viewCountdown() + other + '<p class="sub center" style="font-size:14px;padding:8px 0">' + t().firstNote + "</p></div>";
     }
     var html = head + viewCountdown() + (resume ? resume + other : '<button class="btn gold" data-act="tab" data-tab="topics">' + t().startTest + "</button>") + (giftDone() ? "" : inviteCard());
