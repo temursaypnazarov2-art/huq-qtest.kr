@@ -18,6 +18,7 @@ window.SECTIONS = [
   },
   {
     id: "sertifikat", icon: "award",
+    soon: true,  // yopiq, "Tez orada" deb turadi. Ochish uchun shu qatorni o'chiring (savollari saqlangan)
     title: { uz: "Milliy sertifikat imtihoniga tayyorgarlik", kk: "Milliy sertifikat imtixanına tayarlıq" },
     desc: { uz: "Mavzular bo'yicha savollar", kk: "Temalar boyınsha sorawlar" },
     topics: ["nazariya", "konst", "fuqaro", "jinoyat", "mehnat"]

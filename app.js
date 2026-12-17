@@ -771,11 +771,12 @@
   function viewTopics() {
     if (state.section === "mine") return viewMine();
     var sec = state.section ? sectionById(state.section) : null;
+    if (sec && sec.soon) sec = state.section = null;
     if (!sec) {
       var cards = (window.SECTIONS || []).map(function (s, idx) {
         var first = idx === 0;
-        return '<button class="sec' + (first ? " first" : "") + '" data-act="section" data-id="' + s.id + '"><div class="row" style="justify-content:space-between;width:100%">' +
-          '<div class="sico' + (first ? " gold" : "") + '" style="width:52px;height:52px">' + svg(ICON[s.icon] || ICON.doc, 26, first ? "#0F1E3D" : "#C9A24B") + "</div>" + svg(ICON.right, 22, "#C9A24B") + "</div>" +
+        return '<button class="sec' + (first ? " first" : "") + '" data-act="section" data-id="' + s.id + '"' + (s.soon ? " disabled" : "") + '><div class="row" style="justify-content:space-between;width:100%">' +
+          '<div class="sico' + (first ? " gold" : "") + '" style="width:52px;height:52px">' + svg(ICON[s.icon] || ICON.doc, 26, first ? "#0F1E3D" : "#C9A24B") + "</div>" + (s.soon ? '<span class="soonb">' + t().comingSoon + "</span>" : svg(ICON.right, 22, "#C9A24B")) + "</div>" +
           '<div class="sec-t">' + esc(L(s.title)) + '</div><div class="meta" style="font-size:14px">' + esc(L(s.desc)) + "</div></button>";
       }).join("");
       return '<div class="screen"><div class="list" style="gap:8px"><h1>' + t().tabs.topics + '</h1><p class="sub">' + t().sectionHint + "</p></div>" +
