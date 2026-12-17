@@ -48,7 +48,7 @@
       resume: "Davom ettirish", resumeDrop: "Boshlangan testni o'chirish", resumeGone: "Bu testning savollari yangilangan. Testni boshidan boshlang.",
       pickMode: "Rejimni tanlang", practice: "Mashq", practiceDesc: "Javob darhol tekshiriladi, vaqt cheklanmagan.", exam: "Imtihon", examDesc: function (n) { return n + " daqiqa vaqt, natija oxirida chiqadi."; },
       right: "To'g'ri!", wrongIs: "Noto'g'ri. To'g'ri javob: ", testsQ: function (a, b) { return a + " ta test · " + b + " ta savol"; }, doneOf: function (a, b) { return a + "/" + b + " test ishlangan"; },
-      inside: "Blok ichida", insideModes: "Mashq va imtihon rejimi", insideMistakes: "Har testdan keyin xatolar tahlili", payHow: "Qanday ochiladi",
+      inside: "Blok ichida", insideModes: "Mashq va imtihon rejimi", insideMistakes: "Har testdan keyin xatolar tahlili", offerTop: "Bir marta to'laysiz va olasiz", offerQ: "ta savol, hammasi birdan ochiladi", offerGo: function (n) { return n + " ta savolni ochish"; }, offerTests: function (a, b) { return a + " ta test, jami " + b + " ta savol"; }, offerAgain: "Xohlagancha qayta ishlaysiz", offerTerm: "Oylik to'lov yo'q, attestatsiya mavsumi tugaguncha ochiq", offerOne: function (p) { return "Bitta savol taxminan " + p + " so'm"; }, payHow: "Qanday ochiladi",
       inviteCard: "3 do'st chaqiring, 1 test sovg'a", inviteCount: function (n) { return n + " / " + GIFT_FRIENDS + " do'st qo'shildi"; }, inviteTitle: "Do'stlarni taklif qilish", inviteSub: "3 ta do'stingiz botga kirib, bittadan test ishlasa, sizga Sovg'a testi bepul ochiladi: 20 ta savol.",
       inviteJoined: "Qo'shilganlar", inviteNone: "Hali hech kim qo'shilmadi.", inviteSend: "Do'stga yuborish", inviteRule: "Faqat botga birinchi marta kirgan do'st hisoblanadi. Testni tugatgach, bir necha daqiqada shu yerda ko'rinadi.", inviteReady: "Sovg'angiz tayyor", inviteReadySub: "Sovg'a testi ochildi: 20 ta savol.", inviteGo: "Testni boshlash",
       inviteText: "Huquq fanidan attestatsiyaga tayyorlanish uchun bepul testlar bor ekan. Sen ham sinab ko'r!", inviteCardReady: "Sovg'a testi ochildi",
@@ -117,7 +117,7 @@
       resume: "Dawam ettiriw", resumeDrop: "Baslanǵan testti óshiriw", resumeGone: "Bul testtiń sorawları jańalanǵan. Testti basınan baslań.",
       pickMode: "Rejimdi saylań", practice: "Shınıǵıw", practiceDesc: "Juwap birden tekseriledi, waqıt sheklenbegen.", exam: "Imtixan", examDesc: function (n) { return n + " minut waqıt, nátiyje aqırında shıǵadı."; },
       right: "Durıs!", wrongIs: "Qáte. Durıs juwap: ", testsQ: function (a, b) { return a + " test · " + b + " soraw"; }, doneOf: function (a, b) { return a + "/" + b + " test islengen"; },
-      inside: "Blok ishinde", insideModes: "Shınıǵıw hám imtixan rejimi", insideMistakes: "Hár testten keyin qátelikler talqılawı", payHow: "Qalay ashıladı",
+      inside: "Blok ishinde", insideModes: "Shınıǵıw hám imtixan rejimi", insideMistakes: "Hár testten keyin qátelikler talqılawı", offerTop: "Bir ret tóleysiz hám alasız", offerQ: "soraw, hámmesi birden ashıladı", offerGo: function (n) { return n + " sorawdı ashıw"; }, offerTests: function (a, b) { return a + " test, jámi " + b + " soraw"; }, offerAgain: "Qálegeninshe qayta isleysiz", offerTerm: "Aylıq tólem joq, attestatsiya máwsimi tamamlanǵansha ashıq", offerOne: function (p) { return "Bir soraw shama menen " + p + " som"; }, payHow: "Qalay ashıladı",
       inviteCard: "3 dos shaqırıń, 1 test sawǵa", inviteCount: function (n) { return n + " / " + GIFT_FRIENDS + " dos qosıldı"; }, inviteTitle: "Doslardı shaqırıw", inviteSub: "3 dosıńız botqa kirip, bir testten islese, sizge Sawǵa testi biypul ashıladı: 20 soraw.",
       inviteJoined: "Qosılǵanlar", inviteNone: "Ele hesh kim qosılmadı.", inviteSend: "Dosqa jiberiw", inviteRule: "Tek botqa birinshi márte kirgen dos esaplanadı. Testti tamamlaǵannan keyin, birneshe minutta usı jerde kórinedi.", inviteReady: "Sawǵańız tayar", inviteReadySub: "Sawǵa testi ashıldı: 20 soraw.", inviteGo: "Testti baslaw",
       inviteText: "Huqıq páninen attestatsiyaǵa tayarlanıw ushın biypul testler bar eken. Sen de sınap kór!", inviteCardReady: "Sawǵa testi ashıldı",
@@ -1007,17 +1007,22 @@
 
   function viewPay() {
     var tp = topicById(state.pay), card = (window.CONFIG && window.CONFIG.card) || {};
-    var price = priceOf(tp.id);
+    var price = priceOf(tp.id), info = tp.info && tp.info.questions > 0 ? tp.info : null;  // sonlar bazadan; yuklanmasa raqamsiz ko'rinadi
+    var sum = +String(price).replace(/\D/g, ""), one = info && sum ? Math.round(sum / info.questions) : 0;
     return '<div class="screen"><div class="row" style="gap:8px"><button class="xbtn" data-act="payBack" aria-label="' + t().back + '">' + svg(ICON.left, 20) +
       '</button><div class="meta" style="font-size:14px;font-weight:600;color:var(--ink-2)">' + t().payTitle + "</div></div>" +
       '<div class="list center" style="gap:12px">' + (tp.num ? '<div class="ico num-ico big">' + tp.num + "</div>" : '<div class="sico gold" style="width:64px;height:64px;border-radius:32px">' + svg(ICON.lock, 30, "#0F1E3D") + "</div>") +
       '<h1 style="font-size:26px">' + esc(L(tp.title)) + "</h1>" +
-      (price ? '<div class="chip gold" style="font-size:16px">' + t().payPrice + ": " + esc(price) + "</div>" : "") + '<p class="sub" style="font-size:15px">' + t().payTerm + "</p></div>" +
-      '<div class="note"><b>' + t().inside + "</b>" + [tp.info ? t().testsQ(tp.info.tests, tp.info.questions) : "", t().insideModes, t().insideMistakes].filter(Boolean).map(function (x) {
+      "</div>" +
+      '<div class="offer">' + (info ? '<span class="meta" style="font-size:14px">' + t().offerTop + "</span><b>" + info.questions + '</b><span class="name">' + t().offerQ + "</span>" : "") +
+      (price ? '<div class="offer-p"><span class="meta" style="font-size:14px">' + t().payPrice + '</span><span class="name" style="font-size:20px">' + esc(price) + "</span></div>" : "") +
+      (one ? '<span class="meta one">' + t().offerOne(one) + "</span>" : "") + "</div>" +
+      '<div class="note"><b>' + t().inside + "</b>" + [info ? t().offerTests(info.tests, info.questions) : "", t().offerAgain, t().insideModes, t().insideMistakes, t().offerTerm].filter(Boolean).map(function (x) {
         return '<span class="tick">' + svg(ICON.check, 16, "#5FD39A") + x + "</span>";
       }).join("") + "</div>" +
+      '<button class="btn gold" data-act="payGo">' + (info ? t().offerGo(info.questions) : t().buyFull) + "</button>" +
       (window.PREVIEW && window.PREVIEW[tp.id] && window.PREVIEW[tp.id].length ? '<button class="btn ghost" data-act="preview" data-id="' + tp.id + '">' + t().previewBtn + ": " + t().questionsN(window.PREVIEW[tp.id].length) + "</button>" : "") +
-      '<div class="label">' + t().payHow + "</div>" +
+      '<div class="label" id="payHow">' + t().payHow + "</div>" +
       '<div class="card" style="justify-content:space-between"><div class="grow"><div class="meta">' + t().cardLabel + '</div><div class="name" style="font-size:20px;letter-spacing:1px">' +
       esc(card.number || "") + '</div><div class="meta">' + esc(card.owner || "") + '</div></div><button class="xbtn" data-act="copy" data-text="' + esc(card.number || "") +
       '" aria-label="' + t().copy + '">' + svg(ICON.copy, 20) + "</button></div>" +
@@ -1112,6 +1117,7 @@
     else if (act === "retry") { beginQuiz(state.result.res.topicId, state.result.mode); }
     else if (act === "section") { state.section = el.getAttribute("data-id"); render(); window.scrollTo(0, 0); }
     else if (act === "sectionBack") { state.section = null; render(); window.scrollTo(0, 0); }
+    else if (act === "payGo") { var ph = document.getElementById("payHow"); if (ph) ph.scrollIntoView({ block: "start", behavior: "smooth" }); }
     else if (act === "iPaid") { openBot("pay_" + el.getAttribute("data-id")); }
     else if (act === "payBack") { state.view = "tabs"; render(); window.scrollTo(0, 0); }
     else if (act === "copy") { copyText(el.getAttribute("data-text")); }
